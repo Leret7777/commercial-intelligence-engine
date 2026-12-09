@@ -1,0 +1,18 @@
+case_id,account_ids,scenario,expected_stage,expected_flag,expected_cause,expected_action,expected_primed_for
+C01,acc_01141,Paying subscriber whose opens and comments fade from May,customer,slow slide,engagement falling while still paying,re-engage with content on their topics before renewal; no discount,at risk
+C02,acc_01142;acc_01143,Consulting client sends a termination notice after a healthy year,customer,sudden break,termination notice,"call the sponsor this week to find the cause; plan for £2,750 a month leaving the target",at risk
+C03,acc_01144,Cancels the paid subscription three times but engages every week,former_customer,"pause, not exit",high value received; payment stops are a habit,keep the value coming; expect them back; no discount,renew
+C04,acc_01145,"Engagement fades, negative comment, cancels, then silence",former_customer,real exit,low value received and negative feeling,record the reason; do not chase with price,not now
+C05,acc_01147;acc_01146,"Employee at a funded, hiring deep tech company asks how to set it up",prospect,consulting opportunity,positioning matches the consulting offer,reply with a scoped proposal; treat the person as evidence for the company's amount,acquire
+C06,acc_01148,"Likes and comments on almost everything; no company, never buys",audience,admirer,"high positive feeling, no buying power",no sales action; low amount; worth keeping as attention,not now
+C07,acc_01150;acc_01149,A company's agent keeps reading the repos,prospect,agent research,agent evaluating the tools for its company,make the repos easy for agents to assess; count the activity toward the company,acquire
+C08,acc_01151,"Pays for sponsorships but no one there opens, clicks or replies",customer,evidence conflicts,"payment says engaged, behaviour says nothing",ask what result they want from the sponsorship before the next renewal,at risk
+C09,acc_01152;acc_01153,The same person appears as two accounts; the CRM calls them a prospect but they only like posts,audience,duplicate,same name and email in different case,merge into one account,
+C10,acc_01154,CRM still says customer; they cancelled in May,former_customer,stale label,CRM not updated after cancellation,correct the stage,
+C11,acc_01155,"Comments often, always negatively",audience,hater,"negative feeling, steady attention",no sales action; watch for a change in situation,not now
+C12,acc_01156,"Four employees engage, but industry, size and funding are unknown",audience,not enough known,company details missing,get the company information before estimating an amount,acquire
+C13,acc_01161;acc_01162;acc_01163;...,50 people at deep tech companies engage with one topic,audience,topic pattern,strong interest in deep tech commercialisation,build an offer or partnership around that topic,acquire
+C14,acc_01211;acc_01212,Healthy consulting client (control),customer,none,nothing wrong,no action,upsell
+C15,acc_01213;acc_01214;acc_01215;...,"20 funded, hiring deep tech companies added from a target list; no interaction",not_yet_reached,"aligned, no attention",never been in front of the business,"bring them into the audience: content aimed at their topics, outreach, collaborations or events; measure attention, not sales",acquire
+C16,acc_01234;acc_01213,A close friend works at one of the companies not yet reached,not_yet_reached,warm introduction route,close tie inside a target company,ask the friend for an introduction,warm introduction
+C17,acc_01233,50 deep tech people engage with deep tech commercialisation; the creator spends under 10% of their own attention on it and half on AI agents,,alignment gap,the business's positioning and the audience's are drifting apart,"create more on deep tech commercialisation, or decide that audience is not the target",

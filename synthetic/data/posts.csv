@@ -1,0 +1,115 @@
+post_id,platform,published_on,topic,title
+post_0001,linkedin,2026-01-02,sales automation,Sales automation: note 1
+post_0002,linkedin,2026-01-04,privacy as a moat,Privacy as a moat: note 2
+post_0003,substack,2026-01-07,privacy as a moat,Privacy as a moat: note 3
+post_0004,linkedin,2026-01-10,commercial intelligence,Commercial intelligence: note 4
+post_0005,github,2026-01-13,sales automation,Sales automation: note 5
+post_0006,linkedin,2026-01-16,commercial intelligence,Commercial intelligence: note 6
+post_0007,linkedin,2026-01-20,privacy as a moat,Privacy as a moat: note 7
+post_0008,linkedin,2026-01-22,satcoms vs telecoms,Satcoms vs telecoms: note 8
+post_0009,github,2026-01-25,commercial intelligence,Commercial intelligence: note 9
+post_0010,linkedin,2026-01-28,privacy as a moat,Privacy as a moat: note 10
+post_0011,substack,2026-01-31,sales automation,Sales automation: note 11
+post_0012,linkedin,2026-02-03,privacy as a moat,Privacy as a moat: note 12
+post_0013,linkedin,2026-02-07,commercial intelligence,Commercial intelligence: note 13
+post_0014,substack,2026-02-09,commercial intelligence,Commercial intelligence: note 14
+post_0015,linkedin,2026-02-12,privacy as a moat,Privacy as a moat: note 15
+post_0016,github,2026-02-15,satcoms vs telecoms,Satcoms vs telecoms: note 16
+post_0017,substack,2026-02-19,sales automation,Sales automation: note 17
+post_0018,substack,2026-02-22,AI agents,Ai agents: note 18
+post_0019,linkedin,2026-02-24,satcoms vs telecoms,Satcoms vs telecoms: note 19
+post_0020,linkedin,2026-02-27,privacy as a moat,Privacy as a moat: note 20
+post_0021,github,2026-03-03,AI agents,Ai agents: note 21
+post_0022,substack,2026-03-06,privacy as a moat,Privacy as a moat: note 22
+post_0023,linkedin,2026-03-08,privacy as a moat,Privacy as a moat: note 23
+post_0024,linkedin,2026-03-12,AI agents,Ai agents: note 24
+post_0025,github,2026-03-14,sales automation,Sales automation: note 25
+post_0026,linkedin,2026-03-17,privacy as a moat,Privacy as a moat: note 26
+post_0027,substack,2026-03-21,satcoms vs telecoms,Satcoms vs telecoms: note 27
+post_0028,github,2026-03-24,privacy as a moat,Privacy as a moat: note 28
+post_0029,linkedin,2026-03-27,commercial intelligence,Commercial intelligence: note 29
+post_0030,github,2026-03-30,satcoms vs telecoms,Satcoms vs telecoms: note 30
+post_0031,linkedin,2026-04-01,satcoms vs telecoms,Satcoms vs telecoms: note 31
+post_0032,github,2026-04-05,AI agents,Ai agents: note 32
+post_0033,substack,2026-04-08,commercial intelligence,Commercial intelligence: note 33
+post_0034,substack,2026-04-11,deep tech commercialisation,Deep tech commercialisation: note 34
+post_0035,github,2026-04-13,commercial intelligence,Commercial intelligence: note 35
+post_0036,substack,2026-04-16,deep tech commercialisation,Deep tech commercialisation: note 36
+post_0037,github,2026-04-19,sales automation,Sales automation: note 37
+post_0038,linkedin,2026-04-23,deep tech commercialisation,Deep tech commercialisation: note 38
+post_0039,github,2026-04-26,privacy as a moat,Privacy as a moat: note 39
+post_0040,linkedin,2026-04-29,sales automation,Sales automation: note 40
+post_0041,github,2026-05-02,AI agents,Ai agents: note 41
+post_0042,linkedin,2026-05-05,deep tech commercialisation,Deep tech commercialisation: note 42
+post_0043,linkedin,2026-05-07,deep tech commercialisation,Deep tech commercialisation: note 43
+post_0044,linkedin,2026-05-10,commercial intelligence,Commercial intelligence: note 44
+post_0045,linkedin,2026-05-14,AI agents,Ai agents: note 45
+post_0046,linkedin,2026-05-17,deep tech commercialisation,Deep tech commercialisation: note 46
+post_0047,substack,2026-05-20,privacy as a moat,Privacy as a moat: note 47
+post_0048,linkedin,2026-05-23,satcoms vs telecoms,Satcoms vs telecoms: note 48
+post_0049,github,2026-05-25,satcoms vs telecoms,Satcoms vs telecoms: note 49
+post_0050,github,2026-05-29,sales automation,Sales automation: note 50
+post_0051,linkedin,2026-06-01,sales automation,Sales automation: note 51
+post_0052,linkedin,2026-06-04,deep tech commercialisation,Deep tech commercialisation: note 52
+post_0053,linkedin,2026-06-06,sales automation,Sales automation: note 53
+post_0054,linkedin,2026-06-09,AI agents,Ai agents: note 54
+post_0055,linkedin,2026-06-12,commercial intelligence,Commercial intelligence: note 55
+post_0056,linkedin,2026-06-15,AI agents,Ai agents: note 56
+post_0057,linkedin,2026-06-18,deep tech commercialisation,Deep tech commercialisation: note 57
+post_0058,linkedin,2026-06-22,satcoms vs telecoms,Satcoms vs telecoms: note 58
+post_0059,substack,2026-06-25,privacy as a moat,Privacy as a moat: note 59
+post_0060,github,2026-06-28,commercial intelligence,Commercial intelligence: note 60
+post_0061,github,2026-06-30,sales automation,Sales automation: note 61
+post_0062,github,2026-07-04,AI agents,Ai agents: note 62
+post_0063,linkedin,2026-07-06,commercial intelligence,Commercial intelligence: note 63
+post_0064,substack,2026-07-10,sales automation,Sales automation: note 64
+post_0065,linkedin,2026-07-12,deep tech commercialisation,Deep tech commercialisation: note 65
+post_0066,linkedin,2026-07-16,satcoms vs telecoms,Satcoms vs telecoms: note 66
+post_0067,substack,2026-07-18,satcoms vs telecoms,Satcoms vs telecoms: note 67
+post_0068,substack,2026-07-21,privacy as a moat,Privacy as a moat: note 68
+post_0069,linkedin,2026-07-25,AI agents,Ai agents: note 69
+post_0070,substack,2026-07-27,satcoms vs telecoms,Satcoms vs telecoms: note 70
+post_0071,linkedin,2026-07-30,deep tech commercialisation,Deep tech commercialisation: note 71
+post_0072,linkedin,2026-08-03,deep tech commercialisation,Deep tech commercialisation: note 72
+post_0073,substack,2026-08-06,satcoms vs telecoms,Satcoms vs telecoms: note 73
+post_0074,linkedin,2026-08-08,AI agents,Ai agents: note 74
+post_0075,substack,2026-08-12,deep tech commercialisation,Deep tech commercialisation: note 75
+post_0076,github,2026-08-15,satcoms vs telecoms,Satcoms vs telecoms: note 76
+post_0077,substack,2026-08-18,commercial intelligence,Commercial intelligence: note 77
+post_0078,linkedin,2026-08-20,deep tech commercialisation,Deep tech commercialisation: note 78
+post_0079,linkedin,2026-08-24,AI agents,Ai agents: note 79
+post_0080,github,2026-08-26,privacy as a moat,Privacy as a moat: note 80
+post_0081,github,2026-08-29,satcoms vs telecoms,Satcoms vs telecoms: note 81
+post_0082,linkedin,2026-09-02,satcoms vs telecoms,Satcoms vs telecoms: note 82
+post_0083,github,2026-09-04,satcoms vs telecoms,Satcoms vs telecoms: note 83
+post_0084,github,2026-09-07,deep tech commercialisation,Deep tech commercialisation: note 84
+post_0085,substack,2026-09-11,commercial intelligence,Commercial intelligence: note 85
+post_0086,github,2026-09-14,sales automation,Sales automation: note 86
+post_0087,linkedin,2026-09-16,deep tech commercialisation,Deep tech commercialisation: note 87
+post_0088,linkedin,2026-09-19,deep tech commercialisation,Deep tech commercialisation: note 88
+post_0089,linkedin,2026-09-23,privacy as a moat,Privacy as a moat: note 89
+post_0090,substack,2026-09-26,deep tech commercialisation,Deep tech commercialisation: note 90
+post_0091,linkedin,2026-09-28,commercial intelligence,Commercial intelligence: note 91
+post_0092,linkedin,2026-10-01,sales automation,Sales automation: note 92
+post_0093,linkedin,2026-10-04,commercial intelligence,Commercial intelligence: note 93
+post_0094,linkedin,2026-10-08,AI agents,Ai agents: note 94
+post_0095,substack,2026-10-10,AI agents,Ai agents: note 95
+post_0096,linkedin,2026-10-14,commercial intelligence,Commercial intelligence: note 96
+post_0097,github,2026-10-17,satcoms vs telecoms,Satcoms vs telecoms: note 97
+post_0098,linkedin,2026-10-20,privacy as a moat,Privacy as a moat: note 98
+post_0099,linkedin,2026-10-22,sales automation,Sales automation: note 99
+post_0100,linkedin,2026-10-25,deep tech commercialisation,Deep tech commercialisation: note 100
+post_0101,linkedin,2026-10-28,sales automation,Sales automation: note 101
+post_0102,linkedin,2026-10-31,AI agents,Ai agents: note 102
+post_0103,linkedin,2026-11-04,privacy as a moat,Privacy as a moat: note 103
+post_0104,linkedin,2026-11-06,deep tech commercialisation,Deep tech commercialisation: note 104
+post_0105,linkedin,2026-11-10,commercial intelligence,Commercial intelligence: note 105
+post_0106,linkedin,2026-11-13,commercial intelligence,Commercial intelligence: note 106
+post_0107,substack,2026-11-16,privacy as a moat,Privacy as a moat: note 107
+post_0108,substack,2026-11-18,sales automation,Sales automation: note 108
+post_0109,linkedin,2026-11-22,satcoms vs telecoms,Satcoms vs telecoms: note 109
+post_0110,linkedin,2026-11-25,sales automation,Sales automation: note 110
+post_0111,github,2026-11-27,commercial intelligence,Commercial intelligence: note 111
+post_0112,github,2026-12-01,AI agents,Ai agents: note 112
+post_0113,linkedin,2026-12-03,sales automation,Sales automation: note 113
+post_0114,linkedin,2026-12-06,satcoms vs telecoms,Satcoms vs telecoms: note 114

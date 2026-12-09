@@ -1,0 +1,73 @@
+{
+  "_about": "Tells the engine how one source's files map onto its standard shape. A new source needs a new mapping like this, not new engine code.",
+  "accounts": {
+    "file": "accounts.csv",
+    "columns": {
+      "id": "account_id",
+      "type": "account_type",
+      "name": "display_name",
+      "email": "email",
+      "handle": "handle",
+      "company_id": "company_id",
+      "industry": "industry",
+      "size": "company_size",
+      "funding": "funding_stage",
+      "hiring": "hiring",
+      "crm_stage": "crm_stage",
+      "first_seen": "first_seen",
+      "added_via": "added_via"
+    }
+  },
+  "events": {
+    "file": "events.csv",
+    "columns": {
+      "id": "event_id",
+      "account_id": "account_id",
+      "time": "occurred_at",
+      "fallback_time": "ingested_at",
+      "source": "source",
+      "type": "event_type",
+      "ref": "post_id",
+      "amount": "amount",
+      "currency": "currency",
+      "text": "text",
+      "reply_hours": "reply_hours"
+    },
+    "types": {
+      "payment": "payment",
+      "purchase": "payment",
+      "subscription_cancelled": "cancel",
+      "follow": "attention",
+      "subscribe": "attention",
+      "like": "engage",
+      "comment": "engage",
+      "email_open": "engage",
+      "star": "engage",
+      "fork": "engage",
+      "issue_opened": "engage",
+      "email_in": "conversation",
+      "page_view": "research",
+      "repo_read": "research",
+      "readme_fetch": "research",
+      "clone": "research"
+    }
+  },
+  "record": {
+    "file": "record.csv",
+    "columns": {
+      "id": "action_id",
+      "account_id": "account_id",
+      "date": "date",
+      "action": "action",
+      "channel": "channel",
+      "offer": "offer",
+      "outcome": "outcome",
+      "amount": "amount_gbp"
+    }
+  },
+  "relationships": {
+    "file": "relationships.csv",
+    "columns": {"from": "from_account_id", "to": "to_account_id", "kind": "relationship", "strength": "strength"}
+  },
+  "target": {"file": "target.json"}
+}

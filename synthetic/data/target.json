@@ -1,0 +1,74 @@
+{
+  "target_gbp": 100000,
+  "period": "2027",
+  "hours_per_week": 10,
+  "max_consulting_clients": 3,
+  "catalogue_note": "Prices are placeholders; replace with market data.",
+  "catalogue": {
+    "paid_subscription": {
+      "unit": "subscriber per month",
+      "price_gbp": 8,
+      "hours_per_unit": 0
+    },
+    "newsletter_sponsorship": {
+      "unit": "issue",
+      "price_gbp": 1500,
+      "hours_per_unit": 1
+    },
+    "brand_partnership": {
+      "unit": "campaign",
+      "price_gbp": 3000,
+      "hours_per_unit": 10
+    },
+    "ugc_video": {
+      "unit": "video",
+      "price_gbp": 500,
+      "hours_per_unit": 4
+    },
+    "affiliate": {
+      "unit": "referred sale",
+      "price_gbp": 20,
+      "hours_per_unit": 0
+    },
+    "template_pack": {
+      "unit": "sale",
+      "price_gbp": 100,
+      "hours_per_unit": 0
+    },
+    "speaking_event": {
+      "unit": "event",
+      "price_gbp": 1500,
+      "hours_per_unit": 8
+    },
+    "modelling_booking": {
+      "unit": "day",
+      "price_gbp": 800,
+      "hours_per_unit": 8
+    },
+    "collaboration": {
+      "unit": "joint project",
+      "price_gbp": 2000,
+      "hours_per_unit": 15
+    },
+    "advising": {
+      "unit": "client per month",
+      "price_gbp": 1000,
+      "hours_per_unit": 4
+    },
+    "consulting_retainer": {
+      "unit": "client per month",
+      "price_gbp": 2750,
+      "hours_per_unit": 16
+    },
+    "freelance_project": {
+      "unit": "project",
+      "price_gbp": 5000,
+      "hours_per_unit": 40
+    },
+    "build_tool_for_company": {
+      "unit": "project",
+      "price_gbp": 12000,
+      "hours_per_unit": 80
+    }
+  }
+}

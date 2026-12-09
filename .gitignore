@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+
+# Real data, targets and run results never go in the repo.
+# Only the synthetic sample in synthetic/ is public.
+/data/
+/private/
+runs/

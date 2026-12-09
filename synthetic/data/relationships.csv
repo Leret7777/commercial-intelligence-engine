@@ -1,0 +1,347 @@
+from_account_id,to_account_id,relationship,strength
+acc_01233,acc_00780,close friend,close
+acc_01233,acc_00864,close friend,close
+acc_01233,acc_00914,close friend,close
+acc_01233,acc_01097,close friend,close
+acc_01233,acc_01057,close friend,close
+acc_01233,acc_00665,close friend,close
+acc_01233,acc_00645,close friend,close
+acc_01233,acc_01139,close friend,close
+acc_01233,acc_00486,close friend,close
+acc_01233,acc_00717,close friend,close
+acc_01233,acc_00368,close friend,close
+acc_01233,acc_00110,close friend,close
+acc_01233,acc_00518,close friend,close
+acc_01233,acc_00293,close friend,close
+acc_01233,acc_00664,close friend,close
+acc_01233,acc_00616,close friend,close
+acc_01233,acc_00829,close friend,close
+acc_01233,acc_00831,close friend,close
+acc_01233,acc_00042,close friend,close
+acc_01233,acc_00251,close friend,close
+acc_01233,acc_00399,close friend,close
+acc_01233,acc_00604,close friend,close
+acc_01233,acc_01042,close friend,close
+acc_01233,acc_00565,close friend,close
+acc_01233,acc_01035,close friend,close
+acc_01233,acc_01102,connection,weak
+acc_01233,acc_00310,connection,weak
+acc_01233,acc_00694,connection,weak
+acc_01233,acc_00936,connection,weak
+acc_01233,acc_00932,connection,weak
+acc_01233,acc_00587,connection,weak
+acc_01233,acc_00805,connection,weak
+acc_01233,acc_00993,connection,weak
+acc_01233,acc_00136,connection,weak
+acc_01233,acc_00075,connection,weak
+acc_01233,acc_00335,connection,weak
+acc_01233,acc_00284,connection,weak
+acc_01233,acc_00687,connection,weak
+acc_01233,acc_00571,connection,weak
+acc_01233,acc_00413,connection,weak
+acc_01233,acc_00849,connection,weak
+acc_01233,acc_00645,connection,weak
+acc_01233,acc_00761,connection,weak
+acc_01233,acc_00104,connection,weak
+acc_01233,acc_00794,connection,weak
+acc_01233,acc_01104,connection,weak
+acc_01233,acc_01054,connection,weak
+acc_01233,acc_00942,connection,weak
+acc_01233,acc_00110,connection,weak
+acc_01233,acc_00871,connection,weak
+acc_01233,acc_00872,connection,weak
+acc_01233,acc_00949,connection,weak
+acc_01233,acc_01137,connection,weak
+acc_01233,acc_00050,connection,weak
+acc_01233,acc_00892,connection,weak
+acc_01233,acc_00730,connection,weak
+acc_01233,acc_01049,connection,weak
+acc_01233,acc_00192,connection,weak
+acc_01233,acc_00976,connection,weak
+acc_01233,acc_00163,connection,weak
+acc_01233,acc_00426,connection,weak
+acc_01233,acc_01060,connection,weak
+acc_01233,acc_00116,connection,weak
+acc_01233,acc_00881,connection,weak
+acc_01233,acc_00412,connection,weak
+acc_01233,acc_00187,connection,weak
+acc_01233,acc_00120,connection,weak
+acc_01233,acc_00073,connection,weak
+acc_01233,acc_00946,connection,weak
+acc_01233,acc_01019,connection,weak
+acc_01233,acc_00055,connection,weak
+acc_01233,acc_00683,connection,weak
+acc_01233,acc_00324,connection,weak
+acc_01233,acc_00164,connection,weak
+acc_01233,acc_00184,connection,weak
+acc_01233,acc_00931,connection,weak
+acc_01233,acc_00198,connection,weak
+acc_01233,acc_00542,connection,weak
+acc_01233,acc_00150,connection,weak
+acc_01233,acc_00686,connection,weak
+acc_01233,acc_00130,connection,weak
+acc_01233,acc_00846,connection,weak
+acc_01233,acc_00824,connection,weak
+acc_01233,acc_00404,connection,weak
+acc_01233,acc_00655,connection,weak
+acc_01233,acc_00290,connection,weak
+acc_01233,acc_00224,connection,weak
+acc_01233,acc_00058,connection,weak
+acc_01233,acc_01106,connection,weak
+acc_01233,acc_01042,connection,weak
+acc_01233,acc_00389,connection,weak
+acc_01233,acc_00292,connection,weak
+acc_01233,acc_00504,connection,weak
+acc_01233,acc_01022,connection,weak
+acc_01233,acc_00523,connection,weak
+acc_01233,acc_01103,connection,weak
+acc_01233,acc_00716,connection,weak
+acc_01233,acc_00443,connection,weak
+acc_01233,acc_01047,connection,weak
+acc_01233,acc_01028,connection,weak
+acc_01233,acc_00752,connection,weak
+acc_01233,acc_00433,connection,weak
+acc_01233,acc_00054,connection,weak
+acc_01233,acc_00202,connection,weak
+acc_01233,acc_00199,connection,weak
+acc_01233,acc_00423,connection,weak
+acc_01233,acc_00512,connection,weak
+acc_01233,acc_00869,connection,weak
+acc_01233,acc_01015,connection,weak
+acc_01233,acc_00714,connection,weak
+acc_01233,acc_00648,connection,weak
+acc_01233,acc_00395,connection,weak
+acc_01233,acc_00087,connection,weak
+acc_01233,acc_00139,connection,weak
+acc_01233,acc_00128,connection,weak
+acc_01233,acc_00619,connection,weak
+acc_01233,acc_00665,connection,weak
+acc_01233,acc_00750,connection,weak
+acc_01233,acc_00800,connection,weak
+acc_01233,acc_00064,connection,weak
+acc_01233,acc_00088,connection,weak
+acc_01233,acc_00821,connection,weak
+acc_01233,acc_00602,connection,weak
+acc_01233,acc_00763,connection,weak
+acc_01233,acc_00237,connection,weak
+acc_01233,acc_01083,connection,weak
+acc_01233,acc_01018,connection,weak
+acc_01233,acc_00997,connection,weak
+acc_01233,acc_00134,connection,weak
+acc_01233,acc_00363,connection,weak
+acc_01233,acc_00721,connection,weak
+acc_01233,acc_00149,connection,weak
+acc_01233,acc_00985,connection,weak
+acc_01233,acc_00543,connection,weak
+acc_01233,acc_00917,connection,weak
+acc_01233,acc_00815,connection,weak
+acc_01233,acc_00524,connection,weak
+acc_01233,acc_00454,connection,weak
+acc_01233,acc_01128,connection,weak
+acc_01233,acc_00129,connection,weak
+acc_01233,acc_01064,connection,weak
+acc_01233,acc_00122,connection,weak
+acc_01233,acc_00390,connection,weak
+acc_01233,acc_00921,connection,weak
+acc_01233,acc_00900,connection,weak
+acc_01233,acc_01046,connection,weak
+acc_01233,acc_01126,connection,weak
+acc_01233,acc_00765,connection,weak
+acc_01233,acc_00912,connection,weak
+acc_01233,acc_00186,connection,weak
+acc_01233,acc_00477,connection,weak
+acc_01233,acc_00458,connection,weak
+acc_01233,acc_00172,connection,weak
+acc_01233,acc_01138,connection,weak
+acc_01233,acc_00570,connection,weak
+acc_01233,acc_00886,connection,weak
+acc_01233,acc_00446,connection,weak
+acc_01233,acc_00833,connection,weak
+acc_01233,acc_00798,connection,weak
+acc_01233,acc_00709,connection,weak
+acc_01233,acc_00999,connection,weak
+acc_01233,acc_01097,connection,weak
+acc_01233,acc_00373,connection,weak
+acc_01233,acc_00306,connection,weak
+acc_01233,acc_00174,connection,weak
+acc_01233,acc_00368,connection,weak
+acc_01233,acc_00873,connection,weak
+acc_01233,acc_00069,connection,weak
+acc_01233,acc_00715,connection,weak
+acc_01233,acc_00084,connection,weak
+acc_01233,acc_00233,connection,weak
+acc_01233,acc_00635,connection,weak
+acc_01233,acc_00525,connection,weak
+acc_01233,acc_00968,connection,weak
+acc_01233,acc_00673,connection,weak
+acc_01233,acc_00649,connection,weak
+acc_01233,acc_00554,connection,weak
+acc_01233,acc_00387,connection,weak
+acc_01233,acc_00734,connection,weak
+acc_01233,acc_00513,connection,weak
+acc_01233,acc_00664,connection,weak
+acc_01233,acc_00121,connection,weak
+acc_01233,acc_00596,connection,weak
+acc_01233,acc_00724,connection,weak
+acc_01233,acc_00628,connection,weak
+acc_01233,acc_01048,connection,weak
+acc_01233,acc_00255,connection,weak
+acc_01233,acc_00682,connection,weak
+acc_01233,acc_00322,connection,weak
+acc_01233,acc_00049,connection,weak
+acc_01233,acc_01089,connection,weak
+acc_01233,acc_00464,connection,weak
+acc_01233,acc_00340,connection,weak
+acc_01233,acc_00698,connection,weak
+acc_01233,acc_00746,connection,weak
+acc_01233,acc_00822,connection,weak
+acc_01233,acc_00499,connection,weak
+acc_01233,acc_00105,connection,weak
+acc_01233,acc_00456,connection,weak
+acc_01233,acc_00498,connection,weak
+acc_01233,acc_00160,connection,weak
+acc_01233,acc_00837,connection,weak
+acc_01233,acc_00124,connection,weak
+acc_01233,acc_00685,connection,weak
+acc_01233,acc_00842,connection,weak
+acc_01233,acc_00336,connection,weak
+acc_01233,acc_00051,connection,weak
+acc_01233,acc_00573,connection,weak
+acc_01233,acc_00248,connection,weak
+acc_01233,acc_00614,connection,weak
+acc_01233,acc_00617,connection,weak
+acc_01233,acc_00754,connection,weak
+acc_01233,acc_00973,connection,weak
+acc_01233,acc_00365,connection,weak
+acc_01233,acc_00662,connection,weak
+acc_01233,acc_01003,connection,weak
+acc_01233,acc_00712,connection,weak
+acc_01233,acc_00405,connection,weak
+acc_01233,acc_00668,connection,weak
+acc_01233,acc_00535,connection,weak
+acc_01233,acc_00723,connection,weak
+acc_01233,acc_00562,connection,weak
+acc_01233,acc_00579,connection,weak
+acc_01233,acc_00585,connection,weak
+acc_01233,acc_00489,connection,weak
+acc_00440,acc_00736,colleague,weak
+acc_00874,acc_00243,former colleague,close
+acc_00870,acc_01041,colleague,close
+acc_00459,acc_00852,former colleague,close
+acc_00594,acc_00147,friend,close
+acc_01042,acc_00812,colleague,weak
+acc_00772,acc_00425,colleague,weak
+acc_00676,acc_00660,former colleague,close
+acc_00739,acc_00041,friend,weak
+acc_00667,acc_00962,friend,weak
+acc_00934,acc_00429,friend,weak
+acc_00578,acc_00073,friend,weak
+acc_00341,acc_00478,former colleague,weak
+acc_00221,acc_00652,friend,weak
+acc_01066,acc_01138,colleague,weak
+acc_00131,acc_00808,friend,close
+acc_00376,acc_00604,friend,weak
+acc_00429,acc_00593,former colleague,close
+acc_00592,acc_00954,former colleague,weak
+acc_00683,acc_01058,former colleague,weak
+acc_01069,acc_00454,friend,close
+acc_00421,acc_00679,colleague,close
+acc_00138,acc_00275,friend,weak
+acc_00806,acc_00709,colleague,close
+acc_00292,acc_00906,friend,close
+acc_01017,acc_00967,friend,close
+acc_00563,acc_00230,colleague,weak
+acc_00676,acc_00801,colleague,weak
+acc_00303,acc_00203,friend,weak
+acc_00503,acc_00809,colleague,weak
+acc_00261,acc_00365,colleague,weak
+acc_00742,acc_00585,friend,weak
+acc_01121,acc_00708,friend,weak
+acc_00962,acc_00228,colleague,close
+acc_00196,acc_00571,colleague,weak
+acc_01093,acc_01059,colleague,weak
+acc_00635,acc_00090,former colleague,close
+acc_01066,acc_00322,colleague,close
+acc_00220,acc_00419,colleague,weak
+acc_00329,acc_00449,friend,weak
+acc_00368,acc_01013,former colleague,close
+acc_00252,acc_00106,colleague,weak
+acc_00431,acc_01137,friend,weak
+acc_00639,acc_00579,colleague,close
+acc_00305,acc_00330,colleague,weak
+acc_01129,acc_00745,former colleague,close
+acc_00827,acc_00786,colleague,close
+acc_00256,acc_00894,colleague,weak
+acc_00662,acc_00703,friend,weak
+acc_01053,acc_00102,friend,close
+acc_00212,acc_00628,friend,weak
+acc_00198,acc_00041,friend,close
+acc_00838,acc_00979,colleague,close
+acc_00600,acc_00650,former colleague,weak
+acc_00475,acc_00603,friend,weak
+acc_00912,acc_00697,former colleague,weak
+acc_00421,acc_00998,colleague,weak
+acc_00368,acc_00967,former colleague,weak
+acc_00052,acc_01137,friend,weak
+acc_00911,acc_00715,former colleague,weak
+acc_00863,acc_00853,friend,weak
+acc_00324,acc_01134,colleague,close
+acc_00855,acc_00898,colleague,weak
+acc_00135,acc_00562,friend,weak
+acc_00115,acc_00054,former colleague,close
+acc_00173,acc_00380,friend,weak
+acc_00394,acc_00251,former colleague,close
+acc_00963,acc_00301,former colleague,weak
+acc_00824,acc_00686,former colleague,close
+acc_00166,acc_00454,colleague,close
+acc_00274,acc_00784,former colleague,weak
+acc_00168,acc_00181,friend,weak
+acc_01130,acc_00611,colleague,weak
+acc_00764,acc_00964,colleague,weak
+acc_00393,acc_00454,colleague,close
+acc_00254,acc_00957,friend,weak
+acc_01001,acc_01045,friend,close
+acc_00201,acc_00071,friend,close
+acc_01025,acc_00850,friend,weak
+acc_00631,acc_00315,former colleague,close
+acc_00665,acc_00043,former colleague,close
+acc_00369,acc_01111,colleague,close
+acc_00653,acc_00064,colleague,weak
+acc_00878,acc_00277,colleague,close
+acc_00718,acc_00300,friend,close
+acc_00577,acc_00606,colleague,weak
+acc_00504,acc_00431,colleague,close
+acc_00357,acc_00080,friend,weak
+acc_00108,acc_00110,colleague,weak
+acc_00185,acc_00745,colleague,close
+acc_00550,acc_00528,friend,close
+acc_00547,acc_00695,friend,close
+acc_00775,acc_00573,colleague,close
+acc_01119,acc_00104,friend,close
+acc_00914,acc_00700,former colleague,close
+acc_01117,acc_01126,former colleague,weak
+acc_00210,acc_00112,former colleague,weak
+acc_00678,acc_01016,friend,close
+acc_00094,acc_01111,former colleague,close
+acc_00486,acc_00548,colleague,close
+acc_00950,acc_00964,friend,close
+acc_00275,acc_00393,former colleague,close
+acc_00936,acc_00824,colleague,close
+acc_00913,acc_00278,former colleague,weak
+acc_00274,acc_00588,friend,close
+acc_00780,acc_00909,former colleague,weak
+acc_00361,acc_01033,former colleague,close
+acc_00889,acc_00448,colleague,close
+acc_00953,acc_00312,colleague,close
+acc_00128,acc_00473,colleague,close
+acc_00069,acc_00429,colleague,close
+acc_00193,acc_00125,former colleague,close
+acc_00562,acc_00996,colleague,close
+acc_00840,acc_00736,former colleague,close
+acc_00750,acc_00817,former colleague,close
+acc_00458,acc_00282,friend,close
+acc_00806,acc_01104,friend,weak
+acc_00068,acc_01125,former colleague,weak
+acc_00292,acc_00272,former colleague,weak
+acc_00573,acc_00216,friend,close
+acc_01233,acc_01234,close friend,close
