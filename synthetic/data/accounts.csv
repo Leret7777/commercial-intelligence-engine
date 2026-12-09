@@ -1,0 +1,1245 @@
+account_id,account_type,display_name,email,handle,company_id,industry,company_size,funding_stage,hiring,location,crm_stage,first_seen,added_via
+acc_00001,company,HelixSystems 1,,,,energy storage,51-200,Series A,no,Lagos,,2026-09-05,interaction
+acc_00002,company,OrbitLabs 2,,,,marketing agency,201-1000,Series A,,Berlin,,2026-02-11,interaction
+acc_00003,company,LumenWorks 3,,,,fintech,51-200,Series B,yes,Singapore,,2026-01-05,interaction
+acc_00004,company,VectorTech 4,,,,robotics,201-1000,Series B,,New York,,2026-05-12,interaction
+acc_00005,company,HelixSystems 5,,,,satellite communications,1-10,seed,no,New York,,2026-01-11,interaction
+acc_00006,company,QuantaSystems 6,,,,quantum computing,51-200,bootstrapped,yes,,,2026-06-29,interaction
+acc_00007,company,HelixWorks 7,,,,,11-50,bootstrapped,yes,New York,,2026-08-29,interaction
+acc_00008,company,HelixWorks 8,,,,,11-50,seed,no,London,,2026-04-27,interaction
+acc_00009,company,FerroDynamics 9,,,,semiconductors,51-200,,yes,Manchester,,2026-05-15,interaction
+acc_00010,company,HelixSystems 10,,,,advanced materials,11-50,Series A,no,New York,,2026-05-16,interaction
+acc_00011,company,QuantaTech 11,,,,advanced materials,11-50,Series B,no,Manchester,,2026-03-06,interaction
+acc_00012,company,NovaLabs 12,,,,semiconductors,,Series A,,,,2026-03-04,interaction
+acc_00013,company,HelixTech 13,,,,marketing agency,,bootstrapped,,New York,,2026-06-26,interaction
+acc_00014,company,OrbitWorks 14,,,,advanced materials,11-50,bootstrapped,no,Manchester,,2026-08-03,interaction
+acc_00015,company,NovaLabs 15,,,,quantum computing,51-200,bootstrapped,yes,Manchester,,2026-01-22,interaction
+acc_00016,company,QuantaDynamics 16,,,,fintech,51-200,seed,no,Lagos,,2026-02-10,interaction
+acc_00017,company,VectorLabs 17,,,,energy storage,51-200,,no,Berlin,,2026-01-09,interaction
+acc_00018,company,OrbitWorks 18,,,,energy storage,51-200,bootstrapped,yes,,,2026-03-13,interaction
+acc_00019,company,OrbitSystems 19,,,,B2B software,1-10,seed,no,London,,2026-02-06,interaction
+acc_00020,company,NovaTech 20,,,,,51-200,Series A,yes,Lagos,,2026-06-18,interaction
+acc_00021,company,FerroTech 21,,,,fintech,,Series A,yes,Bristol,,2026-07-07,interaction
+acc_00022,company,ArcDynamics 22,,,,B2B software,,seed,,Berlin,,2026-01-22,interaction
+acc_00023,company,NovaSystems 23,,,,semiconductors,1-10,bootstrapped,no,Manchester,,2026-06-10,interaction
+acc_00024,company,OrbitTech 24,,,,semiconductors,201-1000,seed,,London,,2026-06-18,interaction
+acc_00025,company,HelixTech 25,,,,B2B software,1-10,Series B,yes,Berlin,,2026-03-01,interaction
+acc_00026,company,VectorTech 26,,,,,51-200,seed,,Berlin,,2026-01-20,interaction
+acc_00027,company,FerroWorks 27,,,,quantum computing,51-200,,,Lagos,,2026-01-04,interaction
+acc_00028,company,NovaTech 28,,,,marketing agency,1-10,Series A,,,,2026-03-16,interaction
+acc_00029,company,QuantaTech 29,,,,B2B software,1-10,,yes,New York,,2026-09-08,interaction
+acc_00030,company,VectorLabs 30,,,,satellite communications,1-10,,no,New York,,2026-04-10,interaction
+acc_00031,company,OrbitLabs 31,,,,advanced materials,11-50,,no,Singapore,,2026-02-03,interaction
+acc_00032,company,QuantaLabs 32,,,,B2B software,11-50,bootstrapped,no,Bristol,,2026-01-07,interaction
+acc_00033,company,NovaTech 33,,,,quantum computing,201-1000,Series B,,Lagos,,2026-04-17,interaction
+acc_00034,company,LumenWorks 34,,,,robotics,51-200,seed,no,Singapore,,2026-08-03,interaction
+acc_00035,company,HelixSystems 35,,,,fintech,51-200,Series B,no,London,,2026-04-11,interaction
+acc_00036,company,HelixWorks 36,,,,fintech,51-200,seed,no,London,,2026-01-14,interaction
+acc_00037,company,ArcSystems 37,,,,energy storage,201-1000,,no,Berlin,,2026-07-17,interaction
+acc_00038,company,LumenLabs 38,,,,robotics,201-1000,,,Berlin,,2026-07-04,interaction
+acc_00039,company,NovaTech 39,,,,satellite communications,11-50,Series B,no,Manchester,,2026-08-22,interaction
+acc_00040,company,ArcSystems 40,,,,B2B software,51-200,Series B,no,New York,,2026-07-09,interaction
+acc_00041,person,Maya Usman,maya.usman245@example.com,@mayausm,,,,,,New York,,2026-09-05,interaction
+acc_00042,person,Noah Walsh,noah.walsh666@example.com,@noahwal,,,,,,New York,,2026-01-29,interaction
+acc_00043,person,Liam Chukwu,liam.chukwu822@example.com,@liamchu,,,,,,,,2026-09-16,interaction
+acc_00044,person,Jon Quayle,jon.quayle260@example.com,@jonqua,,,,,,New York,,2026-10-27,interaction
+acc_00045,person,Ben Xu,ben.xu802@example.com,@benxu,,,,,,,,2026-10-03,interaction
+acc_00046,person,Jon Khan,jon.khan345@example.com,@jonkha,acc_00014,,,,,Bristol,customer,2026-05-14,interaction
+acc_00047,person,Bola Hughes,bola.hughes191@example.com,@bolahug,,,,,,,,2026-06-27,interaction
+acc_00048,person,Maya Vance,maya.vance386@example.com,@mayavan,,,,,,Berlin,,2026-08-20,interaction
+acc_00049,person,Ben Xu,ben.xu301@example.com,@benxu,,,,,,Lagos,,2026-01-09,interaction
+acc_00050,person,Quinn Reid,quinn.reid393@example.com,@quinnrei,,,,,,Bristol,,2026-01-07,interaction
+acc_00051,person,Ada Okafor,ada.okafor311@example.com,@adaoka,,,,,,Bristol,,2026-05-10,interaction
+acc_00052,person,Dev Usman,dev.usman501@example.com,@devusm,,,,,,Bristol,customer,2026-09-08,interaction
+acc_00053,person,Grace Singh,grace.singh118@example.com,@gracesin,,,,,,Singapore,,2026-03-28,interaction
+acc_00054,person,Zane Singh,zane.singh350@example.com,@zanesin,acc_00005,,,,,Lagos,,2026-01-03,interaction
+acc_00055,person,Hugo Mensah,hugo.mensah871@example.com,@hugomen,,,,,,Lagos,,2026-04-09,interaction
+acc_00056,person,Amara Hughes,amara.hughes75@example.com,@amarahug,,,,,,Singapore,customer,2026-02-20,interaction
+acc_00057,person,Tara Green,tara.green115@example.com,@taragre,,,,,,Bristol,,2026-03-26,interaction
+acc_00058,person,Quinn Xu,quinn.xu504@example.com,@quinnxu,acc_00024,,,,,Berlin,,2026-04-21,interaction
+acc_00059,person,Kemi Quayle,kemi.quayle739@example.com,@kemiqua,,,,,,New York,,2026-01-29,interaction
+acc_00060,person,Priya Quayle,priya.quayle203@example.com,@priyaqua,,,,,,,,2026-09-18,interaction
+acc_00061,person,Dev Xu,dev.xu995@example.com,@devxu,,,,,,London,,2026-03-15,interaction
+acc_00062,person,Grace Okafor,grace.okafor616@example.com,@graceoka,acc_00003,,,,,,,2026-02-11,interaction
+acc_00063,person,Liam Khan,liam.khan255@example.com,@liamkha,,,,,,New York,,2026-06-19,interaction
+acc_00064,person,Yara Zhou,yara.zhou384@example.com,@yarazho,,,,,,London,,2026-02-27,interaction
+acc_00065,person,Quinn Adeyemi,quinn.adeyemi17@example.com,@quinnade,,,,,,Berlin,customer,2026-08-14,interaction
+acc_00066,person,Ada Green,ada.green455@example.com,@adagre,,,,,,Manchester,,2026-10-19,interaction
+acc_00067,person,Wen Usman,wen.usman746@example.com,@wenusm,,,,,,Berlin,,2026-03-15,interaction
+acc_00068,person,Dami Green,dami.green409@example.com,@damigre,,,,,,,,2026-03-31,interaction
+acc_00069,person,Sam Nwosu,sam.nwosu244@example.com,@samnwo,acc_00004,,,,,Singapore,,2026-06-06,interaction
+acc_00070,person,Ella Patel,ella.patel841@example.com,@ellapat,,,,,,London,,2026-04-21,interaction
+acc_00071,person,Ada Singh,ada.singh559@example.com,@adasin,,,,,,Bristol,,2026-06-11,interaction
+acc_00072,person,Grace Brown,grace.brown729@example.com,@gracebro,,,,,,Singapore,,2026-01-22,interaction
+acc_00073,person,Zane Walsh,zane.walsh808@example.com,@zanewal,,,,,,Manchester,,2026-10-17,interaction
+acc_00074,person,Dami Ibe,dami.ibe254@example.com,@damiibe,,,,,,Lagos,,2026-09-22,interaction
+acc_00075,person,Dev Young,dev.young770@example.com,@devyou,,,,,,London,,2026-10-18,interaction
+acc_00076,person,Uche Taylor,uche.taylor827@example.com,@uchetay,acc_00029,,,,,Manchester,,2026-05-02,interaction
+acc_00077,person,Ifeoma Young,ifeoma.young943@example.com,@ifeomayou,,,,,,,,2026-01-11,interaction
+acc_00078,person,Chika Davies,chika.davies498@example.com,@chikadav,,,,,,Lagos,,2026-06-14,interaction
+acc_00079,person,Dami Vance,dami.vance862@example.com,@damivan,,,,,,Bristol,,2026-01-28,interaction
+acc_00080,person,Yara Ibe,yara.ibe8@example.com,@yaraibe,,,,,,London,,2026-04-19,interaction
+acc_00081,person,Jon Okafor,jon.okafor251@example.com,@jonoka,,,,,,New York,,2026-07-10,interaction
+acc_00082,person,Dev Evans,dev.evans129@example.com,@deveva,,,,,,Manchester,,2026-08-27,interaction
+acc_00083,person,Chika Chukwu,chika.chukwu604@example.com,@chikachu,,,,,,Manchester,customer,2026-07-21,interaction
+acc_00084,person,Kemi Reid,kemi.reid237@example.com,@kemirei,,,,,,Lagos,,2026-08-10,interaction
+acc_00085,person,Noah Singh,noah.singh454@example.com,@noahsin,,,,,,,,2026-06-09,interaction
+acc_00086,person,Zane Nwosu,zane.nwosu296@example.com,@zanenwo,acc_00024,,,,,Singapore,,2026-06-25,interaction
+acc_00087,person,Dami Chukwu,dami.chukwu144@example.com,@damichu,,,,,,,,2026-03-17,interaction
+acc_00088,person,Xin Singh,xin.singh813@example.com,@xinsin,,,,,,Manchester,,2026-03-10,interaction
+acc_00089,person,Zane Reid,zane.reid979@example.com,@zanerei,,,,,,Berlin,,2026-07-29,interaction
+acc_00090,person,Yara Mensah,yara.mensah750@example.com,@yaramen,,,,,,London,,2026-01-21,interaction
+acc_00091,person,Quinn Hughes,quinn.hughes298@example.com,@quinnhug,,,,,,Manchester,,2026-08-21,interaction
+acc_00092,person,Noah Lee,noah.lee788@example.com,@noahlee,,,,,,Berlin,,2026-08-25,interaction
+acc_00093,person,Chen Walsh,chen.walsh845@example.com,@chenwal,,,,,,New York,,2026-08-02,interaction
+acc_00094,person,Dev Reid,dev.reid734@example.com,@devrei,,,,,,Manchester,,2026-03-02,interaction
+acc_00095,person,Rosa Hughes,rosa.hughes424@example.com,@rosahug,,,,,,London,,2026-03-28,interaction
+acc_00096,person,Zane Jones,zane.jones523@example.com,@zanejon,acc_00018,,,,,Singapore,,2026-03-26,interaction
+acc_00097,person,Uche Adeyemi,uche.adeyemi65@example.com,@ucheade,,,,,,Bristol,,2026-09-08,interaction
+acc_00098,person,Chen Davies,chen.davies716@example.com,@chendav,,,,,,Manchester,,2026-10-10,interaction
+acc_00099,person,Noah Mensah,noah.mensah830@example.com,@noahmen,,,,,,Bristol,,2026-04-18,interaction
+acc_00100,person,Chen Davies,chen.davies431@example.com,@chendav,,,,,,Bristol,,2026-03-17,interaction
+acc_00101,person,Dev Okafor,dev.okafor888@example.com,@devoka,,,,,,Manchester,,2026-03-12,interaction
+acc_00102,person,Dami Lee,dami.lee225@example.com,@damilee,,,,,,London,,2026-07-13,interaction
+acc_00103,person,Chika Okafor,chika.okafor2@example.com,@chikaoka,,,,,,Bristol,,2026-04-07,interaction
+acc_00104,person,Tara Vance,tara.vance845@example.com,@taravan,acc_00012,,,,,Lagos,,2026-06-18,interaction
+acc_00105,person,Dev Usman,dev.usman357@example.com,@devusm,acc_00026,,,,,,,2026-08-18,interaction
+acc_00106,person,Rosa Fofana,rosa.fofana275@example.com,@rosafof,,,,,,,,2026-08-11,interaction
+acc_00107,person,Vik Jones,vik.jones689@example.com,@vikjon,,,,,,Lagos,,2026-06-18,interaction
+acc_00108,person,Hugo Khan,hugo.khan517@example.com,@hugokha,,,,,,New York,,2026-08-11,interaction
+acc_00109,person,Ben Adeyemi,ben.adeyemi767@example.com,@benade,,,,,,London,,2026-02-09,interaction
+acc_00110,person,Yara Walsh,yara.walsh27@example.com,@yarawal,,,,,,Manchester,,2026-04-26,interaction
+acc_00111,person,Priya Nwosu,priya.nwosu729@example.com,@priyanwo,,,,,,Manchester,,2026-08-31,interaction
+acc_00112,person,Sam Fofana,sam.fofana303@example.com,@samfof,acc_00019,,,,,Lagos,,2026-03-16,interaction
+acc_00113,person,Bola Fofana,bola.fofana83@example.com,@bolafof,acc_00024,,,,,New York,,2026-07-30,interaction
+acc_00114,person,Noah Mensah,noah.mensah991@example.com,@noahmen,acc_00027,,,,,Berlin,,2026-09-20,interaction
+acc_00115,person,Uche Zhou,uche.zhou354@example.com,@uchezho,,,,,,,,2026-06-03,interaction
+acc_00116,person,Noah Zhou,noah.zhou658@example.com,@noahzho,,,,,,Lagos,,2026-05-20,interaction
+acc_00117,person,Ella Walsh,ella.walsh558@example.com,@ellawal,,,,,,Berlin,,2026-09-18,interaction
+acc_00118,person,Xin Zhou,xin.zhou756@example.com,@xinzho,,,,,,Bristol,,2026-10-28,interaction
+acc_00119,person,Yara Young,yara.young873@example.com,@yarayou,acc_00008,,,,,Manchester,,2026-04-23,interaction
+acc_00120,person,Xin Reid,xin.reid526@example.com,@xinrei,,,,,,Singapore,,2026-09-18,interaction
+acc_00121,person,Kemi Lee,kemi.lee835@example.com,@kemilee,,,,,,Berlin,,2026-07-28,interaction
+acc_00122,person,Olu Brown,olu.brown185@example.com,@olubro,acc_00023,,,,,,,2026-04-25,interaction
+acc_00123,person,Dami Brown,dami.brown813@example.com,@damibro,,,,,,London,customer,2026-06-23,interaction
+acc_00124,person,Dev Mensah,dev.mensah717@example.com,@devmen,,,,,,Lagos,,2026-10-28,interaction
+acc_00125,person,Yara Walsh,yara.walsh715@example.com,@yarawal,acc_00017,,,,,London,,2026-05-09,interaction
+acc_00126,person,Grace Nwosu,grace.nwosu883@example.com,@gracenwo,,,,,,Lagos,,2026-06-14,interaction
+acc_00127,person,Liam Reid,liam.reid265@example.com,@liamrei,,,,,,Lagos,,2026-01-03,interaction
+acc_00128,person,Dev Singh,dev.singh329@example.com,@devsin,,,,,,Singapore,,2026-10-23,interaction
+acc_00129,person,Dev Chukwu,dev.chukwu306@example.com,@devchu,acc_00015,,,,,,,2026-03-02,interaction
+acc_00130,person,Ben Xu,ben.xu265@example.com,@benxu,acc_00017,,,,,Singapore,,2026-01-11,interaction
+acc_00131,person,Vik Usman,vik.usman465@example.com,@vikusm,,,,,,Bristol,,2026-06-30,interaction
+acc_00132,person,Kemi Khan,kemi.khan292@example.com,@kemikha,acc_00005,,,,,Manchester,,2026-10-05,interaction
+acc_00133,person,Femi Young,femi.young271@example.com,@femiyou,,,,,,New York,,2026-08-20,interaction
+acc_00134,person,Vik Green,vik.green199@example.com,@vikgre,,,,,,Lagos,,2026-10-06,interaction
+acc_00135,person,Chen Walsh,chen.walsh855@example.com,@chenwal,,,,,,Berlin,,2026-07-02,interaction
+acc_00136,person,Uche Chukwu,uche.chukwu886@example.com,@uchechu,,,,,,Lagos,,2026-07-25,interaction
+acc_00137,person,Wen Green,wen.green172@example.com,@wengre,,,,,,Lagos,,2026-10-02,interaction
+acc_00138,person,Liam Okafor,liam.okafor587@example.com,@liamoka,acc_00007,,,,,London,,2026-08-04,interaction
+acc_00139,person,Ifeoma Fofana,ifeoma.fofana172@example.com,@ifeomafof,,,,,,London,,2026-09-02,interaction
+acc_00140,person,Yara Jones,yara.jones686@example.com,@yarajon,acc_00010,,,,,Berlin,,2026-05-20,interaction
+acc_00141,person,Xin Hughes,xin.hughes367@example.com,@xinhug,acc_00038,,,,,New York,,2026-03-28,interaction
+acc_00142,person,Tara Okafor,tara.okafor505@example.com,@taraoka,,,,,,New York,,2026-03-31,interaction
+acc_00143,person,Ada Adeyemi,ada.adeyemi52@example.com,@adaade,,,,,,Singapore,,2026-10-11,interaction
+acc_00144,person,Priya Fofana,priya.fofana119@example.com,@priyafof,,,,,,Singapore,,2026-10-20,interaction
+acc_00145,person,Ben Patel,ben.patel739@example.com,@benpat,,,,,,,,2026-09-23,interaction
+acc_00146,person,Xin Fofana,xin.fofana492@example.com,@xinfof,acc_00031,,,,,London,,2026-10-11,interaction
+acc_00147,person,Sam Fofana,sam.fofana109@example.com,@samfof,,,,,,Manchester,,2026-05-30,interaction
+acc_00148,person,Noah Mensah,noah.mensah821@example.com,@noahmen,,,,,,Manchester,,2026-10-19,interaction
+acc_00149,person,Liam Chukwu,liam.chukwu458@example.com,@liamchu,acc_00025,,,,,Bristol,,2026-05-26,interaction
+acc_00150,person,Dami Patel,dami.patel288@example.com,@damipat,acc_00024,,,,,Singapore,,2026-05-01,interaction
+acc_00151,person,Dev Jones,dev.jones413@example.com,@devjon,,,,,,Singapore,,2026-08-09,interaction
+acc_00152,person,Yara Nwosu,yara.nwosu165@example.com,@yaranwo,acc_00018,,,,,Lagos,,2026-10-23,interaction
+acc_00153,person,Liam Evans,liam.evans566@example.com,@liameva,,,,,,Bristol,,2026-06-25,interaction
+acc_00154,person,Yara Zhou,yara.zhou164@example.com,@yarazho,,,,,,London,,2026-02-18,interaction
+acc_00155,person,Chika Usman,chika.usman788@example.com,@chikausm,,,,,,London,,2026-07-16,interaction
+acc_00156,person,Sam Davies,sam.davies281@example.com,@samdav,,,,,,Berlin,,2026-09-18,interaction
+acc_00157,person,Vik Usman,vik.usman663@example.com,@vikusm,acc_00036,,,,,Berlin,,2026-01-14,interaction
+acc_00158,person,Chika Ibe,chika.ibe66@example.com,@chikaibe,,,,,,Lagos,,2026-01-08,interaction
+acc_00159,person,Uche Reid,uche.reid223@example.com,@ucherei,,,,,,Manchester,,2026-09-30,interaction
+acc_00160,person,Vik Fofana,vik.fofana458@example.com,@vikfof,,,,,,Manchester,,2026-01-06,interaction
+acc_00161,person,Maya Reid,maya.reid386@example.com,@mayarei,acc_00002,,,,,Bristol,,2026-09-23,interaction
+acc_00162,person,Ben Green,ben.green797@example.com,@bengre,,,,,,Singapore,,2026-10-14,interaction
+acc_00163,person,Quinn Walsh,quinn.walsh501@example.com,@quinnwal,,,,,,Berlin,,2026-06-23,interaction
+acc_00164,person,Dami Ibe,dami.ibe322@example.com,@damiibe,,,,,,Bristol,,2026-01-23,interaction
+acc_00165,person,Hugo Evans,hugo.evans203@example.com,@hugoeva,acc_00007,,,,,Lagos,,2026-09-19,interaction
+acc_00166,person,Dev Fofana,dev.fofana939@example.com,@devfof,,,,,,Berlin,,2026-05-10,interaction
+acc_00167,person,Dami Singh,dami.singh756@example.com,@damisin,,,,,,,,2026-06-16,interaction
+acc_00168,person,Ada Taylor,ada.taylor129@example.com,@adatay,acc_00021,,,,,Singapore,,2026-03-03,interaction
+acc_00169,person,Bola Lee,bola.lee231@example.com,@bolalee,acc_00027,,,,,Lagos,,2026-09-11,interaction
+acc_00170,person,Maya Young,maya.young650@example.com,@mayayou,,,,,,Manchester,,2026-06-06,interaction
+acc_00171,person,Rosa Mensah,rosa.mensah423@example.com,@rosamen,,,,,,New York,,2026-05-04,interaction
+acc_00172,person,Jon Khan,jon.khan679@example.com,@jonkha,acc_00005,,,,,,,2026-04-08,interaction
+acc_00173,person,Ben Adeyemi,ben.adeyemi869@example.com,@benade,acc_00032,,,,,New York,,2026-04-03,interaction
+acc_00174,person,Bola Chukwu,bola.chukwu881@example.com,@bolachu,,,,,,,,2026-06-14,interaction
+acc_00175,person,Liam Usman,liam.usman358@example.com,@liamusm,,,,,,Manchester,,2026-06-18,interaction
+acc_00176,person,Hugo Walsh,hugo.walsh416@example.com,@hugowal,,,,,,Bristol,,2026-03-22,interaction
+acc_00177,person,Chika Young,chika.young231@example.com,@chikayou,acc_00018,,,,,Bristol,,2026-10-17,interaction
+acc_00178,person,Dami Singh,dami.singh287@example.com,@damisin,acc_00005,,,,,,,2026-01-30,interaction
+acc_00179,person,Vik Khan,vik.khan107@example.com,@vikkha,,,,,,Berlin,customer,2026-09-30,interaction
+acc_00180,person,Uche Evans,uche.evans149@example.com,@ucheeva,,,,,,Singapore,,2026-01-05,interaction
+acc_00181,person,Ifeoma Reid,ifeoma.reid247@example.com,@ifeomarei,,,,,,Berlin,,2026-09-08,interaction
+acc_00182,person,Amara Usman,amara.usman599@example.com,@amarausm,,,,,,London,,2026-10-07,interaction
+acc_00183,person,Vik Singh,vik.singh574@example.com,@viksin,,,,,,,,2026-09-17,interaction
+acc_00184,person,Zane Taylor,zane.taylor43@example.com,@zanetay,acc_00020,,,,,Singapore,,2026-06-06,interaction
+acc_00185,person,Dami Okafor,dami.okafor724@example.com,@damioka,acc_00021,,,,,Lagos,,2026-08-22,interaction
+acc_00186,person,Vik Khan,vik.khan540@example.com,@vikkha,,,,,,Manchester,,2026-10-26,interaction
+acc_00187,person,Bola Ibe,bola.ibe671@example.com,@bolaibe,,,,,,London,,2026-06-27,interaction
+acc_00188,person,Jon Ibe,jon.ibe511@example.com,@jonibe,,,,,,Manchester,,2026-08-19,interaction
+acc_00189,person,Ben Vance,ben.vance643@example.com,@benvan,,,,,,,,2026-09-05,interaction
+acc_00190,person,Ada Usman,ada.usman725@example.com,@adausm,,,,,,New York,,2026-07-30,interaction
+acc_00191,person,Priya Reid,priya.reid835@example.com,@priyarei,,,,,,Manchester,,2026-10-11,interaction
+acc_00192,person,Dev Chukwu,dev.chukwu224@example.com,@devchu,acc_00015,,,,,Singapore,,2026-08-17,interaction
+acc_00193,person,Bola Walsh,bola.walsh705@example.com,@bolawal,,,,,,Singapore,,2026-10-05,interaction
+acc_00194,person,Jon Fofana,jon.fofana266@example.com,@jonfof,,,,,,,,2026-10-02,interaction
+acc_00195,person,Rosa Nwosu,rosa.nwosu504@example.com,@rosanwo,acc_00033,,,,,,,2026-07-14,interaction
+acc_00196,person,Uche Reid,uche.reid875@example.com,@ucherei,acc_00026,,,,,Bristol,,2026-04-25,interaction
+acc_00197,person,Xin Hughes,xin.hughes172@example.com,@xinhug,,,,,,New York,,2026-08-03,interaction
+acc_00198,person,Chika Green,chika.green696@example.com,@chikagre,,,,,,London,,2026-05-13,interaction
+acc_00199,person,Dev Lee,dev.lee672@example.com,@devlee,,,,,,Singapore,,2026-07-22,interaction
+acc_00200,person,Tara Vance,tara.vance464@example.com,@taravan,,,,,,,,2026-05-01,interaction
+acc_00201,person,Vik Walsh,vik.walsh852@example.com,@vikwal,,,,,,Singapore,,2026-02-28,interaction
+acc_00202,person,Grace Davies,grace.davies793@example.com,@gracedav,,,,,,,,2026-06-06,interaction
+acc_00203,person,Olu Singh,olu.singh791@example.com,@olusin,acc_00031,,,,,,,2026-10-02,interaction
+acc_00204,person,Dev Walsh,dev.walsh292@example.com,@devwal,,,,,,Lagos,,2026-03-13,interaction
+acc_00205,person,Sam Davies,sam.davies748@example.com,@samdav,,,,,,Singapore,,2026-06-11,interaction
+acc_00206,person,Yara Adeyemi,yara.adeyemi587@example.com,@yaraade,,,,,,Berlin,,2026-03-05,interaction
+acc_00207,person,Olu Evans,olu.evans645@example.com,@olueva,acc_00028,,,,,Bristol,,2026-06-23,interaction
+acc_00208,person,Tara Jones,tara.jones30@example.com,@tarajon,acc_00006,,,,,New York,,2026-02-28,interaction
+acc_00209,person,Dami Reid,dami.reid990@example.com,@damirei,,,,,,Berlin,,2026-07-07,interaction
+acc_00210,person,Ella Brown,ella.brown374@example.com,@ellabro,,,,,,,,2026-06-30,interaction
+acc_00211,person,Sam Khan,sam.khan853@example.com,@samkha,,,,,,,,2026-03-06,interaction
+acc_00212,person,Jon Lee,jon.lee814@example.com,@jonlee,,,,,,Manchester,,2026-04-01,interaction
+acc_00213,person,Vik Vance,vik.vance741@example.com,@vikvan,acc_00009,,,,,Lagos,,2026-07-14,interaction
+acc_00214,person,Wen Fofana,wen.fofana255@example.com,@wenfof,,,,,,Lagos,,2026-04-17,interaction
+acc_00215,person,Rosa Singh,rosa.singh265@example.com,@rosasin,acc_00009,,,,,Bristol,,2026-07-28,interaction
+acc_00216,person,Kemi Vance,kemi.vance63@example.com,@kemivan,,,,,,Berlin,,2026-05-14,interaction
+acc_00217,person,Vik Lee,vik.lee961@example.com,@viklee,acc_00004,,,,,Manchester,customer,2026-04-11,interaction
+acc_00218,person,Rosa Khan,rosa.khan629@example.com,@rosakha,,,,,,New York,customer,2026-02-16,interaction
+acc_00219,person,Femi Zhou,femi.zhou53@example.com,@femizho,,,,,,Manchester,,2026-08-31,interaction
+acc_00220,person,Ifeoma Singh,ifeoma.singh801@example.com,@ifeomasin,,,,,,,,2026-10-07,interaction
+acc_00221,person,Kemi Jones,kemi.jones343@example.com,@kemijon,,,,,,Berlin,,2026-06-11,interaction
+acc_00222,person,Ifeoma Taylor,ifeoma.taylor519@example.com,@ifeomatay,,,,,,Bristol,,2026-03-04,interaction
+acc_00223,person,Wen Zhou,wen.zhou255@example.com,@wenzho,,,,,,Manchester,,2026-04-18,interaction
+acc_00224,person,Zane Young,zane.young393@example.com,@zaneyou,,,,,,,,2026-10-07,interaction
+acc_00225,person,Sam Okafor,sam.okafor306@example.com,@samoka,,,,,,London,,2026-05-30,interaction
+acc_00226,person,Maya Adeyemi,maya.adeyemi4@example.com,@mayaade,,,,,,Berlin,,2026-06-10,interaction
+acc_00227,person,Yara Walsh,yara.walsh542@example.com,@yarawal,,,,,,New York,,2026-03-16,interaction
+acc_00228,person,Femi Evans,femi.evans781@example.com,@femieva,acc_00039,,,,,Berlin,,2026-10-26,interaction
+acc_00229,person,Tara Reid,tara.reid416@example.com,@tararei,,,,,,Manchester,,2026-02-13,interaction
+acc_00230,person,Dami Patel,dami.patel28@example.com,@damipat,,,,,,Berlin,,2026-09-23,interaction
+acc_00231,person,Maya Taylor,maya.taylor27@example.com,@mayatay,,,,,,Bristol,,2026-07-01,interaction
+acc_00232,person,Jon Lee,jon.lee296@example.com,@jonlee,,,,,,Bristol,,2026-09-05,interaction
+acc_00233,person,Olu Patel,olu.patel718@example.com,@olupat,,,,,,,,2026-08-26,interaction
+acc_00234,person,Chika Quayle,chika.quayle126@example.com,@chikaqua,,,,,,London,,2026-07-01,interaction
+acc_00235,person,Dami Fofana,dami.fofana948@example.com,@damifof,,,,,,Bristol,,2026-01-11,interaction
+acc_00236,person,Xin Chukwu,xin.chukwu537@example.com,@xinchu,,,,,,Berlin,,2026-09-01,interaction
+acc_00237,person,Ella Green,ella.green395@example.com,@ellagre,,,,,,Manchester,,2026-07-16,interaction
+acc_00238,person,Quinn Mensah,quinn.mensah159@example.com,@quinnmen,,,,,,Bristol,,2026-07-31,interaction
+acc_00239,person,Ella Brown,ella.brown37@example.com,@ellabro,acc_00020,,,,,Singapore,,2026-08-17,interaction
+acc_00240,person,Noah Quayle,noah.quayle979@example.com,@noahqua,acc_00030,,,,,Singapore,,2026-09-25,interaction
+acc_00241,person,Hugo Green,hugo.green29@example.com,@hugogre,,,,,,New York,,2026-07-21,interaction
+acc_00242,person,Amara Taylor,amara.taylor774@example.com,@amaratay,acc_00022,,,,,London,,2026-03-20,interaction
+acc_00243,person,Ifeoma Reid,ifeoma.reid869@example.com,@ifeomarei,acc_00040,,,,,Singapore,customer,2026-08-16,interaction
+acc_00244,person,Grace Xu,grace.xu723@example.com,@gracexu,acc_00004,,,,,Singapore,,2026-05-10,interaction
+acc_00245,person,Chen Jones,chen.jones123@example.com,@chenjon,acc_00027,,,,,Bristol,,2026-09-12,interaction
+acc_00246,person,Quinn Fofana,quinn.fofana849@example.com,@quinnfof,,,,,,Berlin,,2026-09-19,interaction
+acc_00247,person,Quinn Young,quinn.young233@example.com,@quinnyou,acc_00016,,,,,London,,2026-07-14,interaction
+acc_00248,person,Xin Xu,xin.xu18@example.com,@xinxu,,,,,,Bristol,,2026-07-01,interaction
+acc_00249,person,Zane Usman,zane.usman536@example.com,@zaneusm,,,,,,New York,,2026-02-01,interaction
+acc_00250,person,Jon Young,jon.young221@example.com,@jonyou,,,,,,New York,customer,2026-09-17,interaction
+acc_00251,person,Kemi Reid,kemi.reid659@example.com,@kemirei,,,,,,Lagos,,2026-08-08,interaction
+acc_00252,person,Sam Zhou,sam.zhou492@example.com,@samzho,,,,,,Berlin,,2026-07-27,interaction
+acc_00253,person,Priya Vance,priya.vance936@example.com,@priyavan,acc_00040,,,,,London,,2026-08-17,interaction
+acc_00254,person,Ella Jones,ella.jones23@example.com,@ellajon,acc_00034,,,,,Singapore,,2026-08-24,interaction
+acc_00255,person,Kemi Chukwu,kemi.chukwu941@example.com,@kemichu,acc_00019,,,,,Berlin,,2026-02-27,interaction
+acc_00256,person,Hugo Hughes,hugo.hughes681@example.com,@hugohug,,,,,,New York,,2026-07-04,interaction
+acc_00257,person,Yara Ibe,yara.ibe202@example.com,@yaraibe,acc_00027,,,,,Bristol,,2026-10-15,interaction
+acc_00258,person,Chen Singh,chen.singh890@example.com,@chensin,,,,,,Lagos,,2026-08-25,interaction
+acc_00259,person,Uche Zhou,uche.zhou656@example.com,@uchezho,,,,,,Manchester,,2026-07-15,interaction
+acc_00260,person,Yara Khan,yara.khan573@example.com,@yarakha,acc_00030,,,,,Lagos,,2026-04-27,interaction
+acc_00261,person,Tara Okafor,tara.okafor948@example.com,@taraoka,,,,,,London,,2026-09-01,interaction
+acc_00262,person,Rosa Zhou,rosa.zhou309@example.com,@rosazho,,,,,,London,,2026-05-18,interaction
+acc_00263,person,Vik Lee,vik.lee636@example.com,@viklee,acc_00028,,,,,,,2026-05-16,interaction
+acc_00264,person,Grace Patel,grace.patel116@example.com,@gracepat,,,,,,Bristol,,2026-09-26,interaction
+acc_00265,person,Ada Xu,ada.xu22@example.com,@adaxu,,,,,,Berlin,,2026-10-07,interaction
+acc_00266,person,Tara Taylor,tara.taylor138@example.com,@taratay,,,,,,Bristol,,2026-06-19,interaction
+acc_00267,person,Priya Walsh,priya.walsh413@example.com,@priyawal,,,,,,Singapore,,2026-09-21,interaction
+acc_00268,person,Noah Evans,noah.evans603@example.com,@noaheva,,,,,,Berlin,,2026-08-30,interaction
+acc_00269,person,Quinn Nwosu,quinn.nwosu51@example.com,@quinnnwo,,,,,,Manchester,,2026-02-22,interaction
+acc_00270,person,Bola Walsh,bola.walsh442@example.com,@bolawal,,,,,,Singapore,,2026-09-02,interaction
+acc_00271,person,Chen Nwosu,chen.nwosu412@example.com,@chennwo,,,,,,London,,2026-02-05,interaction
+acc_00272,person,Grace Hughes,grace.hughes454@example.com,@gracehug,acc_00026,,,,,New York,,2026-02-08,interaction
+acc_00273,person,Amara Lee,amara.lee33@example.com,@amaralee,,,,,,New York,,2026-04-02,interaction
+acc_00274,person,Noah Reid,noah.reid339@example.com,@noahrei,,,,,,Manchester,,2026-01-19,interaction
+acc_00275,person,Ben Adeyemi,ben.adeyemi190@example.com,@benade,,,,,,Berlin,,2026-07-16,interaction
+acc_00276,person,Priya Usman,priya.usman57@example.com,@priyausm,,,,,,Lagos,,2026-05-02,interaction
+acc_00277,person,Dev Zhou,dev.zhou762@example.com,@devzho,,,,,,London,,2026-02-12,interaction
+acc_00278,person,Xin Lee,xin.lee854@example.com,@xinlee,,,,,,,customer,2026-10-20,interaction
+acc_00279,person,Ella Okafor,ella.okafor740@example.com,@ellaoka,,,,,,,,2026-08-17,interaction
+acc_00280,person,Ben Young,ben.young989@example.com,@benyou,,,,,,Lagos,,2026-05-21,interaction
+acc_00281,person,Olu Singh,olu.singh964@example.com,@olusin,acc_00011,,,,,London,,2026-10-19,interaction
+acc_00282,person,Ifeoma Lee,ifeoma.lee476@example.com,@ifeomalee,,,,,,Manchester,,2026-03-22,interaction
+acc_00283,person,Chen Taylor,chen.taylor928@example.com,@chentay,,,,,,,,2026-07-25,interaction
+acc_00284,person,Yara Adeyemi,yara.adeyemi979@example.com,@yaraade,acc_00022,,,,,Singapore,,2026-02-07,interaction
+acc_00285,person,Bola Xu,bola.xu523@example.com,@bolaxu,,,,,,London,,2026-10-24,interaction
+acc_00286,person,Amara Fofana,amara.fofana704@example.com,@amarafof,,,,,,Berlin,,2026-02-28,interaction
+acc_00287,person,Dev Lee,dev.lee103@example.com,@devlee,acc_00004,,,,,Singapore,,2026-04-04,interaction
+acc_00288,person,Chen Quayle,chen.quayle844@example.com,@chenqua,acc_00018,,,,,Manchester,,2026-04-16,interaction
+acc_00289,person,Ifeoma Walsh,ifeoma.walsh645@example.com,@ifeomawal,,,,,,Manchester,,2026-06-30,interaction
+acc_00290,person,Hugo Hughes,hugo.hughes739@example.com,@hugohug,acc_00026,,,,,Singapore,,2026-09-09,interaction
+acc_00291,person,Ifeoma Zhou,ifeoma.zhou380@example.com,@ifeomazho,,,,,,Bristol,,2026-09-21,interaction
+acc_00292,person,Vik Zhou,vik.zhou299@example.com,@vikzho,acc_00037,,,,,Berlin,,2026-04-07,interaction
+acc_00293,person,Chika Xu,chika.xu625@example.com,@chikaxu,,,,,,Bristol,,2026-04-02,interaction
+acc_00294,person,Dev Brown,dev.brown134@example.com,@devbro,acc_00027,,,,,London,,2026-06-30,interaction
+acc_00295,person,Olu Taylor,olu.taylor738@example.com,@olutay,acc_00014,,,,,,,2026-04-16,interaction
+acc_00296,person,Olu Mensah,olu.mensah591@example.com,@olumen,,,,,,Bristol,,2026-04-02,interaction
+acc_00297,person,Ella Davies,ella.davies752@example.com,@elladav,acc_00014,,,,,London,,2026-06-12,interaction
+acc_00298,person,Noah Reid,noah.reid949@example.com,@noahrei,,,,,,Singapore,,2026-04-20,interaction
+acc_00299,person,Amara Nwosu,amara.nwosu461@example.com,@amaranwo,acc_00025,,,,,Bristol,,2026-02-10,interaction
+acc_00300,person,Noah Nwosu,noah.nwosu401@example.com,@noahnwo,,,,,,Lagos,,2026-02-19,interaction
+acc_00301,person,Hugo Nwosu,hugo.nwosu565@example.com,@hugonwo,,,,,,,,2026-04-15,interaction
+acc_00302,person,Tara Evans,tara.evans36@example.com,@taraeva,acc_00022,,,,,Lagos,,2026-01-16,interaction
+acc_00303,person,Tara Vance,tara.vance620@example.com,@taravan,,,,,,,,2026-04-11,interaction
+acc_00304,person,Kemi Reid,kemi.reid710@example.com,@kemirei,acc_00020,,,,,Bristol,,2026-10-07,interaction
+acc_00305,person,Hugo Walsh,hugo.walsh942@example.com,@hugowal,acc_00016,,,,,Berlin,,2026-02-02,interaction
+acc_00306,person,Femi Quayle,femi.quayle5@example.com,@femiqua,,,,,,New York,,2026-09-24,interaction
+acc_00307,person,Chen Jones,chen.jones428@example.com,@chenjon,,,,,,,,2026-06-14,interaction
+acc_00308,person,Tara Adeyemi,tara.adeyemi570@example.com,@taraade,,,,,,Berlin,,2026-03-27,interaction
+acc_00309,person,Sam Nwosu,sam.nwosu279@example.com,@samnwo,,,,,,Bristol,,2026-09-23,interaction
+acc_00310,person,Femi Nwosu,femi.nwosu925@example.com,@feminwo,,,,,,Berlin,,2026-10-17,interaction
+acc_00311,person,Yara Jones,yara.jones812@example.com,@yarajon,,,,,,New York,,2026-01-21,interaction
+acc_00312,person,Priya Young,priya.young553@example.com,@priyayou,,,,,,New York,,2026-02-18,interaction
+acc_00313,person,Jon Vance,jon.vance925@example.com,@jonvan,,,,,,Manchester,,2026-02-06,interaction
+acc_00314,person,Ada Adeyemi,ada.adeyemi432@example.com,@adaade,,,,,,New York,,2026-07-05,interaction
+acc_00315,person,Yara Ibe,yara.ibe164@example.com,@yaraibe,,,,,,Lagos,,2026-10-05,interaction
+acc_00316,person,Yara Mensah,yara.mensah482@example.com,@yaramen,acc_00019,,,,,New York,,2026-08-02,interaction
+acc_00317,person,Wen Green,wen.green105@example.com,@wengre,,,,,,Berlin,,2026-09-23,interaction
+acc_00318,person,Ada Hughes,ada.hughes963@example.com,@adahug,,,,,,New York,,2026-01-03,interaction
+acc_00319,person,Grace Usman,grace.usman467@example.com,@graceusm,acc_00031,,,,,Singapore,,2026-01-22,interaction
+acc_00320,person,Ben Chukwu,ben.chukwu524@example.com,@benchu,acc_00039,,,,,New York,,2026-03-26,interaction
+acc_00321,person,Olu Chukwu,olu.chukwu216@example.com,@oluchu,,,,,,New York,,2026-08-23,interaction
+acc_00322,person,Ella Brown,ella.brown824@example.com,@ellabro,acc_00014,,,,,,,2026-01-28,interaction
+acc_00323,person,Ada Quayle,ada.quayle501@example.com,@adaqua,acc_00005,,,,,London,,2026-09-12,interaction
+acc_00324,person,Kemi Ibe,kemi.ibe24@example.com,@kemiibe,,,,,,New York,,2026-02-27,interaction
+acc_00325,person,Xin Vance,xin.vance584@example.com,@xinvan,acc_00019,,,,,Berlin,,2026-05-07,interaction
+acc_00326,person,Dami Mensah,dami.mensah778@example.com,@damimen,acc_00001,,,,,Singapore,,2026-06-25,interaction
+acc_00327,person,Priya Taylor,priya.taylor412@example.com,@priyatay,acc_00007,,,,,Manchester,,2026-07-25,interaction
+acc_00328,person,Rosa Quayle,rosa.quayle535@example.com,@rosaqua,,,,,,Bristol,,2026-05-05,interaction
+acc_00329,person,Jon Young,jon.young550@example.com,@jonyou,,,,,,Lagos,,2026-03-05,interaction
+acc_00330,person,Amara Jones,amara.jones149@example.com,@amarajon,,,,,,New York,,2026-03-30,interaction
+acc_00331,person,Olu Walsh,olu.walsh495@example.com,@oluwal,,,,,,Singapore,,2026-04-23,interaction
+acc_00332,person,Sam Taylor,sam.taylor820@example.com,@samtay,,,,,,Manchester,,2026-09-23,interaction
+acc_00333,person,Amara Singh,amara.singh583@example.com,@amarasin,,,,,,Berlin,,2026-02-20,interaction
+acc_00334,person,Hugo Brown,hugo.brown907@example.com,@hugobro,acc_00019,,,,,Bristol,,2026-04-19,interaction
+acc_00335,person,Grace Singh,grace.singh89@example.com,@gracesin,,,,,,Manchester,,2026-02-25,interaction
+acc_00336,person,Zane Hughes,zane.hughes60@example.com,@zanehug,,,,,,New York,,2026-06-05,interaction
+acc_00337,person,Yara Okafor,yara.okafor165@example.com,@yaraoka,,,,,,,,2026-08-27,interaction
+acc_00338,person,Uche Vance,uche.vance434@example.com,@uchevan,,,,,,London,,2026-05-16,interaction
+acc_00339,person,Grace Davies,grace.davies944@example.com,@gracedav,,,,,,Bristol,,2026-02-12,interaction
+acc_00340,person,Rosa Mensah,rosa.mensah339@example.com,@rosamen,,,,,,Manchester,,2026-07-25,interaction
+acc_00341,person,Xin Taylor,xin.taylor608@example.com,@xintay,acc_00040,,,,,Bristol,,2026-08-11,interaction
+acc_00342,person,Ella Davies,ella.davies375@example.com,@elladav,,,,,,Manchester,,2026-08-28,interaction
+acc_00343,person,Liam Evans,liam.evans851@example.com,@liameva,,,,,,New York,,2026-10-01,interaction
+acc_00344,person,Kemi Taylor,kemi.taylor571@example.com,@kemitay,,,,,,Singapore,,2026-10-24,interaction
+acc_00345,person,Yara Zhou,yara.zhou431@example.com,@yarazho,,,,,,Bristol,,2026-03-02,interaction
+acc_00346,person,Ifeoma Jones,ifeoma.jones913@example.com,@ifeomajon,,,,,,Manchester,,2026-07-17,interaction
+acc_00347,person,Ifeoma Lee,ifeoma.lee918@example.com,@ifeomalee,acc_00009,,,,,Lagos,,2026-06-11,interaction
+acc_00348,person,Olu Adeyemi,olu.adeyemi790@example.com,@oluade,acc_00029,,,,,New York,,2026-05-29,interaction
+acc_00349,person,Priya Khan,priya.khan458@example.com,@priyakha,,,,,,New York,,2026-06-14,interaction
+acc_00350,person,Kemi Taylor,kemi.taylor816@example.com,@kemitay,,,,,,Bristol,,2026-05-13,interaction
+acc_00351,person,Sam Patel,sam.patel264@example.com,@sampat,,,,,,Lagos,,2026-10-16,interaction
+acc_00352,person,Ella Hughes,ella.hughes715@example.com,@ellahug,,,,,,,,2026-05-14,interaction
+acc_00353,person,Dev Taylor,dev.taylor15@example.com,@devtay,,,,,,,,2026-01-17,interaction
+acc_00354,person,Quinn Okafor,quinn.okafor630@example.com,@quinnoka,acc_00006,,,,,,,2026-07-21,interaction
+acc_00355,person,Noah Lee,noah.lee722@example.com,@noahlee,acc_00030,,,,,Lagos,,2026-04-16,interaction
+acc_00356,person,Priya Zhou,priya.zhou281@example.com,@priyazho,,,,,,Berlin,,2026-10-24,interaction
+acc_00357,person,Ella Young,ella.young597@example.com,@ellayou,acc_00001,,,,,Singapore,,2026-04-04,interaction
+acc_00358,person,Ada Taylor,ada.taylor65@example.com,@adatay,,,,,,New York,,2026-05-01,interaction
+acc_00359,person,Dami Mensah,dami.mensah923@example.com,@damimen,acc_00011,,,,,London,,2026-01-24,interaction
+acc_00360,person,Vik Reid,vik.reid650@example.com,@vikrei,,,,,,Singapore,,2026-01-28,interaction
+acc_00361,person,Xin Quayle,xin.quayle321@example.com,@xinqua,,,,,,Bristol,,2026-03-07,interaction
+acc_00362,person,Chika Ibe,chika.ibe691@example.com,@chikaibe,acc_00002,,,,,New York,,2026-05-08,interaction
+acc_00363,person,Ifeoma Reid,ifeoma.reid397@example.com,@ifeomarei,,,,,,Singapore,,2026-06-04,interaction
+acc_00364,person,Liam Vance,liam.vance333@example.com,@liamvan,,,,,,Singapore,,2026-06-25,interaction
+acc_00365,person,Chika Young,chika.young922@example.com,@chikayou,,,,,,London,,2026-08-30,interaction
+acc_00366,person,Ifeoma Reid,ifeoma.reid847@example.com,@ifeomarei,,,,,,Manchester,customer,2026-05-29,interaction
+acc_00367,person,Bola Adeyemi,bola.adeyemi933@example.com,@bolaade,,,,,,Lagos,,2026-06-04,interaction
+acc_00368,person,Ella Green,ella.green266@example.com,@ellagre,,,,,,Singapore,,2026-09-07,interaction
+acc_00369,person,Femi Singh,femi.singh77@example.com,@femisin,,,,,,,,2026-07-01,interaction
+acc_00370,person,Grace Evans,grace.evans542@example.com,@graceeva,acc_00002,,,,,London,,2026-09-04,interaction
+acc_00371,person,Kemi Usman,kemi.usman61@example.com,@kemiusm,,,,,,Singapore,,2026-07-07,interaction
+acc_00372,person,Liam Khan,liam.khan762@example.com,@liamkha,,,,,,Singapore,,2026-08-29,interaction
+acc_00373,person,Bola Zhou,bola.zhou537@example.com,@bolazho,,,,,,Bristol,,2026-03-20,interaction
+acc_00374,person,Zane Young,zane.young279@example.com,@zaneyou,,,,,,Berlin,,2026-01-27,interaction
+acc_00375,person,Ada Zhou,ada.zhou619@example.com,@adazho,,,,,,Lagos,,2026-09-30,interaction
+acc_00376,person,Tara Okafor,tara.okafor665@example.com,@taraoka,,,,,,Manchester,,2026-04-14,interaction
+acc_00377,person,Ifeoma Young,ifeoma.young785@example.com,@ifeomayou,acc_00010,,,,,Singapore,,2026-01-16,interaction
+acc_00378,person,Ifeoma Usman,ifeoma.usman716@example.com,@ifeomausm,acc_00035,,,,,Bristol,,2026-04-24,interaction
+acc_00379,person,Uche Singh,uche.singh57@example.com,@uchesin,,,,,,Lagos,,2026-03-14,interaction
+acc_00380,person,Xin Ibe,xin.ibe827@example.com,@xinibe,acc_00002,,,,,Bristol,,2026-08-24,interaction
+acc_00381,person,Chen Xu,chen.xu865@example.com,@chenxu,acc_00023,,,,,New York,,2026-03-20,interaction
+acc_00382,person,Ben Quayle,ben.quayle23@example.com,@benqua,,,,,,Bristol,,2026-05-11,interaction
+acc_00383,person,Jon Quayle,jon.quayle337@example.com,@jonqua,acc_00006,,,,,Berlin,,2026-09-19,interaction
+acc_00384,person,Ifeoma Mensah,ifeoma.mensah836@example.com,@ifeomamen,,,,,,,,2026-04-18,interaction
+acc_00385,person,Liam Davies,liam.davies828@example.com,@liamdav,,,,,,Lagos,,2026-04-14,interaction
+acc_00386,person,Maya Mensah,maya.mensah155@example.com,@mayamen,,,,,,Lagos,,2026-06-19,interaction
+acc_00387,person,Bola Ibe,bola.ibe268@example.com,@bolaibe,,,,,,New York,,2026-10-28,interaction
+acc_00388,person,Chen Vance,chen.vance751@example.com,@chenvan,,,,,,Berlin,,2026-05-01,interaction
+acc_00389,person,Chika Davies,chika.davies214@example.com,@chikadav,acc_00004,,,,,Berlin,,2026-08-27,interaction
+acc_00390,person,Wen Nwosu,wen.nwosu274@example.com,@wennwo,,,,,,London,,2026-10-18,interaction
+acc_00391,person,Liam Xu,liam.xu853@example.com,@liamxu,acc_00014,,,,,London,,2026-05-11,interaction
+acc_00392,person,Noah Evans,noah.evans505@example.com,@noaheva,,,,,,Berlin,,2026-09-11,interaction
+acc_00393,person,Liam Nwosu,liam.nwosu522@example.com,@liamnwo,,,,,,New York,,2026-02-24,interaction
+acc_00394,person,Liam Zhou,liam.zhou563@example.com,@liamzho,,,,,,Berlin,,2026-04-15,interaction
+acc_00395,person,Dev Evans,dev.evans606@example.com,@deveva,acc_00018,,,,,London,,2026-07-10,interaction
+acc_00396,person,Priya Brown,priya.brown92@example.com,@priyabro,,,,,,London,,2026-04-05,interaction
+acc_00397,person,Sam Lee,sam.lee723@example.com,@samlee,,,,,,Berlin,,2026-04-25,interaction
+acc_00398,person,Hugo Patel,hugo.patel975@example.com,@hugopat,acc_00038,,,,,Lagos,,2026-08-17,interaction
+acc_00399,person,Amara Adeyemi,amara.adeyemi813@example.com,@amaraade,acc_00028,,,,,Lagos,,2026-02-23,interaction
+acc_00400,person,Tara Lee,tara.lee619@example.com,@taralee,,,,,,Bristol,,2026-03-06,interaction
+acc_00401,person,Tara Davies,tara.davies852@example.com,@taradav,,,,,,Singapore,customer,2026-04-13,interaction
+acc_00402,person,Ella Okafor,ella.okafor825@example.com,@ellaoka,,,,,,Berlin,,2026-08-29,interaction
+acc_00403,person,Priya Usman,priya.usman952@example.com,@priyausm,acc_00033,,,,,Lagos,,2026-10-08,interaction
+acc_00404,person,Zane Zhou,zane.zhou660@example.com,@zanezho,,,,,,New York,,2026-10-06,interaction
+acc_00405,person,Amara Singh,amara.singh437@example.com,@amarasin,acc_00010,,,,,,,2026-04-05,interaction
+acc_00406,person,Liam Reid,liam.reid859@example.com,@liamrei,,,,,,Berlin,,2026-02-13,interaction
+acc_00407,person,Ifeoma Quayle,ifeoma.quayle549@example.com,@ifeomaqua,,,,,,Singapore,,2026-03-26,interaction
+acc_00408,person,Jon Quayle,jon.quayle76@example.com,@jonqua,,,,,,Lagos,,2026-02-23,interaction
+acc_00409,person,Wen Mensah,wen.mensah951@example.com,@wenmen,,,,,,Lagos,,2026-01-05,interaction
+acc_00410,person,Chen Patel,chen.patel422@example.com,@chenpat,,,,,,Singapore,,2026-04-09,interaction
+acc_00411,person,Chen Fofana,chen.fofana452@example.com,@chenfof,,,,,,Berlin,,2026-01-10,interaction
+acc_00412,person,Dev Patel,dev.patel375@example.com,@devpat,,,,,,Berlin,customer,2026-01-05,interaction
+acc_00413,person,Quinn Chukwu,quinn.chukwu756@example.com,@quinnchu,acc_00036,,,,,Manchester,,2026-05-29,interaction
+acc_00414,person,Kemi Reid,kemi.reid385@example.com,@kemirei,,,,,,Lagos,,2026-03-29,interaction
+acc_00415,person,Quinn Adeyemi,quinn.adeyemi247@example.com,@quinnade,,,,,,Bristol,,2026-05-23,interaction
+acc_00416,person,Ada Green,ada.green376@example.com,@adagre,,,,,,Berlin,,2026-09-04,interaction
+acc_00417,person,Wen Green,wen.green179@example.com,@wengre,,,,,,London,,2026-06-01,interaction
+acc_00418,person,Vik Ibe,vik.ibe418@example.com,@vikibe,,,,,,Berlin,,2026-02-07,interaction
+acc_00419,person,Chika Fofana,chika.fofana989@example.com,@chikafof,,,,,,Bristol,,2026-06-27,interaction
+acc_00420,person,Priya Mensah,priya.mensah267@example.com,@priyamen,acc_00039,,,,,Singapore,,2026-03-02,interaction
+acc_00421,person,Quinn Khan,quinn.khan392@example.com,@quinnkha,,,,,,New York,,2026-03-20,interaction
+acc_00422,person,Zane Reid,zane.reid80@example.com,@zanerei,,,,,,,,2026-04-01,interaction
+acc_00423,person,Ifeoma Nwosu,ifeoma.nwosu755@example.com,@ifeomanwo,acc_00039,,,,,Berlin,,2026-05-18,interaction
+acc_00424,person,Grace Patel,grace.patel860@example.com,@gracepat,,,,,,New York,,2026-10-11,interaction
+acc_00425,person,Yara Green,yara.green184@example.com,@yaragre,,,,,,Bristol,,2026-05-06,interaction
+acc_00426,person,Xin Usman,xin.usman217@example.com,@xinusm,,,,,,Singapore,,2026-08-31,interaction
+acc_00427,person,Chen Davies,chen.davies640@example.com,@chendav,acc_00035,,,,,London,,2026-02-27,interaction
+acc_00428,person,Uche Brown,uche.brown809@example.com,@uchebro,acc_00016,,,,,New York,,2026-03-23,interaction
+acc_00429,person,Wen Usman,wen.usman690@example.com,@wenusm,acc_00035,,,,,Singapore,,2026-05-21,interaction
+acc_00430,person,Jon Singh,jon.singh677@example.com,@jonsin,,,,,,New York,,2026-05-22,interaction
+acc_00431,person,Jon Singh,jon.singh107@example.com,@jonsin,,,,,,Berlin,,2026-01-14,interaction
+acc_00432,person,Xin Khan,xin.khan673@example.com,@xinkha,,,,,,Berlin,,2026-09-09,interaction
+acc_00433,person,Femi Hughes,femi.hughes668@example.com,@femihug,,,,,,London,,2026-10-14,interaction
+acc_00434,person,Quinn Fofana,quinn.fofana815@example.com,@quinnfof,,,,,,Singapore,,2026-05-06,interaction
+acc_00435,person,Amara Jones,amara.jones934@example.com,@amarajon,acc_00018,,,,,London,,2026-03-21,interaction
+acc_00436,person,Chika Zhou,chika.zhou741@example.com,@chikazho,,,,,,Manchester,,2026-06-28,interaction
+acc_00437,person,Ben Patel,ben.patel863@example.com,@benpat,,,,,,Singapore,,2026-05-23,interaction
+acc_00438,person,Ifeoma Reid,ifeoma.reid977@example.com,@ifeomarei,,,,,,New York,,2026-10-25,interaction
+acc_00439,person,Uche Adeyemi,uche.adeyemi995@example.com,@ucheade,acc_00026,,,,,Manchester,,2026-01-31,interaction
+acc_00440,person,Olu Khan,olu.khan265@example.com,@olukha,,,,,,Lagos,,2026-04-24,interaction
+acc_00441,person,Grace Davies,grace.davies374@example.com,@gracedav,,,,,,Bristol,,2026-08-15,interaction
+acc_00442,person,Grace Vance,grace.vance449@example.com,@gracevan,acc_00010,,,,,Manchester,,2026-03-22,interaction
+acc_00443,person,Dev Quayle,dev.quayle712@example.com,@devqua,,,,,,Bristol,,2026-10-16,interaction
+acc_00444,person,Ifeoma Vance,ifeoma.vance622@example.com,@ifeomavan,acc_00016,,,,,,,2026-05-23,interaction
+acc_00445,person,Xin Lee,xin.lee622@example.com,@xinlee,,,,,,New York,,2026-08-20,interaction
+acc_00446,person,Ben Usman,ben.usman102@example.com,@benusm,acc_00001,,,,,Bristol,,2026-04-18,interaction
+acc_00447,person,Xin Quayle,xin.quayle346@example.com,@xinqua,acc_00004,,,,,Bristol,,2026-04-26,interaction
+acc_00448,person,Jon Reid,jon.reid405@example.com,@jonrei,,,,,,,,2026-01-09,interaction
+acc_00449,person,Rosa Green,rosa.green86@example.com,@rosagre,acc_00014,,,,,,,2026-01-28,interaction
+acc_00450,person,Quinn Green,quinn.green792@example.com,@quinngre,,,,,,,,2026-01-28,interaction
+acc_00451,person,Liam Green,liam.green360@example.com,@liamgre,,,,,,Lagos,,2026-07-15,interaction
+acc_00452,person,Chika Taylor,chika.taylor941@example.com,@chikatay,,,,,,Berlin,,2026-03-27,interaction
+acc_00453,person,Ada Patel,ada.patel88@example.com,@adapat,,,,,,Lagos,,2026-01-07,interaction
+acc_00454,person,Ella Khan,ella.khan834@example.com,@ellakha,acc_00021,,,,,Singapore,,2026-10-02,interaction
+acc_00455,person,Quinn Mensah,quinn.mensah647@example.com,@quinnmen,acc_00028,,,,,Singapore,,2026-06-20,interaction
+acc_00456,person,Priya Brown,priya.brown968@example.com,@priyabro,,,,,,New York,,2026-03-15,interaction
+acc_00457,person,Grace Usman,grace.usman125@example.com,@graceusm,,,,,,London,customer,2026-09-09,interaction
+acc_00458,person,Dev Young,dev.young33@example.com,@devyou,,,,,,,,2026-07-27,interaction
+acc_00459,person,Jon Taylor,jon.taylor983@example.com,@jontay,acc_00009,,,,,Lagos,,2026-07-20,interaction
+acc_00460,person,Xin Adeyemi,xin.adeyemi379@example.com,@xinade,acc_00004,,,,,Bristol,,2026-03-03,interaction
+acc_00461,person,Ella Reid,ella.reid688@example.com,@ellarei,,,,,,Lagos,,2026-03-11,interaction
+acc_00462,person,Olu Hughes,olu.hughes133@example.com,@oluhug,acc_00005,,,,,,,2026-10-24,interaction
+acc_00463,person,Hugo Patel,hugo.patel748@example.com,@hugopat,acc_00031,,,,,Manchester,,2026-07-03,interaction
+acc_00464,person,Noah Fofana,noah.fofana57@example.com,@noahfof,acc_00026,,,,,Bristol,,2026-03-11,interaction
+acc_00465,person,Chen Khan,chen.khan821@example.com,@chenkha,,,,,,Bristol,,2026-02-10,interaction
+acc_00466,person,Tara Mensah,tara.mensah282@example.com,@taramen,,,,,,Manchester,,2026-06-23,interaction
+acc_00467,person,Yara Jones,yara.jones824@example.com,@yarajon,,,,,,Berlin,,2026-01-27,interaction
+acc_00468,person,Dami Zhou,dami.zhou747@example.com,@damizho,acc_00016,,,,,London,,2026-08-17,interaction
+acc_00469,person,Dami Patel,dami.patel680@example.com,@damipat,acc_00027,,,,,Manchester,,2026-06-28,interaction
+acc_00470,person,Tara Evans,tara.evans798@example.com,@taraeva,acc_00023,,,,,Bristol,,2026-06-03,interaction
+acc_00471,person,Yara Usman,yara.usman248@example.com,@yarausm,acc_00040,,,,,Manchester,customer,2026-07-21,interaction
+acc_00472,person,Jon Vance,jon.vance136@example.com,@jonvan,acc_00035,,,,,Berlin,,2026-02-06,interaction
+acc_00473,person,Bola Ibe,bola.ibe502@example.com,@bolaibe,,,,,,Berlin,,2026-10-12,interaction
+acc_00474,person,Ifeoma Evans,ifeoma.evans560@example.com,@ifeomaeva,acc_00016,,,,,Lagos,customer,2026-02-27,interaction
+acc_00475,person,Femi Singh,femi.singh357@example.com,@femisin,,,,,,Lagos,,2026-05-27,interaction
+acc_00476,person,Kemi Davies,kemi.davies130@example.com,@kemidav,,,,,,,,2026-04-28,interaction
+acc_00477,person,Ben Mensah,ben.mensah424@example.com,@benmen,,,,,,Manchester,,2026-03-04,interaction
+acc_00478,person,Amara Khan,amara.khan110@example.com,@amarakha,,,,,,Singapore,,2026-08-24,interaction
+acc_00479,person,Hugo Quayle,hugo.quayle477@example.com,@hugoqua,,,,,,Manchester,,2026-09-24,interaction
+acc_00480,person,Liam Hughes,liam.hughes509@example.com,@liamhug,acc_00015,,,,,London,,2026-08-24,interaction
+acc_00481,person,Maya Evans,maya.evans223@example.com,@mayaeva,,,,,,Lagos,,2026-10-01,interaction
+acc_00482,person,Ben Walsh,ben.walsh614@example.com,@benwal,acc_00028,,,,,New York,,2026-01-23,interaction
+acc_00483,person,Sam Xu,sam.xu431@example.com,@samxu,,,,,,New York,,2026-07-13,interaction
+acc_00484,person,Maya Mensah,maya.mensah179@example.com,@mayamen,,,,,,,,2026-01-27,interaction
+acc_00485,person,Priya Taylor,priya.taylor358@example.com,@priyatay,acc_00020,,,,,Berlin,,2026-04-21,interaction
+acc_00486,person,Dev Evans,dev.evans995@example.com,@deveva,acc_00037,,,,,Manchester,,2026-02-17,interaction
+acc_00487,person,Hugo Vance,hugo.vance486@example.com,@hugovan,,,,,,Singapore,,2026-05-02,interaction
+acc_00488,person,Priya Evans,priya.evans763@example.com,@priyaeva,,,,,,Bristol,,2026-04-23,interaction
+acc_00489,person,Chen Young,chen.young475@example.com,@chenyou,,,,,,Manchester,,2026-07-17,interaction
+acc_00490,person,Dami Singh,dami.singh158@example.com,@damisin,,,,,,Singapore,customer,2026-01-22,interaction
+acc_00491,person,Dev Khan,dev.khan302@example.com,@devkha,,,,,,Singapore,,2026-06-26,interaction
+acc_00492,person,Ella Brown,ella.brown424@example.com,@ellabro,,,,,,Berlin,,2026-08-24,interaction
+acc_00493,person,Noah Jones,noah.jones840@example.com,@noahjon,,,,,,Manchester,,2026-05-17,interaction
+acc_00494,person,Ben Zhou,ben.zhou352@example.com,@benzho,,,,,,,,2026-04-03,interaction
+acc_00495,person,Sam Chukwu,sam.chukwu466@example.com,@samchu,,,,,,Singapore,,2026-03-29,interaction
+acc_00496,person,Maya Patel,maya.patel762@example.com,@mayapat,,,,,,London,,2026-03-16,interaction
+acc_00497,person,Ben Hughes,ben.hughes605@example.com,@benhug,acc_00021,,,,,,,2026-07-10,interaction
+acc_00498,person,Amara Mensah,amara.mensah670@example.com,@amaramen,,,,,,Berlin,,2026-01-21,interaction
+acc_00499,person,Tara Taylor,tara.taylor363@example.com,@taratay,,,,,,Berlin,,2026-02-25,interaction
+acc_00500,person,Jon Reid,jon.reid954@example.com,@jonrei,,,,,,Lagos,,2026-02-13,interaction
+acc_00501,person,Olu Xu,olu.xu50@example.com,@oluxu,,,,,,Lagos,,2026-02-07,interaction
+acc_00502,person,Grace Adeyemi,grace.adeyemi693@example.com,@graceade,,,,,,Manchester,,2026-05-17,interaction
+acc_00503,person,Ifeoma Reid,ifeoma.reid976@example.com,@ifeomarei,acc_00010,,,,,Bristol,,2026-02-26,interaction
+acc_00504,person,Yara Ibe,yara.ibe769@example.com,@yaraibe,acc_00004,,,,,Lagos,,2026-01-27,interaction
+acc_00505,person,Jon Taylor,jon.taylor162@example.com,@jontay,acc_00006,,,,,London,,2026-10-18,interaction
+acc_00506,person,Dev Lee,dev.lee776@example.com,@devlee,,,,,,Singapore,,2026-04-04,interaction
+acc_00507,person,Ada Usman,ada.usman903@example.com,@adausm,,,,,,London,,2026-05-14,interaction
+acc_00508,person,Amara Xu,amara.xu11@example.com,@amaraxu,acc_00030,,,,,Bristol,,2026-07-13,interaction
+acc_00509,person,Dami Jones,dami.jones996@example.com,@damijon,,,,,,Berlin,,2026-03-02,interaction
+acc_00510,person,Hugo Xu,hugo.xu89@example.com,@hugoxu,,,,,,Bristol,,2026-07-24,interaction
+acc_00511,person,Ben Lee,ben.lee51@example.com,@benlee,,,,,,,,2026-08-28,interaction
+acc_00512,person,Femi Usman,femi.usman991@example.com,@femiusm,,,,,,Bristol,,2026-03-19,interaction
+acc_00513,person,Vik Adeyemi,vik.adeyemi871@example.com,@vikade,,,,,,Berlin,,2026-08-03,interaction
+acc_00514,person,Kemi Walsh,kemi.walsh242@example.com,@kemiwal,acc_00016,,,,,Lagos,,2026-07-09,interaction
+acc_00515,person,Wen Nwosu,wen.nwosu853@example.com,@wennwo,,,,,,New York,,2026-06-06,interaction
+acc_00516,person,Wen Quayle,wen.quayle102@example.com,@wenqua,acc_00024,,,,,Singapore,,2026-06-15,interaction
+acc_00517,person,Wen Lee,wen.lee114@example.com,@wenlee,,,,,,,,2026-08-10,interaction
+acc_00518,person,Grace Ibe,grace.ibe825@example.com,@graceibe,,,,,,Manchester,,2026-07-11,interaction
+acc_00519,person,Vik Walsh,vik.walsh405@example.com,@vikwal,,,,,,Lagos,,2026-06-22,interaction
+acc_00520,person,Uche Singh,uche.singh214@example.com,@uchesin,,,,,,Manchester,,2026-10-05,interaction
+acc_00521,person,Quinn Lee,quinn.lee21@example.com,@quinnlee,,,,,,Lagos,,2026-04-05,interaction
+acc_00522,person,Priya Young,priya.young385@example.com,@priyayou,,,,,,Manchester,,2026-07-21,interaction
+acc_00523,person,Amara Jones,amara.jones956@example.com,@amarajon,,,,,,,,2026-10-11,interaction
+acc_00524,person,Chika Zhou,chika.zhou205@example.com,@chikazho,acc_00023,,,,,New York,,2026-05-23,interaction
+acc_00525,person,Jon Fofana,jon.fofana720@example.com,@jonfof,,,,,,Bristol,,2026-10-02,interaction
+acc_00526,person,Ella Patel,ella.patel21@example.com,@ellapat,,,,,,London,,2026-10-16,interaction
+acc_00527,person,Jon Taylor,jon.taylor16@example.com,@jontay,acc_00026,,,,,London,,2026-07-31,interaction
+acc_00528,person,Wen Taylor,wen.taylor25@example.com,@wentay,acc_00002,,,,,London,,2026-08-13,interaction
+acc_00529,person,Hugo Brown,hugo.brown435@example.com,@hugobro,,,,,,Lagos,,2026-06-11,interaction
+acc_00530,person,Femi Jones,femi.jones995@example.com,@femijon,,,,,,,,2026-10-14,interaction
+acc_00531,person,Noah Khan,noah.khan697@example.com,@noahkha,,,,,,New York,,2026-07-31,interaction
+acc_00532,person,Amara Zhou,amara.zhou43@example.com,@amarazho,,,,,,Manchester,,2026-04-11,interaction
+acc_00533,person,Noah Khan,noah.khan72@example.com,@noahkha,,,,,,London,,2026-04-04,interaction
+acc_00534,person,Chika Mensah,chika.mensah632@example.com,@chikamen,,,,,,,,2026-08-04,interaction
+acc_00535,person,Dami Patel,dami.patel646@example.com,@damipat,,,,,,Bristol,,2026-06-15,interaction
+acc_00536,person,Tara Young,tara.young946@example.com,@tarayou,,,,,,London,customer,2026-08-16,interaction
+acc_00537,person,Quinn Green,quinn.green542@example.com,@quinngre,,,,,,Lagos,,2026-07-27,interaction
+acc_00538,person,Bola Singh,bola.singh946@example.com,@bolasin,,,,,,Manchester,,2026-03-16,interaction
+acc_00539,person,Hugo Reid,hugo.reid447@example.com,@hugorei,,,,,,Lagos,,2026-04-10,interaction
+acc_00540,person,Tara Reid,tara.reid633@example.com,@tararei,,,,,,Singapore,,2026-10-22,interaction
+acc_00541,person,Zane Ibe,zane.ibe832@example.com,@zaneibe,acc_00022,,,,,Lagos,,2026-10-19,interaction
+acc_00542,person,Liam Reid,liam.reid910@example.com,@liamrei,,,,,,Bristol,,2026-10-18,interaction
+acc_00543,person,Amara Singh,amara.singh675@example.com,@amarasin,,,,,,New York,,2026-03-11,interaction
+acc_00544,person,Yara Singh,yara.singh863@example.com,@yarasin,,,,,,New York,,2026-05-15,interaction
+acc_00545,person,Liam Lee,liam.lee323@example.com,@liamlee,,,,,,Singapore,,2026-07-03,interaction
+acc_00546,person,Kemi Lee,kemi.lee696@example.com,@kemilee,acc_00006,,,,,Bristol,,2026-02-28,interaction
+acc_00547,person,Noah Evans,noah.evans420@example.com,@noaheva,,,,,,,,2026-10-08,interaction
+acc_00548,person,Sam Quayle,sam.quayle356@example.com,@samqua,,,,,,Berlin,,2026-03-29,interaction
+acc_00549,person,Jon Hughes,jon.hughes399@example.com,@jonhug,acc_00037,,,,,Bristol,,2026-01-19,interaction
+acc_00550,person,Dev Reid,dev.reid923@example.com,@devrei,,,,,,New York,,2026-02-12,interaction
+acc_00551,person,Wen Mensah,wen.mensah760@example.com,@wenmen,,,,,,London,,2026-01-30,interaction
+acc_00552,person,Uche Singh,uche.singh125@example.com,@uchesin,,,,,,Lagos,,2026-05-09,interaction
+acc_00553,person,Liam Vance,liam.vance884@example.com,@liamvan,,,,,,Lagos,,2026-07-07,interaction
+acc_00554,person,Femi Fofana,femi.fofana346@example.com,@femifof,,,,,,Lagos,,2026-06-14,interaction
+acc_00555,person,Amara Zhou,amara.zhou679@example.com,@amarazho,,,,,,Lagos,,2026-04-10,interaction
+acc_00556,person,Liam Young,liam.young799@example.com,@liamyou,acc_00002,,,,,Bristol,,2026-04-06,interaction
+acc_00557,person,Xin Evans,xin.evans246@example.com,@xineva,,,,,,Berlin,,2026-09-04,interaction
+acc_00558,person,Ben Lee,ben.lee382@example.com,@benlee,acc_00002,,,,,Berlin,,2026-06-30,interaction
+acc_00559,person,Wen Quayle,wen.quayle215@example.com,@wenqua,,,,,,Berlin,,2026-10-23,interaction
+acc_00560,person,Noah Zhou,noah.zhou694@example.com,@noahzho,acc_00023,,,,,Bristol,,2026-06-28,interaction
+acc_00561,person,Bola Davies,bola.davies178@example.com,@boladav,,,,,,Manchester,,2026-09-11,interaction
+acc_00562,person,Amara Taylor,amara.taylor728@example.com,@amaratay,,,,,,Bristol,,2026-03-27,interaction
+acc_00563,person,Ben Walsh,ben.walsh47@example.com,@benwal,,,,,,Manchester,,2026-08-31,interaction
+acc_00564,person,Vik Hughes,vik.hughes386@example.com,@vikhug,acc_00004,,,,,Bristol,,2026-10-27,interaction
+acc_00565,person,Ben Reid,ben.reid958@example.com,@benrei,,,,,,Lagos,,2026-01-01,interaction
+acc_00566,person,Liam Green,liam.green194@example.com,@liamgre,,,,,,Manchester,,2026-01-16,interaction
+acc_00567,person,Yara Ibe,yara.ibe363@example.com,@yaraibe,acc_00019,,,,,New York,,2026-05-31,interaction
+acc_00568,person,Dami Vance,dami.vance145@example.com,@damivan,,,,,,Berlin,,2026-08-13,interaction
+acc_00569,person,Priya Okafor,priya.okafor895@example.com,@priyaoka,,,,,,Manchester,,2026-08-17,interaction
+acc_00570,person,Zane Ibe,zane.ibe854@example.com,@zaneibe,acc_00006,,,,,Manchester,,2026-08-05,interaction
+acc_00571,person,Maya Patel,maya.patel191@example.com,@mayapat,,,,,,New York,,2026-08-01,interaction
+acc_00572,person,Yara Patel,yara.patel343@example.com,@yarapat,,,,,,New York,,2026-09-27,interaction
+acc_00573,person,Yara Nwosu,yara.nwosu278@example.com,@yaranwo,,,,,,Manchester,,2026-10-09,interaction
+acc_00574,person,Kemi Mensah,kemi.mensah770@example.com,@kemimen,,,,,,New York,,2026-08-05,interaction
+acc_00575,person,Amara Patel,amara.patel742@example.com,@amarapat,,,,,,Singapore,,2026-06-19,interaction
+acc_00576,person,Liam Jones,liam.jones668@example.com,@liamjon,,,,,,,,2026-09-17,interaction
+acc_00577,person,Olu Singh,olu.singh250@example.com,@olusin,,,,,,,,2026-02-25,interaction
+acc_00578,person,Olu Quayle,olu.quayle583@example.com,@oluqua,,,,,,Singapore,,2026-08-08,interaction
+acc_00579,person,Ifeoma Quayle,ifeoma.quayle266@example.com,@ifeomaqua,,,,,,Berlin,,2026-07-14,interaction
+acc_00580,person,Olu Vance,olu.vance991@example.com,@oluvan,acc_00016,,,,,Bristol,,2026-05-20,interaction
+acc_00581,person,Vik Ibe,vik.ibe900@example.com,@vikibe,,,,,,New York,,2026-09-29,interaction
+acc_00582,person,Rosa Adeyemi,rosa.adeyemi381@example.com,@rosaade,,,,,,Berlin,,2026-09-01,interaction
+acc_00583,person,Dami Singh,dami.singh519@example.com,@damisin,,,,,,Lagos,,2026-05-17,interaction
+acc_00584,person,Kemi Fofana,kemi.fofana70@example.com,@kemifof,acc_00001,,,,,,,2026-10-19,interaction
+acc_00585,person,Maya Walsh,maya.walsh852@example.com,@mayawal,,,,,,Lagos,,2026-05-21,interaction
+acc_00586,person,Maya Nwosu,maya.nwosu125@example.com,@mayanwo,,,,,,Bristol,,2026-05-07,interaction
+acc_00587,person,Uche Jones,uche.jones796@example.com,@uchejon,,,,,,,,2026-03-06,interaction
+acc_00588,person,Liam Fofana,liam.fofana987@example.com,@liamfof,acc_00012,,,,,Singapore,,2026-04-10,interaction
+acc_00589,person,Hugo Adeyemi,hugo.adeyemi370@example.com,@hugoade,,,,,,New York,,2026-04-18,interaction
+acc_00590,person,Priya Singh,priya.singh863@example.com,@priyasin,acc_00011,,,,,Bristol,,2026-02-08,interaction
+acc_00591,person,Vik Nwosu,vik.nwosu786@example.com,@viknwo,acc_00009,,,,,New York,,2026-10-02,interaction
+acc_00592,person,Amara Green,amara.green845@example.com,@amaragre,,,,,,Berlin,,2026-05-30,interaction
+acc_00593,person,Ella Usman,ella.usman17@example.com,@ellausm,,,,,,,,2026-08-24,interaction
+acc_00594,person,Sam Mensah,sam.mensah602@example.com,@sammen,acc_00021,,,,,Manchester,,2026-04-08,interaction
+acc_00595,person,Olu Fofana,olu.fofana429@example.com,@olufof,acc_00014,,,,,Singapore,,2026-10-07,interaction
+acc_00596,person,Ada Zhou,ada.zhou612@example.com,@adazho,acc_00018,,,,,,,2026-10-17,interaction
+acc_00597,person,Noah Zhou,noah.zhou99@example.com,@noahzho,,,,,,Berlin,,2026-06-27,interaction
+acc_00598,person,Zane Fofana,zane.fofana1@example.com,@zanefof,acc_00004,,,,,Singapore,,2026-01-01,interaction
+acc_00599,person,Chen Fofana,chen.fofana268@example.com,@chenfof,,,,,,,,2026-09-12,interaction
+acc_00600,person,Amara Singh,amara.singh492@example.com,@amarasin,,,,,,London,,2026-05-06,interaction
+acc_00601,person,Xin Brown,xin.brown589@example.com,@xinbro,,,,,,Lagos,,2026-07-13,interaction
+acc_00602,person,Tara Singh,tara.singh779@example.com,@tarasin,,,,,,Bristol,,2026-06-29,interaction
+acc_00603,person,Ifeoma Quayle,ifeoma.quayle859@example.com,@ifeomaqua,,,,,,Bristol,,2026-06-12,interaction
+acc_00604,person,Maya Walsh,maya.walsh138@example.com,@mayawal,,,,,,,,2026-02-05,interaction
+acc_00605,person,Xin Walsh,xin.walsh739@example.com,@xinwal,,,,,,Berlin,,2026-07-30,interaction
+acc_00606,person,Sam Fofana,sam.fofana70@example.com,@samfof,,,,,,London,,2026-09-28,interaction
+acc_00607,person,Ifeoma Young,ifeoma.young165@example.com,@ifeomayou,,,,,,,,2026-08-06,interaction
+acc_00608,person,Tara Khan,tara.khan728@example.com,@tarakha,acc_00027,,,,,London,,2026-05-02,interaction
+acc_00609,person,Maya Zhou,maya.zhou456@example.com,@mayazho,,,,,,Bristol,,2026-08-21,interaction
+acc_00610,person,Femi Patel,femi.patel979@example.com,@femipat,,,,,,Bristol,customer,2026-09-28,interaction
+acc_00611,person,Amara Young,amara.young830@example.com,@amarayou,,,,,,,,2026-06-05,interaction
+acc_00612,person,Dev Jones,dev.jones769@example.com,@devjon,,,,,,London,,2026-04-17,interaction
+acc_00613,person,Femi Taylor,femi.taylor995@example.com,@femitay,acc_00035,,,,,London,,2026-01-20,interaction
+acc_00614,person,Sam Green,sam.green764@example.com,@samgre,,,,,,New York,,2026-04-09,interaction
+acc_00615,person,Quinn Ibe,quinn.ibe481@example.com,@quinnibe,,,,,,Singapore,,2026-03-20,interaction
+acc_00616,person,Maya Fofana,maya.fofana256@example.com,@mayafof,,,,,,Manchester,,2026-03-02,interaction
+acc_00617,person,Wen Green,wen.green526@example.com,@wengre,,,,,,New York,,2026-07-19,interaction
+acc_00618,person,Wen Xu,wen.xu309@example.com,@wenxu,,,,,,Manchester,,2026-02-10,interaction
+acc_00619,person,Ben Adeyemi,ben.adeyemi682@example.com,@benade,,,,,,Singapore,,2026-04-30,interaction
+acc_00620,person,Kemi Usman,kemi.usman12@example.com,@kemiusm,,,,,,London,,2026-06-25,interaction
+acc_00621,person,Yara Walsh,yara.walsh661@example.com,@yarawal,,,,,,Berlin,,2026-09-30,interaction
+acc_00622,person,Amara Nwosu,amara.nwosu617@example.com,@amaranwo,,,,,,New York,,2026-10-09,interaction
+acc_00623,person,Tara Khan,tara.khan657@example.com,@tarakha,acc_00030,,,,,New York,,2026-01-21,interaction
+acc_00624,person,Bola Young,bola.young610@example.com,@bolayou,,,,,,Singapore,,2026-03-17,interaction
+acc_00625,person,Uche Hughes,uche.hughes69@example.com,@uchehug,,,,,,,,2026-01-21,interaction
+acc_00626,person,Xin Vance,xin.vance395@example.com,@xinvan,,,,,,Berlin,,2026-09-09,interaction
+acc_00627,person,Ella Okafor,ella.okafor475@example.com,@ellaoka,acc_00026,,,,,,customer,2026-09-27,interaction
+acc_00628,person,Jon Taylor,jon.taylor837@example.com,@jontay,acc_00001,,,,,New York,,2026-02-16,interaction
+acc_00629,person,Bola Usman,bola.usman350@example.com,@bolausm,,,,,,New York,,2026-05-30,interaction
+acc_00630,person,Uche Walsh,uche.walsh564@example.com,@uchewal,,,,,,Singapore,,2026-06-16,interaction
+acc_00631,person,Sam Okafor,sam.okafor919@example.com,@samoka,acc_00024,,,,,Berlin,,2026-08-06,interaction
+acc_00632,person,Kemi Taylor,kemi.taylor554@example.com,@kemitay,,,,,,Berlin,,2026-01-19,interaction
+acc_00633,person,Chika Okafor,chika.okafor710@example.com,@chikaoka,,,,,,London,,2026-05-30,interaction
+acc_00634,person,Grace Mensah,grace.mensah222@example.com,@gracemen,,,,,,Bristol,,2026-01-11,interaction
+acc_00635,person,Kemi Brown,kemi.brown973@example.com,@kemibro,,,,,,Lagos,,2026-01-07,interaction
+acc_00636,person,Chika Young,chika.young238@example.com,@chikayou,,,,,,Bristol,,2026-01-05,interaction
+acc_00637,person,Femi Ibe,femi.ibe57@example.com,@femiibe,,,,,,Singapore,,2026-01-20,interaction
+acc_00638,person,Dev Taylor,dev.taylor385@example.com,@devtay,,,,,,Manchester,,2026-08-10,interaction
+acc_00639,person,Uche Usman,uche.usman671@example.com,@ucheusm,,,,,,,,2026-08-23,interaction
+acc_00640,person,Olu Chukwu,olu.chukwu945@example.com,@oluchu,,,,,,,,2026-10-22,interaction
+acc_00641,person,Olu Xu,olu.xu816@example.com,@oluxu,,,,,,Lagos,,2026-02-10,interaction
+acc_00642,person,Ella Vance,ella.vance762@example.com,@ellavan,,,,,,Bristol,,2026-02-13,interaction
+acc_00643,person,Zane Ibe,zane.ibe234@example.com,@zaneibe,,,,,,New York,,2026-01-17,interaction
+acc_00644,person,Yara Green,yara.green408@example.com,@yaragre,,,,,,Bristol,,2026-08-18,interaction
+acc_00645,person,Grace Singh,grace.singh937@example.com,@gracesin,acc_00020,,,,,Manchester,,2026-04-24,interaction
+acc_00646,person,Zane Davies,zane.davies953@example.com,@zanedav,,,,,,London,,2026-03-22,interaction
+acc_00647,person,Sam Evans,sam.evans3@example.com,@sameva,,,,,,Lagos,,2026-10-13,interaction
+acc_00648,person,Chika Ibe,chika.ibe89@example.com,@chikaibe,,,,,,Bristol,,2026-04-30,interaction
+acc_00649,person,Jon Brown,jon.brown821@example.com,@jonbro,,,,,,Lagos,,2026-05-09,interaction
+acc_00650,person,Rosa Adeyemi,rosa.adeyemi616@example.com,@rosaade,,,,,,New York,,2026-10-19,interaction
+acc_00651,person,Sam Adeyemi,sam.adeyemi630@example.com,@samade,,,,,,Berlin,,2026-07-22,interaction
+acc_00652,person,Uche Green,uche.green849@example.com,@uchegre,,,,,,Lagos,,2026-04-07,interaction
+acc_00653,person,Quinn Evans,quinn.evans643@example.com,@quinneva,,,,,,Bristol,,2026-07-02,interaction
+acc_00654,person,Rosa Vance,rosa.vance399@example.com,@rosavan,,,,,,Bristol,,2026-10-08,interaction
+acc_00655,person,Amara Brown,amara.brown871@example.com,@amarabro,acc_00014,,,,,Berlin,,2026-06-01,interaction
+acc_00656,person,Olu Young,olu.young209@example.com,@oluyou,,,,,,Bristol,,2026-06-27,interaction
+acc_00657,person,Olu Jones,olu.jones950@example.com,@olujon,,,,,,Manchester,,2026-01-06,interaction
+acc_00658,person,Grace Walsh,grace.walsh806@example.com,@gracewal,,,,,,Manchester,,2026-07-01,interaction
+acc_00659,person,Ben Davies,ben.davies419@example.com,@bendav,acc_00038,,,,,London,,2026-04-09,interaction
+acc_00660,person,Maya Chukwu,maya.chukwu720@example.com,@mayachu,,,,,,,,2026-01-27,interaction
+acc_00661,person,Olu Walsh,olu.walsh240@example.com,@oluwal,,,,,,London,,2026-02-12,interaction
+acc_00662,person,Ben Xu,ben.xu830@example.com,@benxu,,,,,,Lagos,,2026-03-03,interaction
+acc_00663,person,Olu Okafor,olu.okafor515@example.com,@oluoka,,,,,,London,,2026-08-21,interaction
+acc_00664,person,Xin Evans,xin.evans978@example.com,@xineva,,,,,,New York,,2026-08-10,interaction
+acc_00665,person,Sam Brown,sam.brown267@example.com,@sambro,,,,,,Manchester,,2026-03-24,interaction
+acc_00666,person,Amara Evans,amara.evans228@example.com,@amaraeva,,,,,,Berlin,,2026-07-02,interaction
+acc_00667,person,Priya Brown,priya.brown914@example.com,@priyabro,,,,,,Lagos,,2026-04-01,interaction
+acc_00668,person,Femi Nwosu,femi.nwosu153@example.com,@feminwo,,,,,,Berlin,,2026-08-05,interaction
+acc_00669,person,Dev Quayle,dev.quayle722@example.com,@devqua,,,,,,London,,2026-10-20,interaction
+acc_00670,person,Ada Khan,ada.khan176@example.com,@adakha,acc_00035,,,,,Lagos,,2026-09-06,interaction
+acc_00671,person,Tara Ibe,tara.ibe659@example.com,@taraibe,acc_00039,,,,,Singapore,,2026-01-08,interaction
+acc_00672,person,Zane Zhou,zane.zhou669@example.com,@zanezho,,,,,,Bristol,,2026-01-12,interaction
+acc_00673,person,Dami Young,dami.young965@example.com,@damiyou,,,,,,Manchester,,2026-01-14,interaction
+acc_00674,person,Hugo Patel,hugo.patel199@example.com,@hugopat,,,,,,Singapore,,2026-07-16,interaction
+acc_00675,person,Rosa Fofana,rosa.fofana226@example.com,@rosafof,,,,,,Bristol,,2026-10-14,interaction
+acc_00676,person,Rosa Adeyemi,rosa.adeyemi206@example.com,@rosaade,,,,,,Singapore,,2026-06-19,interaction
+acc_00677,person,Dami Taylor,dami.taylor198@example.com,@damitay,acc_00018,,,,,Singapore,,2026-08-01,interaction
+acc_00678,person,Sam Usman,sam.usman677@example.com,@samusm,,,,,,Singapore,,2026-08-06,interaction
+acc_00679,person,Dev Green,dev.green503@example.com,@devgre,acc_00028,,,,,,,2026-06-16,interaction
+acc_00680,person,Ifeoma Okafor,ifeoma.okafor567@example.com,@ifeomaoka,,,,,,Manchester,,2026-03-04,interaction
+acc_00681,person,Quinn Davies,quinn.davies893@example.com,@quinndav,,,,,,,,2026-03-11,interaction
+acc_00682,person,Liam Usman,liam.usman619@example.com,@liamusm,,,,,,Lagos,,2026-05-22,interaction
+acc_00683,person,Sam Brown,sam.brown268@example.com,@sambro,,,,,,London,,2026-10-24,interaction
+acc_00684,person,Olu Walsh,olu.walsh978@example.com,@oluwal,acc_00020,,,,,Bristol,customer,2026-08-06,interaction
+acc_00685,person,Olu Evans,olu.evans586@example.com,@olueva,,,,,,New York,,2026-05-02,interaction
+acc_00686,person,Sam Fofana,sam.fofana940@example.com,@samfof,,,,,,,,2026-10-13,interaction
+acc_00687,person,Olu Zhou,olu.zhou671@example.com,@oluzho,acc_00001,,,,,Singapore,,2026-03-13,interaction
+acc_00688,person,Noah Reid,noah.reid680@example.com,@noahrei,,,,,,Berlin,,2026-09-14,interaction
+acc_00689,person,Sam Mensah,sam.mensah42@example.com,@sammen,,,,,,Berlin,,2026-08-07,interaction
+acc_00690,person,Uche Walsh,uche.walsh482@example.com,@uchewal,,,,,,New York,,2026-06-12,interaction
+acc_00691,person,Tara Ibe,tara.ibe741@example.com,@taraibe,,,,,,Lagos,,2026-03-02,interaction
+acc_00692,person,Zane Chukwu,zane.chukwu357@example.com,@zanechu,,,,,,Manchester,,2026-08-18,interaction
+acc_00693,person,Rosa Hughes,rosa.hughes958@example.com,@rosahug,,,,,,,,2026-02-25,interaction
+acc_00694,person,Sam Jones,sam.jones830@example.com,@samjon,,,,,,Bristol,,2026-09-13,interaction
+acc_00695,person,Maya Jones,maya.jones900@example.com,@mayajon,,,,,,Singapore,,2026-03-19,interaction
+acc_00696,person,Chen Zhou,chen.zhou355@example.com,@chenzho,acc_00015,,,,,,,2026-09-02,interaction
+acc_00697,person,Bola Evans,bola.evans768@example.com,@bolaeva,,,,,,Manchester,,2026-09-11,interaction
+acc_00698,person,Noah Okafor,noah.okafor881@example.com,@noahoka,acc_00003,,,,,Lagos,,2026-04-28,interaction
+acc_00699,person,Chika Zhou,chika.zhou602@example.com,@chikazho,acc_00008,,,,,Bristol,,2026-05-01,interaction
+acc_00700,person,Femi Jones,femi.jones991@example.com,@femijon,,,,,,Singapore,,2026-01-27,interaction
+acc_00701,person,Hugo Walsh,hugo.walsh902@example.com,@hugowal,acc_00023,,,,,,,2026-02-27,interaction
+acc_00702,person,Zane Lee,zane.lee619@example.com,@zanelee,,,,,,New York,customer,2026-01-18,interaction
+acc_00703,person,Grace Singh,grace.singh874@example.com,@gracesin,,,,,,Lagos,,2026-08-28,interaction
+acc_00704,person,Jon Usman,jon.usman731@example.com,@jonusm,,,,,,New York,,2026-03-01,interaction
+acc_00705,person,Noah Nwosu,noah.nwosu912@example.com,@noahnwo,,,,,,Lagos,,2026-10-14,interaction
+acc_00706,person,Wen Usman,wen.usman752@example.com,@wenusm,acc_00010,,,,,Manchester,,2026-01-23,interaction
+acc_00707,person,Yara Okafor,yara.okafor905@example.com,@yaraoka,,,,,,Singapore,,2026-03-18,interaction
+acc_00708,person,Ella Young,ella.young524@example.com,@ellayou,,,,,,Bristol,,2026-10-06,interaction
+acc_00709,person,Liam Fofana,liam.fofana724@example.com,@liamfof,,,,,,Manchester,,2026-01-13,interaction
+acc_00710,person,Sam Quayle,sam.quayle354@example.com,@samqua,,,,,,New York,,2026-03-04,interaction
+acc_00711,person,Ifeoma Taylor,ifeoma.taylor459@example.com,@ifeomatay,,,,,,Berlin,,2026-10-03,interaction
+acc_00712,person,Femi Zhou,femi.zhou754@example.com,@femizho,acc_00008,,,,,Singapore,,2026-01-22,interaction
+acc_00713,person,Priya Brown,priya.brown444@example.com,@priyabro,,,,,,Bristol,,2026-10-27,interaction
+acc_00714,person,Uche Fofana,uche.fofana202@example.com,@uchefof,acc_00033,,,,,Singapore,,2026-05-29,interaction
+acc_00715,person,Dev Davies,dev.davies294@example.com,@devdav,,,,,,Lagos,,2026-04-18,interaction
+acc_00716,person,Zane Ibe,zane.ibe987@example.com,@zaneibe,,,,,,London,,2026-09-04,interaction
+acc_00717,person,Sam Davies,sam.davies475@example.com,@samdav,,,,,,Berlin,,2026-04-13,interaction
+acc_00718,person,Kemi Khan,kemi.khan226@example.com,@kemikha,,,,,,Lagos,,2026-09-13,interaction
+acc_00719,person,Priya Davies,priya.davies661@example.com,@priyadav,acc_00024,,,,,Singapore,,2026-07-25,interaction
+acc_00720,person,Liam Green,liam.green186@example.com,@liamgre,,,,,,Bristol,,2026-04-24,interaction
+acc_00721,person,Maya Fofana,maya.fofana528@example.com,@mayafof,,,,,,Bristol,,2026-01-04,interaction
+acc_00722,person,Xin Reid,xin.reid804@example.com,@xinrei,acc_00032,,,,,Bristol,,2026-05-11,interaction
+acc_00723,person,Tara Vance,tara.vance218@example.com,@taravan,,,,,,,,2026-08-14,interaction
+acc_00724,person,Ifeoma Taylor,ifeoma.taylor462@example.com,@ifeomatay,,,,,,Lagos,,2026-06-01,interaction
+acc_00725,person,Quinn Walsh,quinn.walsh777@example.com,@quinnwal,,,,,,Bristol,,2026-09-05,interaction
+acc_00726,person,Chen Usman,chen.usman110@example.com,@chenusm,,,,,,Bristol,,2026-05-24,interaction
+acc_00727,person,Chika Davies,chika.davies462@example.com,@chikadav,,,,,,Lagos,,2026-03-17,interaction
+acc_00728,person,Zane Fofana,zane.fofana37@example.com,@zanefof,,,,,,Bristol,,2026-07-24,interaction
+acc_00729,person,Amara Young,amara.young844@example.com,@amarayou,acc_00026,,,,,London,,2026-02-20,interaction
+acc_00730,person,Uche Nwosu,uche.nwosu704@example.com,@uchenwo,acc_00014,,,,,Berlin,,2026-02-25,interaction
+acc_00731,person,Dev Khan,dev.khan402@example.com,@devkha,acc_00010,,,,,Berlin,,2026-08-15,interaction
+acc_00732,person,Uche Khan,uche.khan979@example.com,@uchekha,acc_00016,,,,,Bristol,,2026-09-02,interaction
+acc_00733,person,Grace Singh,grace.singh188@example.com,@gracesin,,,,,,Bristol,,2026-07-04,interaction
+acc_00734,person,Olu Vance,olu.vance805@example.com,@oluvan,acc_00035,,,,,Bristol,customer,2026-07-03,interaction
+acc_00735,person,Ella Green,ella.green643@example.com,@ellagre,acc_00031,,,,,Manchester,,2026-04-19,interaction
+acc_00736,person,Hugo Singh,hugo.singh657@example.com,@hugosin,acc_00022,,,,,Berlin,,2026-07-13,interaction
+acc_00737,person,Tara Vance,tara.vance588@example.com,@taravan,,,,,,Manchester,,2026-03-10,interaction
+acc_00738,person,Bola Vance,bola.vance189@example.com,@bolavan,,,,,,Singapore,,2026-07-29,interaction
+acc_00739,person,Ada Quayle,ada.quayle920@example.com,@adaqua,,,,,,London,,2026-09-04,interaction
+acc_00740,person,Ben Fofana,ben.fofana630@example.com,@benfof,,,,,,New York,,2026-01-23,interaction
+acc_00741,person,Bola Evans,bola.evans308@example.com,@bolaeva,acc_00004,,,,,Bristol,,2026-10-05,interaction
+acc_00742,person,Vik Mensah,vik.mensah554@example.com,@vikmen,,,,,,New York,,2026-03-30,interaction
+acc_00743,person,Xin Walsh,xin.walsh679@example.com,@xinwal,acc_00035,,,,,Lagos,,2026-09-16,interaction
+acc_00744,person,Jon Hughes,jon.hughes712@example.com,@jonhug,acc_00005,,,,,Singapore,,2026-10-13,interaction
+acc_00745,person,Chika Evans,chika.evans180@example.com,@chikaeva,acc_00009,,,,,Lagos,,2026-09-14,interaction
+acc_00746,person,Yara Vance,yara.vance460@example.com,@yaravan,,,,,,Lagos,,2026-02-05,interaction
+acc_00747,person,Yara Quayle,yara.quayle46@example.com,@yaraqua,,,,,,London,,2026-05-10,interaction
+acc_00748,person,Ifeoma Brown,ifeoma.brown804@example.com,@ifeomabro,,,,,,,,2026-05-28,interaction
+acc_00749,person,Wen Usman,wen.usman381@example.com,@wenusm,,,,,,London,,2026-02-03,interaction
+acc_00750,person,Yara Taylor,yara.taylor126@example.com,@yaratay,,,,,,London,,2026-07-10,interaction
+acc_00751,person,Liam Davies,liam.davies242@example.com,@liamdav,,,,,,Lagos,,2026-04-29,interaction
+acc_00752,person,Wen Xu,wen.xu629@example.com,@wenxu,,,,,,,,2026-06-08,interaction
+acc_00753,person,Hugo Walsh,hugo.walsh535@example.com,@hugowal,acc_00038,,,,,Lagos,,2026-08-16,interaction
+acc_00754,person,Yara Young,yara.young673@example.com,@yarayou,acc_00039,,,,,Lagos,,2026-09-12,interaction
+acc_00755,person,Ada Ibe,ada.ibe73@example.com,@adaibe,,,,,,Manchester,,2026-07-30,interaction
+acc_00756,person,Jon Xu,jon.xu84@example.com,@jonxu,,,,,,Singapore,,2026-01-02,interaction
+acc_00757,person,Wen Patel,wen.patel784@example.com,@wenpat,,,,,,,,2026-03-11,interaction
+acc_00758,person,Liam Xu,liam.xu814@example.com,@liamxu,,,,,,Bristol,,2026-08-01,interaction
+acc_00759,person,Dami Singh,dami.singh990@example.com,@damisin,acc_00005,,,,,Singapore,,2026-06-26,interaction
+acc_00760,person,Tara Brown,tara.brown73@example.com,@tarabro,,,,,,London,,2026-03-15,interaction
+acc_00761,person,Grace Brown,grace.brown417@example.com,@gracebro,acc_00005,,,,,New York,,2026-09-17,interaction
+acc_00762,person,Noah Green,noah.green902@example.com,@noahgre,,,,,,Singapore,,2026-01-12,interaction
+acc_00763,person,Vik Green,vik.green846@example.com,@vikgre,acc_00032,,,,,Lagos,,2026-07-29,interaction
+acc_00764,person,Hugo Chukwu,hugo.chukwu589@example.com,@hugochu,acc_00009,,,,,Manchester,,2026-05-12,interaction
+acc_00765,person,Dev Hughes,dev.hughes328@example.com,@devhug,,,,,,,,2026-10-04,interaction
+acc_00766,person,Ella Adeyemi,ella.adeyemi895@example.com,@ellaade,,,,,,Bristol,,2026-04-30,interaction
+acc_00767,person,Grace Mensah,grace.mensah26@example.com,@gracemen,,,,,,Lagos,,2026-04-24,interaction
+acc_00768,person,Rosa Quayle,rosa.quayle986@example.com,@rosaqua,,,,,,Lagos,,2026-06-17,interaction
+acc_00769,person,Chen Evans,chen.evans928@example.com,@cheneva,,,,,,,,2026-08-25,interaction
+acc_00770,person,Priya Adeyemi,priya.adeyemi512@example.com,@priyaade,,,,,,,,2026-09-03,interaction
+acc_00771,person,Quinn Vance,quinn.vance262@example.com,@quinnvan,,,,,,New York,,2026-03-22,interaction
+acc_00772,person,Dami Okafor,dami.okafor93@example.com,@damioka,,,,,,Singapore,,2026-08-25,interaction
+acc_00773,person,Zane Evans,zane.evans403@example.com,@zaneeva,,,,,,Lagos,,2026-02-09,interaction
+acc_00774,person,Femi Ibe,femi.ibe446@example.com,@femiibe,,,,,,Singapore,,2026-06-30,interaction
+acc_00775,person,Quinn Jones,quinn.jones975@example.com,@quinnjon,,,,,,Manchester,,2026-04-12,interaction
+acc_00776,person,Jon Patel,jon.patel722@example.com,@jonpat,,,,,,,,2026-06-12,interaction
+acc_00777,person,Noah Zhou,noah.zhou894@example.com,@noahzho,,,,,,New York,,2026-01-18,interaction
+acc_00778,person,Vik Ibe,vik.ibe220@example.com,@vikibe,,,,,,Lagos,,2026-06-19,interaction
+acc_00779,person,Dami Taylor,dami.taylor193@example.com,@damitay,acc_00001,,,,,,,2026-06-21,interaction
+acc_00780,person,Grace Khan,grace.khan797@example.com,@gracekha,,,,,,New York,,2026-04-04,interaction
+acc_00781,person,Kemi Quayle,kemi.quayle718@example.com,@kemiqua,,,,,,London,,2026-03-05,interaction
+acc_00782,person,Uche Fofana,uche.fofana376@example.com,@uchefof,,,,,,Bristol,,2026-09-12,interaction
+acc_00783,person,Jon Young,jon.young666@example.com,@jonyou,,,,,,Singapore,,2026-05-16,interaction
+acc_00784,person,Ella Khan,ella.khan832@example.com,@ellakha,acc_00016,,,,,New York,,2026-06-02,interaction
+acc_00785,person,Chika Usman,chika.usman659@example.com,@chikausm,,,,,,,customer,2026-08-04,interaction
+acc_00786,person,Ben Green,ben.green407@example.com,@bengre,,,,,,Lagos,,2026-02-27,interaction
+acc_00787,person,Dev Davies,dev.davies704@example.com,@devdav,acc_00030,,,,,Berlin,,2026-04-17,interaction
+acc_00788,person,Vik Mensah,vik.mensah148@example.com,@vikmen,acc_00021,,,,,Bristol,,2026-04-19,interaction
+acc_00789,person,Noah Nwosu,noah.nwosu261@example.com,@noahnwo,acc_00031,,,,,Singapore,,2026-05-21,interaction
+acc_00790,person,Vik Fofana,vik.fofana343@example.com,@vikfof,,,,,,Berlin,,2026-09-24,interaction
+acc_00791,person,Grace Usman,grace.usman988@example.com,@graceusm,acc_00014,,,,,Manchester,,2026-05-30,interaction
+acc_00792,person,Vik Brown,vik.brown191@example.com,@vikbro,,,,,,,,2026-02-23,interaction
+acc_00793,person,Kemi Jones,kemi.jones870@example.com,@kemijon,acc_00017,,,,,Bristol,,2026-03-02,interaction
+acc_00794,person,Liam Usman,liam.usman753@example.com,@liamusm,,,,,,New York,,2026-01-21,interaction
+acc_00795,person,Olu Brown,olu.brown68@example.com,@olubro,,,,,,Manchester,,2026-08-31,interaction
+acc_00796,person,Bola Singh,bola.singh720@example.com,@bolasin,,,,,,,,2026-07-20,interaction
+acc_00797,person,Ada Patel,ada.patel885@example.com,@adapat,,,,,,Bristol,,2026-09-06,interaction
+acc_00798,person,Dev Okafor,dev.okafor681@example.com,@devoka,acc_00014,,,,,Manchester,,2026-06-13,interaction
+acc_00799,person,Maya Usman,maya.usman29@example.com,@mayausm,,,,,,London,,2026-09-12,interaction
+acc_00800,person,Noah Hughes,noah.hughes183@example.com,@noahhug,acc_00033,,,,,London,,2026-08-25,interaction
+acc_00801,person,Tara Quayle,tara.quayle719@example.com,@taraqua,,,,,,New York,,2026-02-17,interaction
+acc_00802,person,Sam Hughes,sam.hughes701@example.com,@samhug,,,,,,,,2026-03-21,interaction
+acc_00803,person,Olu Walsh,olu.walsh629@example.com,@oluwal,,,,,,Singapore,,2026-09-05,interaction
+acc_00804,person,Liam Ibe,liam.ibe869@example.com,@liamibe,,,,,,Lagos,,2026-09-04,interaction
+acc_00805,person,Noah Mensah,noah.mensah920@example.com,@noahmen,,,,,,Manchester,,2026-02-13,interaction
+acc_00806,person,Kemi Brown,kemi.brown292@example.com,@kemibro,acc_00028,,,,,Singapore,,2026-02-14,interaction
+acc_00807,person,Femi Quayle,femi.quayle362@example.com,@femiqua,,,,,,Lagos,,2026-07-08,interaction
+acc_00808,person,Xin Zhou,xin.zhou619@example.com,@xinzho,,,,,,Manchester,,2026-06-20,interaction
+acc_00809,person,Tara Walsh,tara.walsh580@example.com,@tarawal,acc_00021,,,,,,,2026-05-10,interaction
+acc_00810,person,Maya Lee,maya.lee964@example.com,@mayalee,,,,,,Manchester,,2026-08-05,interaction
+acc_00811,person,Dev Walsh,dev.walsh281@example.com,@devwal,acc_00037,,,,,Singapore,,2026-02-16,interaction
+acc_00812,person,Dev Reid,dev.reid426@example.com,@devrei,,,,,,Manchester,,2026-09-09,interaction
+acc_00813,person,Yara Zhou,yara.zhou364@example.com,@yarazho,,,,,,London,,2026-03-07,interaction
+acc_00814,person,Yara Walsh,yara.walsh573@example.com,@yarawal,,,,,,,,2026-02-07,interaction
+acc_00815,person,Jon Fofana,jon.fofana246@example.com,@jonfof,,,,,,Bristol,,2026-03-01,interaction
+acc_00816,person,Dev Taylor,dev.taylor947@example.com,@devtay,,,,,,Berlin,,2026-01-27,interaction
+acc_00817,person,Vik Reid,vik.reid309@example.com,@vikrei,,,,,,Berlin,,2026-07-19,interaction
+acc_00818,person,Jon Vance,jon.vance991@example.com,@jonvan,,,,,,Singapore,,2026-08-04,interaction
+acc_00819,person,Olu Khan,olu.khan519@example.com,@olukha,,,,,,New York,,2026-01-02,interaction
+acc_00820,person,Bola Walsh,bola.walsh586@example.com,@bolawal,,,,,,London,,2026-09-28,interaction
+acc_00821,person,Noah Chukwu,noah.chukwu214@example.com,@noahchu,acc_00021,,,,,Singapore,,2026-06-08,interaction
+acc_00822,person,Maya Jones,maya.jones146@example.com,@mayajon,,,,,,London,,2026-05-31,interaction
+acc_00823,person,Kemi Okafor,kemi.okafor894@example.com,@kemioka,,,,,,London,,2026-01-16,interaction
+acc_00824,person,Wen Ibe,wen.ibe526@example.com,@wenibe,,,,,,Manchester,,2026-07-31,interaction
+acc_00825,person,Olu Lee,olu.lee539@example.com,@olulee,,,,,,,,2026-08-19,interaction
+acc_00826,person,Maya Singh,maya.singh76@example.com,@mayasin,,,,,,Manchester,,2026-04-11,interaction
+acc_00827,person,Liam Patel,liam.patel25@example.com,@liampat,,,,,,New York,,2026-05-24,interaction
+acc_00828,person,Maya Green,maya.green348@example.com,@mayagre,,,,,,Bristol,,2026-02-22,interaction
+acc_00829,person,Xin Lee,xin.lee733@example.com,@xinlee,,,,,,London,,2026-08-04,interaction
+acc_00830,person,Rosa Usman,rosa.usman267@example.com,@rosausm,,,,,,Lagos,,2026-10-01,interaction
+acc_00831,person,Femi Adeyemi,femi.adeyemi963@example.com,@femiade,acc_00017,,,,,Berlin,,2026-07-21,interaction
+acc_00832,person,Amara Lee,amara.lee833@example.com,@amaralee,,,,,,Manchester,,2026-02-24,interaction
+acc_00833,person,Ifeoma Walsh,ifeoma.walsh717@example.com,@ifeomawal,,,,,,New York,,2026-01-21,interaction
+acc_00834,person,Grace Mensah,grace.mensah478@example.com,@gracemen,,,,,,,,2026-10-19,interaction
+acc_00835,person,Uche Xu,uche.xu682@example.com,@uchexu,acc_00035,,,,,London,,2026-03-05,interaction
+acc_00836,person,Wen Mensah,wen.mensah492@example.com,@wenmen,acc_00020,,,,,Berlin,,2026-06-07,interaction
+acc_00837,person,Noah Brown,noah.brown772@example.com,@noahbro,acc_00006,,,,,Lagos,,2026-02-10,interaction
+acc_00838,person,Ben Walsh,ben.walsh646@example.com,@benwal,,,,,,,,2026-02-24,interaction
+acc_00839,person,Xin Ibe,xin.ibe345@example.com,@xinibe,acc_00025,,,,,Singapore,,2026-05-15,interaction
+acc_00840,person,Noah Young,noah.young707@example.com,@noahyou,,,,,,Manchester,,2026-10-21,interaction
+acc_00841,person,Chika Usman,chika.usman707@example.com,@chikausm,,,,,,New York,,2026-02-15,interaction
+acc_00842,person,Ada Okafor,ada.okafor486@example.com,@adaoka,acc_00023,,,,,Bristol,,2026-10-11,interaction
+acc_00843,person,Liam Vance,liam.vance705@example.com,@liamvan,acc_00036,,,,,,,2026-06-07,interaction
+acc_00844,person,Ella Taylor,ella.taylor472@example.com,@ellatay,,,,,,Manchester,,2026-06-16,interaction
+acc_00845,person,Ada Xu,ada.xu29@example.com,@adaxu,,,,,,New York,,2026-07-21,interaction
+acc_00846,person,Chika Okafor,chika.okafor895@example.com,@chikaoka,acc_00040,,,,,Bristol,,2026-05-18,interaction
+acc_00847,person,Ella Nwosu,ella.nwosu771@example.com,@ellanwo,acc_00022,,,,,Lagos,,2026-07-30,interaction
+acc_00848,person,Chika Nwosu,chika.nwosu892@example.com,@chikanwo,,,,,,London,,2026-10-17,interaction
+acc_00849,person,Dev Reid,dev.reid428@example.com,@devrei,,,,,,Bristol,,2026-01-25,interaction
+acc_00850,person,Grace Evans,grace.evans721@example.com,@graceeva,,,,,,New York,,2026-07-14,interaction
+acc_00851,person,Xin Okafor,xin.okafor781@example.com,@xinoka,,,,,,Singapore,,2026-08-08,interaction
+acc_00852,person,Hugo Singh,hugo.singh919@example.com,@hugosin,acc_00010,,,,,Bristol,,2026-08-08,interaction
+acc_00853,person,Maya Green,maya.green308@example.com,@mayagre,,,,,,Bristol,,2026-03-20,interaction
+acc_00854,person,Hugo Reid,hugo.reid778@example.com,@hugorei,,,,,,Singapore,,2026-02-19,interaction
+acc_00855,person,Ella Evans,ella.evans444@example.com,@ellaeva,acc_00007,,,,,,,2026-06-04,interaction
+acc_00856,person,Noah Fofana,noah.fofana140@example.com,@noahfof,,,,,,London,,2026-02-20,interaction
+acc_00857,person,Noah Xu,noah.xu41@example.com,@noahxu,acc_00025,,,,,Lagos,,2026-07-29,interaction
+acc_00858,person,Liam Ibe,liam.ibe660@example.com,@liamibe,,,,,,New York,,2026-02-15,interaction
+acc_00859,person,Priya Davies,priya.davies178@example.com,@priyadav,,,,,,,,2026-01-01,interaction
+acc_00860,person,Jon Walsh,jon.walsh465@example.com,@jonwal,,,,,,,,2026-09-14,interaction
+acc_00861,person,Bola Reid,bola.reid939@example.com,@bolarei,,,,,,London,,2026-04-19,interaction
+acc_00862,person,Dami Taylor,dami.taylor580@example.com,@damitay,acc_00030,,,,,,,2026-07-13,interaction
+acc_00863,person,Sam Lee,sam.lee430@example.com,@samlee,,,,,,,,2026-03-24,interaction
+acc_00864,person,Ada Young,ada.young736@example.com,@adayou,,,,,,Bristol,,2026-08-19,interaction
+acc_00865,person,Ifeoma Jones,ifeoma.jones445@example.com,@ifeomajon,,,,,,,,2026-01-08,interaction
+acc_00866,person,Xin Brown,xin.brown714@example.com,@xinbro,,,,,,Singapore,,2026-07-11,interaction
+acc_00867,person,Bola Chukwu,bola.chukwu504@example.com,@bolachu,,,,,,Singapore,,2026-06-18,interaction
+acc_00868,person,Yara Davies,yara.davies393@example.com,@yaradav,acc_00024,,,,,Lagos,,2026-03-14,interaction
+acc_00869,person,Maya Vance,maya.vance16@example.com,@mayavan,,,,,,Berlin,,2026-01-06,interaction
+acc_00870,person,Femi Usman,femi.usman54@example.com,@femiusm,,,,,,,,2026-10-17,interaction
+acc_00871,person,Priya Reid,priya.reid921@example.com,@priyarei,,,,,,London,customer,2026-06-07,interaction
+acc_00872,person,Sam Hughes,sam.hughes842@example.com,@samhug,acc_00038,,,,,Bristol,,2026-02-15,interaction
+acc_00873,person,Ella Xu,ella.xu927@example.com,@ellaxu,,,,,,Manchester,,2026-07-17,interaction
+acc_00874,person,Hugo Adeyemi,hugo.adeyemi270@example.com,@hugoade,,,,,,Lagos,,2026-05-04,interaction
+acc_00875,person,Hugo Davies,hugo.davies323@example.com,@hugodav,,,,,,Manchester,,2026-10-06,interaction
+acc_00876,person,Noah Nwosu,noah.nwosu589@example.com,@noahnwo,,,,,,Bristol,,2026-04-16,interaction
+acc_00877,person,Hugo Xu,hugo.xu841@example.com,@hugoxu,,,,,,Bristol,,2026-05-20,interaction
+acc_00878,person,Maya Taylor,maya.taylor990@example.com,@mayatay,,,,,,,,2026-08-15,interaction
+acc_00879,person,Wen Singh,wen.singh642@example.com,@wensin,acc_00016,,,,,Singapore,,2026-06-12,interaction
+acc_00880,person,Ada Khan,ada.khan201@example.com,@adakha,acc_00031,,,,,Berlin,customer,2026-02-08,interaction
+acc_00881,person,Noah Davies,noah.davies447@example.com,@noahdav,,,,,,Berlin,,2026-09-27,interaction
+acc_00882,person,Chika Davies,chika.davies479@example.com,@chikadav,,,,,,New York,,2026-02-14,interaction
+acc_00883,person,Vik Lee,vik.lee566@example.com,@viklee,,,,,,London,,2026-03-04,interaction
+acc_00884,person,Ben Davies,ben.davies811@example.com,@bendav,acc_00018,,,,,Berlin,,2026-10-19,interaction
+acc_00885,person,Chen Young,chen.young993@example.com,@chenyou,,,,,,Singapore,,2026-06-22,interaction
+acc_00886,person,Vik Ibe,vik.ibe45@example.com,@vikibe,acc_00015,,,,,Manchester,,2026-04-01,interaction
+acc_00887,person,Ella Davies,ella.davies34@example.com,@elladav,acc_00037,,,,,Lagos,,2026-09-01,interaction
+acc_00888,person,Uche Ibe,uche.ibe589@example.com,@ucheibe,acc_00013,,,,,Bristol,,2026-04-11,interaction
+acc_00889,person,Yara Singh,yara.singh251@example.com,@yarasin,acc_00037,,,,,Berlin,,2026-05-06,interaction
+acc_00890,person,Wen Hughes,wen.hughes67@example.com,@wenhug,acc_00007,,,,,Berlin,,2026-02-19,interaction
+acc_00891,person,Femi Evans,femi.evans454@example.com,@femieva,,,,,,London,,2026-04-18,interaction
+acc_00892,person,Ada Nwosu,ada.nwosu700@example.com,@adanwo,,,,,,Singapore,,2026-07-02,interaction
+acc_00893,person,Maya Chukwu,maya.chukwu203@example.com,@mayachu,,,,,,Bristol,,2026-07-22,interaction
+acc_00894,person,Uche Jones,uche.jones146@example.com,@uchejon,,,,,,Bristol,,2026-02-27,interaction
+acc_00895,person,Hugo Usman,hugo.usman162@example.com,@hugousm,,,,,,Lagos,,2026-01-13,interaction
+acc_00896,person,Femi Vance,femi.vance502@example.com,@femivan,,,,,,Singapore,,2026-09-04,interaction
+acc_00897,person,Wen Patel,wen.patel819@example.com,@wenpat,,,,,,London,customer,2026-04-03,interaction
+acc_00898,person,Bola Lee,bola.lee527@example.com,@bolalee,,,,,,Bristol,,2026-01-14,interaction
+acc_00899,person,Chen Lee,chen.lee587@example.com,@chenlee,,,,,,Manchester,,2026-06-17,interaction
+acc_00900,person,Rosa Okafor,rosa.okafor792@example.com,@rosaoka,,,,,,Lagos,,2026-08-05,interaction
+acc_00901,person,Uche Singh,uche.singh329@example.com,@uchesin,,,,,,Bristol,,2026-01-30,interaction
+acc_00902,person,Grace Ibe,grace.ibe52@example.com,@graceibe,,,,,,Lagos,,2026-10-23,interaction
+acc_00903,person,Bola Ibe,bola.ibe848@example.com,@bolaibe,,,,,,Bristol,,2026-01-11,interaction
+acc_00904,person,Ada Green,ada.green659@example.com,@adagre,,,,,,Manchester,,2026-04-02,interaction
+acc_00905,person,Quinn Vance,quinn.vance80@example.com,@quinnvan,acc_00028,,,,,New York,,2026-08-24,interaction
+acc_00906,person,Maya Jones,maya.jones893@example.com,@mayajon,acc_00013,,,,,Singapore,,2026-03-01,interaction
+acc_00907,person,Jon Vance,jon.vance56@example.com,@jonvan,acc_00007,,,,,New York,,2026-07-16,interaction
+acc_00908,person,Yara Patel,yara.patel63@example.com,@yarapat,acc_00022,,,,,New York,,2026-01-28,interaction
+acc_00909,person,Vik Xu,vik.xu272@example.com,@vikxu,,,,,,Bristol,,2026-07-16,interaction
+acc_00910,person,Dev Okafor,dev.okafor545@example.com,@devoka,,,,,,London,,2026-03-10,interaction
+acc_00911,person,Priya Nwosu,priya.nwosu173@example.com,@priyanwo,acc_00039,,,,,Berlin,,2026-08-19,interaction
+acc_00912,person,Ella Young,ella.young190@example.com,@ellayou,,,,,,Lagos,,2026-03-15,interaction
+acc_00913,person,Yara Mensah,yara.mensah571@example.com,@yaramen,acc_00018,,,,,Bristol,,2026-04-10,interaction
+acc_00914,person,Dami Vance,dami.vance215@example.com,@damivan,acc_00010,,,,,New York,,2026-01-03,interaction
+acc_00915,person,Noah Vance,noah.vance718@example.com,@noahvan,,,,,,New York,,2026-09-11,interaction
+acc_00916,person,Sam Quayle,sam.quayle904@example.com,@samqua,,,,,,London,,2026-01-29,interaction
+acc_00917,person,Yara Nwosu,yara.nwosu701@example.com,@yaranwo,,,,,,Manchester,,2026-04-29,interaction
+acc_00918,person,Liam Adeyemi,liam.adeyemi969@example.com,@liamade,acc_00018,,,,,Berlin,,2026-02-09,interaction
+acc_00919,person,Zane Usman,zane.usman15@example.com,@zaneusm,,,,,,London,,2026-05-03,interaction
+acc_00920,person,Jon Zhou,jon.zhou479@example.com,@jonzho,,,,,,Manchester,,2026-02-04,interaction
+acc_00921,person,Maya Mensah,maya.mensah844@example.com,@mayamen,,,,,,Lagos,,2026-03-31,interaction
+acc_00922,person,Zane Okafor,zane.okafor761@example.com,@zaneoka,acc_00020,,,,,Singapore,,2026-04-08,interaction
+acc_00923,person,Ella Fofana,ella.fofana628@example.com,@ellafof,,,,,,Berlin,,2026-10-21,interaction
+acc_00924,person,Vik Chukwu,vik.chukwu582@example.com,@vikchu,,,,,,Manchester,,2026-07-20,interaction
+acc_00925,person,Quinn Xu,quinn.xu463@example.com,@quinnxu,,,,,,Manchester,,2026-04-17,interaction
+acc_00926,person,Sam Xu,sam.xu732@example.com,@samxu,,,,,,New York,,2026-10-17,interaction
+acc_00927,person,Xin Jones,xin.jones341@example.com,@xinjon,acc_00030,,,,,,,2026-08-06,interaction
+acc_00928,person,Amara Mensah,amara.mensah567@example.com,@amaramen,acc_00036,,,,,Manchester,,2026-08-05,interaction
+acc_00929,person,Chika Chukwu,chika.chukwu335@example.com,@chikachu,acc_00005,,,,,London,,2026-06-04,interaction
+acc_00930,person,Dami Quayle,dami.quayle463@example.com,@damiqua,,,,,,Singapore,,2026-08-07,interaction
+acc_00931,person,Dami Chukwu,dami.chukwu713@example.com,@damichu,,,,,,Manchester,,2026-05-15,interaction
+acc_00932,person,Jon Brown,jon.brown370@example.com,@jonbro,,,,,,Bristol,,2026-08-28,interaction
+acc_00933,person,Uche Quayle,uche.quayle18@example.com,@uchequa,,,,,,Singapore,,2026-05-12,interaction
+acc_00934,person,Vik Khan,vik.khan901@example.com,@vikkha,,,,,,Bristol,,2026-07-16,interaction
+acc_00935,person,Rosa Hughes,rosa.hughes253@example.com,@rosahug,,,,,,Manchester,,2026-05-05,interaction
+acc_00936,person,Sam Walsh,sam.walsh959@example.com,@samwal,,,,,,Manchester,,2026-05-09,interaction
+acc_00937,person,Ada Vance,ada.vance428@example.com,@adavan,,,,,,Lagos,,2026-04-17,interaction
+acc_00938,person,Xin Davies,xin.davies724@example.com,@xindav,acc_00024,,,,,Manchester,,2026-10-14,interaction
+acc_00939,person,Priya Khan,priya.khan367@example.com,@priyakha,acc_00005,,,,,New York,,2026-02-23,interaction
+acc_00940,person,Quinn Brown,quinn.brown711@example.com,@quinnbro,,,,,,Lagos,,2026-04-17,interaction
+acc_00941,person,Sam Zhou,sam.zhou978@example.com,@samzho,,,,,,New York,,2026-05-09,interaction
+acc_00942,person,Kemi Patel,kemi.patel360@example.com,@kemipat,,,,,,Berlin,,2026-08-24,interaction
+acc_00943,person,Dev Green,dev.green723@example.com,@devgre,,,,,,Berlin,,2026-03-27,interaction
+acc_00944,person,Chen Green,chen.green622@example.com,@chengre,acc_00008,,,,,London,,2026-01-29,interaction
+acc_00945,person,Uche Vance,uche.vance988@example.com,@uchevan,acc_00030,,,,,Lagos,,2026-07-17,interaction
+acc_00946,person,Vik Reid,vik.reid916@example.com,@vikrei,,,,,,Lagos,,2026-02-14,interaction
+acc_00947,person,Wen Evans,wen.evans764@example.com,@weneva,,,,,,Lagos,,2026-04-26,interaction
+acc_00948,person,Tara Young,tara.young146@example.com,@tarayou,,,,,,Berlin,,2026-06-24,interaction
+acc_00949,person,Maya Lee,maya.lee479@example.com,@mayalee,,,,,,Berlin,,2026-03-31,interaction
+acc_00950,person,Ella Taylor,ella.taylor711@example.com,@ellatay,,,,,,Singapore,,2026-01-23,interaction
+acc_00951,person,Wen Vance,wen.vance406@example.com,@wenvan,,,,,,Bristol,,2026-03-13,interaction
+acc_00952,person,Wen Singh,wen.singh69@example.com,@wensin,,,,,,Berlin,,2026-10-01,interaction
+acc_00953,person,Ifeoma Jones,ifeoma.jones954@example.com,@ifeomajon,,,,,,London,,2026-08-30,interaction
+acc_00954,person,Liam Xu,liam.xu694@example.com,@liamxu,,,,,,,,2026-06-26,interaction
+acc_00955,person,Tara Vance,tara.vance326@example.com,@taravan,,,,,,Bristol,,2026-02-01,interaction
+acc_00956,person,Ben Adeyemi,ben.adeyemi741@example.com,@benade,,,,,,Lagos,customer,2026-05-13,interaction
+acc_00957,person,Zane Davies,zane.davies233@example.com,@zanedav,acc_00015,,,,,Bristol,,2026-01-22,interaction
+acc_00958,person,Dami Reid,dami.reid433@example.com,@damirei,acc_00031,,,,,Lagos,,2026-07-20,interaction
+acc_00959,person,Dami Brown,dami.brown469@example.com,@damibro,,,,,,Singapore,,2026-10-05,interaction
+acc_00960,person,Ifeoma Khan,ifeoma.khan744@example.com,@ifeomakha,,,,,,New York,,2026-10-08,interaction
+acc_00961,person,Ben Singh,ben.singh549@example.com,@bensin,,,,,,Bristol,,2026-03-23,interaction
+acc_00962,person,Bola Khan,bola.khan861@example.com,@bolakha,,,,,,New York,,2026-03-21,interaction
+acc_00963,person,Bola Fofana,bola.fofana848@example.com,@bolafof,,,,,,Bristol,,2026-10-18,interaction
+acc_00964,person,Kemi Brown,kemi.brown788@example.com,@kemibro,,,,,,Berlin,,2026-02-22,interaction
+acc_00965,person,Maya Khan,maya.khan185@example.com,@mayakha,,,,,,Lagos,,2026-03-24,interaction
+acc_00966,person,Dami Jones,dami.jones401@example.com,@damijon,,,,,,,,2026-10-01,interaction
+acc_00967,person,Ifeoma Fofana,ifeoma.fofana602@example.com,@ifeomafof,,,,,,Manchester,,2026-05-21,interaction
+acc_00968,person,Zane Singh,zane.singh395@example.com,@zanesin,acc_00035,,,,,London,,2026-09-01,interaction
+acc_00969,person,Ifeoma Green,ifeoma.green534@example.com,@ifeomagre,,,,,,Bristol,,2026-07-01,interaction
+acc_00970,person,Liam Mensah,liam.mensah565@example.com,@liammen,,,,,,Bristol,,2026-10-04,interaction
+acc_00971,person,Liam Taylor,liam.taylor786@example.com,@liamtay,,,,,,,,2026-10-27,interaction
+acc_00972,person,Xin Walsh,xin.walsh12@example.com,@xinwal,,,,,,Berlin,,2026-05-31,interaction
+acc_00973,person,Sam Lee,sam.lee154@example.com,@samlee,,,,,,Singapore,,2026-01-28,interaction
+acc_00974,person,Wen Lee,wen.lee173@example.com,@wenlee,acc_00007,,,,,Manchester,,2026-04-03,interaction
+acc_00975,person,Kemi Walsh,kemi.walsh336@example.com,@kemiwal,,,,,,Singapore,,2026-05-14,interaction
+acc_00976,person,Vik Vance,vik.vance15@example.com,@vikvan,,,,,,Manchester,,2026-06-19,interaction
+acc_00977,person,Dami Reid,dami.reid153@example.com,@damirei,,,,,,Berlin,,2026-08-11,interaction
+acc_00978,person,Wen Okafor,wen.okafor778@example.com,@wenoka,,,,,,Manchester,,2026-10-22,interaction
+acc_00979,person,Noah Brown,noah.brown166@example.com,@noahbro,,,,,,Singapore,customer,2026-06-05,interaction
+acc_00980,person,Ella Evans,ella.evans967@example.com,@ellaeva,,,,,,Berlin,,2026-06-07,interaction
+acc_00981,person,Kemi Okafor,kemi.okafor645@example.com,@kemioka,,,,,,Berlin,,2026-04-12,interaction
+acc_00982,person,Femi Fofana,femi.fofana972@example.com,@femifof,,,,,,Manchester,,2026-06-10,interaction
+acc_00983,person,Kemi Reid,kemi.reid211@example.com,@kemirei,,,,,,Bristol,,2026-07-06,interaction
+acc_00984,person,Femi Walsh,femi.walsh397@example.com,@femiwal,,,,,,Bristol,,2026-02-26,interaction
+acc_00985,person,Ben Walsh,ben.walsh174@example.com,@benwal,,,,,,Lagos,,2026-10-01,interaction
+acc_00986,person,Sam Reid,sam.reid941@example.com,@samrei,,,,,,,,2026-04-13,interaction
+acc_00987,person,Chika Usman,chika.usman421@example.com,@chikausm,,,,,,Bristol,,2026-10-18,interaction
+acc_00988,person,Uche Evans,uche.evans648@example.com,@ucheeva,acc_00036,,,,,Bristol,,2026-01-06,interaction
+acc_00989,person,Femi Nwosu,femi.nwosu808@example.com,@feminwo,,,,,,New York,,2026-04-20,interaction
+acc_00990,person,Ella Reid,ella.reid592@example.com,@ellarei,acc_00002,,,,,,,2026-03-05,interaction
+acc_00991,person,Quinn Xu,quinn.xu470@example.com,@quinnxu,,,,,,,customer,2026-06-01,interaction
+acc_00992,person,Uche Mensah,uche.mensah774@example.com,@uchemen,,,,,,,,2026-09-21,interaction
+acc_00993,person,Dami Fofana,dami.fofana230@example.com,@damifof,,,,,,Lagos,,2026-09-23,interaction
+acc_00994,person,Ben Ibe,ben.ibe887@example.com,@benibe,,,,,,Singapore,,2026-06-07,interaction
+acc_00995,person,Hugo Mensah,hugo.mensah229@example.com,@hugomen,,,,,,New York,,2026-08-07,interaction
+acc_00996,person,Olu Patel,olu.patel690@example.com,@olupat,,,,,,,,2026-10-19,interaction
+acc_00997,person,Noah Quayle,noah.quayle901@example.com,@noahqua,acc_00031,,,,,Bristol,,2026-10-14,interaction
+acc_00998,person,Uche Taylor,uche.taylor7@example.com,@uchetay,,,,,,,,2026-06-25,interaction
+acc_00999,person,Priya Davies,priya.davies968@example.com,@priyadav,,,,,,Manchester,,2026-08-25,interaction
+acc_01000,person,Chen Taylor,chen.taylor383@example.com,@chentay,,,,,,,,2026-09-24,interaction
+acc_01001,person,Liam Singh,liam.singh186@example.com,@liamsin,,,,,,,,2026-08-08,interaction
+acc_01002,person,Jon Nwosu,jon.nwosu298@example.com,@jonnwo,,,,,,Lagos,,2026-02-10,interaction
+acc_01003,person,Olu Davies,olu.davies202@example.com,@oludav,,,,,,Lagos,,2026-08-27,interaction
+acc_01004,person,Noah Singh,noah.singh232@example.com,@noahsin,,,,,,Manchester,,2026-08-22,interaction
+acc_01005,person,Dami Nwosu,dami.nwosu403@example.com,@daminwo,,,,,,Manchester,,2026-05-26,interaction
+acc_01006,person,Rosa Adeyemi,rosa.adeyemi994@example.com,@rosaade,,,,,,Berlin,,2026-01-01,interaction
+acc_01007,person,Liam Taylor,liam.taylor424@example.com,@liamtay,,,,,,London,,2026-02-20,interaction
+acc_01008,person,Dami Ibe,dami.ibe991@example.com,@damiibe,acc_00034,,,,,Bristol,,2026-07-21,interaction
+acc_01009,person,Dev Reid,dev.reid501@example.com,@devrei,,,,,,Lagos,,2026-07-15,interaction
+acc_01010,person,Tara Hughes,tara.hughes240@example.com,@tarahug,,,,,,Manchester,,2026-01-02,interaction
+acc_01011,person,Yara Xu,yara.xu802@example.com,@yaraxu,acc_00005,,,,,Bristol,,2026-06-30,interaction
+acc_01012,person,Dev Vance,dev.vance916@example.com,@devvan,acc_00034,,,,,London,,2026-04-04,interaction
+acc_01013,person,Chika Walsh,chika.walsh933@example.com,@chikawal,acc_00009,,,,,New York,,2026-03-26,interaction
+acc_01014,person,Rosa Adeyemi,rosa.adeyemi406@example.com,@rosaade,acc_00016,,,,,London,,2026-02-10,interaction
+acc_01015,person,Ifeoma Davies,ifeoma.davies176@example.com,@ifeomadav,acc_00003,,,,,,,2026-06-07,interaction
+acc_01016,person,Tara Zhou,tara.zhou713@example.com,@tarazho,,,,,,London,,2026-10-24,interaction
+acc_01017,person,Amara Nwosu,amara.nwosu924@example.com,@amaranwo,,,,,,Singapore,,2026-02-24,interaction
+acc_01018,person,Kemi Hughes,kemi.hughes340@example.com,@kemihug,acc_00001,,,,,London,,2026-04-13,interaction
+acc_01019,person,Noah Adeyemi,noah.adeyemi360@example.com,@noahade,,,,,,Bristol,,2026-08-16,interaction
+acc_01020,person,Noah Usman,noah.usman88@example.com,@noahusm,,,,,,,,2026-10-25,interaction
+acc_01021,person,Zane Fofana,zane.fofana394@example.com,@zanefof,,,,,,Lagos,,2026-08-01,interaction
+acc_01022,person,Olu Mensah,olu.mensah534@example.com,@olumen,,,,,,Bristol,,2026-07-01,interaction
+acc_01023,person,Jon Khan,jon.khan588@example.com,@jonkha,acc_00015,,,,,Singapore,,2026-03-12,interaction
+acc_01024,person,Dev Usman,dev.usman841@example.com,@devusm,,,,,,Lagos,,2026-02-19,interaction
+acc_01025,person,Rosa Walsh,rosa.walsh386@example.com,@rosawal,,,,,,Berlin,,2026-05-11,interaction
+acc_01026,person,Wen Young,wen.young135@example.com,@wenyou,,,,,,London,,2026-04-14,interaction
+acc_01027,person,Vik Green,vik.green833@example.com,@vikgre,,,,,,,,2026-06-27,interaction
+acc_01028,person,Chen Taylor,chen.taylor519@example.com,@chentay,,,,,,Lagos,,2026-08-30,interaction
+acc_01029,person,Jon Walsh,jon.walsh689@example.com,@jonwal,acc_00039,,,,,Singapore,,2026-09-23,interaction
+acc_01030,person,Olu Usman,olu.usman115@example.com,@oluusm,acc_00003,,,,,New York,,2026-03-27,interaction
+acc_01031,person,Ada Khan,ada.khan806@example.com,@adakha,,,,,,London,customer,2026-10-05,interaction
+acc_01032,person,Quinn Xu,quinn.xu774@example.com,@quinnxu,acc_00009,,,,,London,,2026-03-14,interaction
+acc_01033,person,Yara Xu,yara.xu492@example.com,@yaraxu,,,,,,Singapore,,2026-09-03,interaction
+acc_01034,person,Maya Okafor,maya.okafor237@example.com,@mayaoka,,,,,,London,,2026-10-23,interaction
+acc_01035,person,Dev Singh,dev.singh348@example.com,@devsin,acc_00035,,,,,Manchester,,2026-05-14,interaction
+acc_01036,person,Uche Fofana,uche.fofana336@example.com,@uchefof,,,,,,Lagos,,2026-09-06,interaction
+acc_01037,person,Zane Hughes,zane.hughes753@example.com,@zanehug,acc_00014,,,,,Berlin,,2026-07-15,interaction
+acc_01038,person,Xin Jones,xin.jones535@example.com,@xinjon,,,,,,Manchester,,2026-01-17,interaction
+acc_01039,person,Amara Singh,amara.singh600@example.com,@amarasin,,,,,,Manchester,,2026-01-05,interaction
+acc_01040,person,Ada Taylor,ada.taylor527@example.com,@adatay,acc_00020,,,,,Bristol,,2026-09-20,interaction
+acc_01041,person,Grace Usman,grace.usman738@example.com,@graceusm,,,,,,London,,2026-07-04,interaction
+acc_01042,person,Zane Walsh,zane.walsh357@example.com,@zanewal,,,,,,Singapore,,2026-06-26,interaction
+acc_01043,person,Ifeoma Patel,ifeoma.patel896@example.com,@ifeomapat,,,,,,Lagos,,2026-04-07,interaction
+acc_01044,person,Tara Singh,tara.singh214@example.com,@tarasin,,,,,,Manchester,,2026-02-16,interaction
+acc_01045,person,Ada Nwosu,ada.nwosu649@example.com,@adanwo,,,,,,Manchester,,2026-01-28,interaction
+acc_01046,person,Femi Hughes,femi.hughes979@example.com,@femihug,,,,,,London,,2026-08-11,interaction
+acc_01047,person,Maya Adeyemi,maya.adeyemi827@example.com,@mayaade,acc_00026,,,,,Bristol,,2026-02-14,interaction
+acc_01048,person,Priya Lee,priya.lee316@example.com,@priyalee,,,,,,London,,2026-07-16,interaction
+acc_01049,person,Jon Zhou,jon.zhou558@example.com,@jonzho,,,,,,Singapore,,2026-07-31,interaction
+acc_01050,person,Quinn Brown,quinn.brown269@example.com,@quinnbro,acc_00038,,,,,Manchester,,2026-10-16,interaction
+acc_01051,person,Grace Singh,grace.singh413@example.com,@gracesin,,,,,,New York,,2026-10-22,interaction
+acc_01052,person,Rosa Davies,rosa.davies950@example.com,@rosadav,,,,,,New York,,2026-05-20,interaction
+acc_01053,person,Jon Xu,jon.xu717@example.com,@jonxu,,,,,,New York,,2026-03-03,interaction
+acc_01054,person,Ifeoma Jones,ifeoma.jones544@example.com,@ifeomajon,,,,,,New York,,2026-05-08,interaction
+acc_01055,person,Hugo Usman,hugo.usman500@example.com,@hugousm,,,,,,London,,2026-01-07,interaction
+acc_01056,person,Wen Brown,wen.brown431@example.com,@wenbro,acc_00016,,,,,Lagos,,2026-02-10,interaction
+acc_01057,person,Jon Hughes,jon.hughes705@example.com,@jonhug,acc_00019,,,,,Bristol,,2026-02-21,interaction
+acc_01058,person,Rosa Xu,rosa.xu874@example.com,@rosaxu,,,,,,Bristol,,2026-01-17,interaction
+acc_01059,person,Tara Xu,tara.xu890@example.com,@taraxu,,,,,,New York,,2026-03-19,interaction
+acc_01060,person,Dev Brown,dev.brown35@example.com,@devbro,,,,,,Manchester,,2026-10-25,interaction
+acc_01061,person,Ifeoma Taylor,ifeoma.taylor422@example.com,@ifeomatay,acc_00004,,,,,New York,,2026-01-28,interaction
+acc_01062,person,Hugo Vance,hugo.vance182@example.com,@hugovan,,,,,,Singapore,,2026-01-25,interaction
+acc_01063,person,Priya Nwosu,priya.nwosu618@example.com,@priyanwo,acc_00026,,,,,,,2026-03-30,interaction
+acc_01064,person,Liam Zhou,liam.zhou773@example.com,@liamzho,acc_00034,,,,,Berlin,,2026-10-25,interaction
+acc_01065,person,Quinn Khan,quinn.khan780@example.com,@quinnkha,,,,,,New York,,2026-01-16,interaction
+acc_01066,person,Ben Walsh,ben.walsh175@example.com,@benwal,acc_00031,,,,,London,,2026-04-18,interaction
+acc_01067,person,Yara Green,yara.green462@example.com,@yaragre,acc_00038,,,,,Bristol,,2026-09-14,interaction
+acc_01068,person,Ifeoma Xu,ifeoma.xu549@example.com,@ifeomaxu,,,,,,Bristol,,2026-08-14,interaction
+acc_01069,person,Uche Adeyemi,uche.adeyemi25@example.com,@ucheade,,,,,,,,2026-01-23,interaction
+acc_01070,person,Hugo Okafor,hugo.okafor531@example.com,@hugooka,,,,,,Manchester,,2026-05-02,interaction
+acc_01071,person,Olu Ibe,olu.ibe710@example.com,@oluibe,,,,,,Bristol,,2026-04-11,interaction
+acc_01072,person,Priya Khan,priya.khan712@example.com,@priyakha,,,,,,Singapore,,2026-08-17,interaction
+acc_01073,person,Femi Walsh,femi.walsh780@example.com,@femiwal,,,,,,,,2026-04-13,interaction
+acc_01074,person,Xin Walsh,xin.walsh898@example.com,@xinwal,,,,,,Singapore,,2026-08-24,interaction
+acc_01075,person,Femi Nwosu,femi.nwosu827@example.com,@feminwo,acc_00005,,,,,Lagos,,2026-07-19,interaction
+acc_01076,person,Maya Nwosu,maya.nwosu267@example.com,@mayanwo,,,,,,Singapore,,2026-03-21,interaction
+acc_01077,person,Quinn Quayle,quinn.quayle246@example.com,@quinnqua,,,,,,Lagos,,2026-07-22,interaction
+acc_01078,person,Rosa Jones,rosa.jones198@example.com,@rosajon,,,,,,,,2026-03-02,interaction
+acc_01079,person,Chika Lee,chika.lee608@example.com,@chikalee,,,,,,Berlin,,2026-08-06,interaction
+acc_01080,person,Ella Singh,ella.singh854@example.com,@ellasin,,,,,,Singapore,,2026-10-04,interaction
+acc_01081,person,Sam Davies,sam.davies370@example.com,@samdav,acc_00022,,,,,Singapore,,2026-04-02,interaction
+acc_01082,person,Ben Brown,ben.brown303@example.com,@benbro,,,,,,Bristol,,2026-06-14,interaction
+acc_01083,person,Jon Evans,jon.evans889@example.com,@joneva,,,,,,Berlin,,2026-05-08,interaction
+acc_01084,person,Uche Young,uche.young536@example.com,@ucheyou,,,,,,Bristol,,2026-02-04,interaction
+acc_01085,person,Sam Green,sam.green724@example.com,@samgre,,,,,,Lagos,,2026-03-16,interaction
+acc_01086,person,Zane Brown,zane.brown55@example.com,@zanebro,,,,,,Berlin,,2026-10-08,interaction
+acc_01087,person,Dami Usman,dami.usman288@example.com,@damiusm,,,,,,Berlin,,2026-02-11,interaction
+acc_01088,person,Ada Walsh,ada.walsh749@example.com,@adawal,,,,,,Bristol,,2026-01-26,interaction
+acc_01089,person,Vik Reid,vik.reid720@example.com,@vikrei,,,,,,Manchester,,2026-03-08,interaction
+acc_01090,person,Tara Okafor,tara.okafor262@example.com,@taraoka,,,,,,Manchester,,2026-05-18,interaction
+acc_01091,person,Quinn Mensah,quinn.mensah19@example.com,@quinnmen,,,,,,Lagos,,2026-07-24,interaction
+acc_01092,person,Tara Mensah,tara.mensah993@example.com,@taramen,,,,,,Lagos,,2026-04-30,interaction
+acc_01093,person,Ben Mensah,ben.mensah443@example.com,@benmen,,,,,,London,,2026-05-04,interaction
+acc_01094,person,Zane Quayle,zane.quayle27@example.com,@zanequa,,,,,,Bristol,,2026-08-17,interaction
+acc_01095,person,Maya Hughes,maya.hughes305@example.com,@mayahug,,,,,,London,,2026-09-19,interaction
+acc_01096,person,Olu Brown,olu.brown555@example.com,@olubro,,,,,,Manchester,,2026-09-04,interaction
+acc_01097,person,Ada Walsh,ada.walsh692@example.com,@adawal,,,,,,Lagos,,2026-01-29,interaction
+acc_01098,person,Vik Evans,vik.evans504@example.com,@vikeva,acc_00036,,,,,Lagos,,2026-10-20,interaction
+acc_01099,person,Kemi Hughes,kemi.hughes621@example.com,@kemihug,,,,,,,,2026-08-25,interaction
+acc_01100,person,Sam Adeyemi,sam.adeyemi414@example.com,@samade,,,,,,,,2026-01-20,interaction
+acc_01101,person,Ella Mensah,ella.mensah697@example.com,@ellamen,,,,,,London,,2026-02-07,interaction
+acc_01102,person,Dami Davies,dami.davies102@example.com,@damidav,,,,,,Bristol,,2026-03-16,interaction
+acc_01103,person,Kemi Xu,kemi.xu648@example.com,@kemixu,,,,,,,,2026-06-21,interaction
+acc_01104,person,Femi Fofana,femi.fofana627@example.com,@femifof,,,,,,Bristol,,2026-03-13,interaction
+acc_01105,person,Hugo Usman,hugo.usman586@example.com,@hugousm,,,,,,Manchester,,2026-06-19,interaction
+acc_01106,person,Rosa Vance,rosa.vance195@example.com,@rosavan,,,,,,Manchester,,2026-05-31,interaction
+acc_01107,person,Jon Hughes,jon.hughes834@example.com,@jonhug,,,,,,Bristol,,2026-02-10,interaction
+acc_01108,person,Uche Davies,uche.davies442@example.com,@uchedav,,,,,,Lagos,,2026-09-19,interaction
+acc_01109,person,Liam Khan,liam.khan913@example.com,@liamkha,,,,,,London,,2026-03-01,interaction
+acc_01110,person,Ifeoma Evans,ifeoma.evans98@example.com,@ifeomaeva,,,,,,,,2026-07-01,interaction
+acc_01111,person,Ben Okafor,ben.okafor432@example.com,@benoka,,,,,,,,2026-07-01,interaction
+acc_01112,person,Chen Xu,chen.xu182@example.com,@chenxu,,,,,,,,2026-09-26,interaction
+acc_01113,person,Chen Brown,chen.brown420@example.com,@chenbro,acc_00030,,,,,Bristol,,2026-07-13,interaction
+acc_01114,person,Bola Xu,bola.xu10@example.com,@bolaxu,acc_00011,,,,,Singapore,,2026-08-11,interaction
+acc_01115,person,Chen Vance,chen.vance290@example.com,@chenvan,,,,,,Singapore,,2026-04-16,interaction
+acc_01116,person,Olu Adeyemi,olu.adeyemi990@example.com,@oluade,acc_00018,,,,,Lagos,,2026-07-07,interaction
+acc_01117,person,Chen Khan,chen.khan386@example.com,@chenkha,,,,,,Lagos,,2026-06-11,interaction
+acc_01118,person,Kemi Usman,kemi.usman932@example.com,@kemiusm,,,,,,,,2026-08-18,interaction
+acc_01119,person,Kemi Brown,kemi.brown636@example.com,@kemibro,,,,,,Manchester,,2026-03-28,interaction
+acc_01120,person,Liam Lee,liam.lee898@example.com,@liamlee,,,,,,New York,,2026-03-23,interaction
+acc_01121,person,Ifeoma Mensah,ifeoma.mensah502@example.com,@ifeomamen,acc_00028,,,,,Manchester,,2026-02-12,interaction
+acc_01122,person,Ada Ibe,ada.ibe145@example.com,@adaibe,,,,,,Singapore,,2026-08-05,interaction
+acc_01123,person,Amara Evans,amara.evans320@example.com,@amaraeva,,,,,,Bristol,,2026-01-14,interaction
+acc_01124,person,Liam Quayle,liam.quayle290@example.com,@liamqua,,,,,,Manchester,,2026-07-09,interaction
+acc_01125,person,Vik Fofana,vik.fofana867@example.com,@vikfof,acc_00040,,,,,Singapore,,2026-01-29,interaction
+acc_01126,person,Yara Reid,yara.reid710@example.com,@yararei,,,,,,Lagos,,2026-10-23,interaction
+acc_01127,person,Olu Jones,olu.jones600@example.com,@olujon,,,,,,Lagos,,2026-05-25,interaction
+acc_01128,person,Quinn Jones,quinn.jones423@example.com,@quinnjon,acc_00025,,,,,Bristol,,2026-10-24,interaction
+acc_01129,person,Wen Xu,wen.xu110@example.com,@wenxu,,,,,,Manchester,customer,2026-03-07,interaction
+acc_01130,person,Grace Zhou,grace.zhou79@example.com,@gracezho,,,,,,,,2026-05-29,interaction
+acc_01131,person,Kemi Singh,kemi.singh998@example.com,@kemisin,acc_00015,,,,,Manchester,,2026-05-28,interaction
+acc_01132,person,Ben Patel,ben.patel497@example.com,@benpat,acc_00028,,,,,London,,2026-01-04,interaction
+acc_01133,person,Rosa Chukwu,rosa.chukwu160@example.com,@rosachu,acc_00015,,,,,New York,,2026-05-01,interaction
+acc_01134,person,Dev Usman,dev.usman960@example.com,@devusm,,,,,,Manchester,,2026-05-28,interaction
+acc_01135,person,Priya Fofana,priya.fofana371@example.com,@priyafof,,,,,,Lagos,,2026-09-25,interaction
+acc_01136,person,Tara Usman,tara.usman725@example.com,@tarausm,,,,,,Berlin,,2026-05-03,interaction
+acc_01137,person,Ada Patel,ada.patel229@example.com,@adapat,acc_00038,,,,,Bristol,,2026-02-25,interaction
+acc_01138,person,Vik Green,vik.green211@example.com,@vikgre,,,,,,Singapore,,2026-03-02,interaction
+acc_01139,person,Uche Green,uche.green43@example.com,@uchegre,,,,,,Lagos,,2026-01-28,interaction
+acc_01140,person,Ella Khan,ella.khan261@example.com,@ellakha,,,,,,,,2026-01-07,interaction
+acc_01141,person,Ifeoma Zhou,ifeoma.zhou613@example.com,@ifeomazho,,,,,,Bristol,customer,2026-02-02,interaction
+acc_01142,company,Ferro Dynamics,,,,advanced materials,51-200,Series A,yes,Manchester,customer,2026-02-15,interaction
+acc_01143,person,Grace Quayle,grace.quayle933@example.com,@gracequa,acc_01142,,,,,Bristol,customer,2026-02-15,interaction
+acc_01144,person,Ada Evans,ada.evans661@example.com,@adaeva,,,,,,,former_customer,2026-01-05,interaction
+acc_01145,person,Ifeoma Reid,ifeoma.reid147@example.com,@ifeomarei,,,,,,Lagos,former_customer,2026-02-01,interaction
+acc_01146,company,Orbit Systems,,,,satellite communications,51-200,Series A,yes,London,,2026-03-01,interaction
+acc_01147,person,Maya Davies,maya.davies807@example.com,@mayadav,acc_01146,,,,,Lagos,,2026-03-01,interaction
+acc_01148,person,Priya Jones,priya.jones183@example.com,@priyajon,,,,,,Bristol,,2026-01-20,interaction
+acc_01149,company,Quanta Works,,,,quantum computing,11-50,seed,yes,Berlin,,2026-09-01,interaction
+acc_01150,agent,procurement-assistant (Quanta Works),,bot:quanta-procure,acc_01149,,,,,,,2026-09-03,interaction
+acc_01151,company,Lumen Tech,,,,B2B software,201-1000,Series B,no,New York,customer,2026-04-01,interaction
+acc_01152,person,Ifeoma Taylor,ifeoma.taylor985@example.com,@ifeomatay,,,,,,Lagos,prospect,2026-03-10,interaction
+acc_01153,person,IFEOMA TAYLOR,IFEOMA.TAYLOR985@EXAMPLE.COM,@ifeomatay_,,,,,,Lagos,,2026-06-02,interaction
+acc_01154,person,Priya Evans,priya.evans105@example.com,@priyaeva,,,,,,London,customer,2026-01-15,interaction
+acc_01155,person,Noah Fofana,noah.fofana554@example.com,@noahfof,,,,,,Singapore,,2026-02-14,interaction
+acc_01156,company,Vector 12,,,,,,,,,,2026-07-01,interaction
+acc_01157,person,Grace Mensah,grace.mensah266@example.com,@gracemen,acc_01156,,,,,Berlin,,2026-07-01,interaction
+acc_01158,person,Tara Fofana,tara.fofana843@example.com,@tarafof,acc_01156,,,,,Singapore,,2026-07-01,interaction
+acc_01159,person,Kemi Khan,kemi.khan191@example.com,@kemikha,acc_01156,,,,,Berlin,,2026-07-01,interaction
+acc_01160,person,Zane Xu,zane.xu523@example.com,@zanexu,acc_01156,,,,,London,,2026-07-01,interaction
+acc_01161,person,Olu Mensah,olu.mensah850@example.com,@olumen,acc_00038,,,,,New York,,2026-10-01,interaction
+acc_01162,person,Grace Mensah,grace.mensah95@example.com,@gracemen,acc_00006,,,,,Berlin,,2026-10-01,interaction
+acc_01163,person,Amara Reid,amara.reid653@example.com,@amararei,acc_00010,,,,,Singapore,,2026-10-01,interaction
+acc_01164,person,Dev Mensah,dev.mensah532@example.com,@devmen,acc_00005,,,,,Lagos,,2026-10-01,interaction
+acc_01165,person,Wen Vance,wen.vance593@example.com,@wenvan,acc_00011,,,,,Berlin,,2026-10-01,interaction
+acc_01166,person,Jon Khan,jon.khan700@example.com,@jonkha,acc_00031,,,,,London,,2026-10-01,interaction
+acc_01167,person,Ifeoma Vance,ifeoma.vance568@example.com,@ifeomavan,acc_00010,,,,,Manchester,,2026-10-01,interaction
+acc_01168,person,Chen Xu,chen.xu569@example.com,@chenxu,acc_00001,,,,,Lagos,,2026-10-01,interaction
+acc_01169,person,Ifeoma Lee,ifeoma.lee636@example.com,@ifeomalee,acc_00017,,,,,Lagos,,2026-10-01,interaction
+acc_01170,person,Tara Jones,tara.jones606@example.com,@tarajon,acc_00014,,,,,New York,,2026-10-01,interaction
+acc_01171,person,Quinn Evans,quinn.evans410@example.com,@quinneva,acc_00023,,,,,London,,2026-10-01,interaction
+acc_01172,person,Ada Chukwu,ada.chukwu53@example.com,@adachu,acc_00011,,,,,Singapore,,2026-10-01,interaction
+acc_01173,person,Liam Jones,liam.jones127@example.com,@liamjon,acc_00014,,,,,Berlin,,2026-10-01,interaction
+acc_01174,person,Chika Jones,chika.jones914@example.com,@chikajon,acc_00005,,,,,,,2026-10-01,interaction
+acc_01175,person,Rosa Singh,rosa.singh860@example.com,@rosasin,acc_00030,,,,,London,,2026-10-01,interaction
+acc_01176,person,Ben Quayle,ben.quayle250@example.com,@benqua,acc_00033,,,,,Berlin,,2026-10-01,interaction
+acc_01177,person,Tara Davies,tara.davies91@example.com,@taradav,acc_00006,,,,,,,2026-10-01,interaction
+acc_01178,person,Ella Mensah,ella.mensah888@example.com,@ellamen,acc_00005,,,,,,,2026-10-01,interaction
+acc_01179,person,Yara Singh,yara.singh930@example.com,@yarasin,acc_00038,,,,,Lagos,,2026-10-01,interaction
+acc_01180,person,Priya Jones,priya.jones962@example.com,@priyajon,acc_00023,,,,,Manchester,,2026-10-01,interaction
+acc_01181,person,Xin Singh,xin.singh176@example.com,@xinsin,acc_00001,,,,,Berlin,,2026-10-01,interaction
+acc_01182,person,Priya Hughes,priya.hughes775@example.com,@priyahug,acc_00024,,,,,Lagos,,2026-10-01,interaction
+acc_01183,person,Bola Zhou,bola.zhou232@example.com,@bolazho,acc_00037,,,,,New York,,2026-10-01,interaction
+acc_01184,person,Maya Zhou,maya.zhou194@example.com,@mayazho,acc_00033,,,,,Lagos,,2026-10-01,interaction
+acc_01185,person,Yara Xu,yara.xu264@example.com,@yaraxu,acc_00034,,,,,New York,,2026-10-01,interaction
+acc_01186,person,Bola Walsh,bola.walsh227@example.com,@bolawal,acc_00012,,,,,Manchester,,2026-10-01,interaction
+acc_01187,person,Grace Okafor,grace.okafor182@example.com,@graceoka,acc_00001,,,,,New York,,2026-10-01,interaction
+acc_01188,person,Rosa Quayle,rosa.quayle76@example.com,@rosaqua,acc_00024,,,,,Manchester,,2026-10-01,interaction
+acc_01189,person,Grace Okafor,grace.okafor658@example.com,@graceoka,acc_00014,,,,,London,,2026-10-01,interaction
+acc_01190,person,Wen Adeyemi,wen.adeyemi612@example.com,@wenade,acc_00004,,,,,Manchester,,2026-10-01,interaction
+acc_01191,person,Priya Green,priya.green601@example.com,@priyagre,acc_00001,,,,,Singapore,,2026-10-01,interaction
+acc_01192,person,Dami Young,dami.young575@example.com,@damiyou,acc_00005,,,,,New York,,2026-10-01,interaction
+acc_01193,person,Maya Fofana,maya.fofana418@example.com,@mayafof,acc_00038,,,,,,,2026-10-01,interaction
+acc_01194,person,Noah Green,noah.green253@example.com,@noahgre,acc_00004,,,,,Lagos,,2026-10-01,interaction
+acc_01195,person,Bola Hughes,bola.hughes437@example.com,@bolahug,acc_00037,,,,,Singapore,,2026-10-01,interaction
+acc_01196,person,Wen Zhou,wen.zhou568@example.com,@wenzho,acc_00012,,,,,Lagos,,2026-10-01,interaction
+acc_01197,person,Chika Usman,chika.usman306@example.com,@chikausm,acc_00034,,,,,Bristol,,2026-10-01,interaction
+acc_01198,person,Femi Green,femi.green677@example.com,@femigre,acc_00010,,,,,Lagos,,2026-10-01,interaction
+acc_01199,person,Priya Vance,priya.vance151@example.com,@priyavan,acc_00038,,,,,,,2026-10-01,interaction
+acc_01200,person,Vik Reid,vik.reid804@example.com,@vikrei,acc_00024,,,,,Manchester,,2026-10-01,interaction
+acc_01201,person,Bola Vance,bola.vance520@example.com,@bolavan,acc_00017,,,,,Berlin,,2026-10-01,interaction
+acc_01202,person,Hugo Singh,hugo.singh485@example.com,@hugosin,acc_00033,,,,,New York,,2026-10-01,interaction
+acc_01203,person,Priya Young,priya.young869@example.com,@priyayou,acc_00031,,,,,New York,,2026-10-01,interaction
+acc_01204,person,Yara Singh,yara.singh481@example.com,@yarasin,acc_00018,,,,,Singapore,,2026-10-01,interaction
+acc_01205,person,Noah Mensah,noah.mensah253@example.com,@noahmen,acc_00030,,,,,Manchester,,2026-10-01,interaction
+acc_01206,person,Quinn Hughes,quinn.hughes25@example.com,@quinnhug,acc_00030,,,,,Singapore,,2026-10-01,interaction
+acc_01207,person,Ben Walsh,ben.walsh743@example.com,@benwal,acc_00037,,,,,Lagos,,2026-10-01,interaction
+acc_01208,person,Quinn Taylor,quinn.taylor629@example.com,@quinntay,acc_00010,,,,,New York,,2026-10-01,interaction
+acc_01209,person,Maya Green,maya.green748@example.com,@mayagre,acc_00011,,,,,Bristol,,2026-10-01,interaction
+acc_01210,person,Amara Fofana,amara.fofana886@example.com,@amarafof,acc_00023,,,,,Lagos,,2026-10-01,interaction
+acc_01211,company,Helix Labs,,,,energy storage,11-50,Series A,yes,Manchester,customer,2026-04-01,interaction
+acc_01212,person,Xin Davies,xin.davies809@example.com,@xindav,acc_01211,,,,,Manchester,customer,2026-04-01,interaction
+acc_01213,company,Aurora Robotics 1,,,,robotics,11-50,Series A,yes,New York,,2026-12-01,target_list
+acc_01214,company,Strata Robotics 2,,,,satellite communications,11-50,Series B,yes,Bristol,,2026-12-01,target_list
+acc_01215,company,Kelvin Robotics 3,,,,quantum computing,11-50,Series A,yes,London,,2026-12-01,target_list
+acc_01216,company,Strata Robotics 4,,,,satellite communications,11-50,Series B,yes,New York,,2026-12-01,target_list
+acc_01217,company,Strata Space 5,,,,semiconductors,51-200,Series B,yes,London,,2026-12-01,target_list
+acc_01218,company,Aurora Space 6,,,,semiconductors,11-50,Series A,yes,Lagos,,2026-12-01,target_list
+acc_01219,company,Strata Materials 7,,,,semiconductors,51-200,Series B,yes,Berlin,,2026-12-01,target_list
+acc_01220,company,Kelvin Semiconductors 8,,,,semiconductors,51-200,Series B,yes,New York,,2026-12-01,target_list
+acc_01221,company,Strata Semiconductors 9,,,,advanced materials,11-50,Series A,yes,Manchester,,2026-12-01,target_list
+acc_01222,company,Aurora Materials 10,,,,robotics,11-50,Series A,yes,New York,,2026-12-01,target_list
+acc_01223,company,Photon Robotics 11,,,,advanced materials,11-50,Series A,yes,London,,2026-12-01,target_list
+acc_01224,company,Photon Robotics 12,,,,robotics,51-200,Series B,yes,Bristol,,2026-12-01,target_list
+acc_01225,company,Kelvin Semiconductors 13,,,,satellite communications,51-200,Series B,yes,Singapore,,2026-12-01,target_list
+acc_01226,company,Photon Semiconductors 14,,,,satellite communications,51-200,Series B,yes,London,,2026-12-01,target_list
+acc_01227,company,Strata Semiconductors 15,,,,robotics,11-50,Series A,yes,Singapore,,2026-12-01,target_list
+acc_01228,company,Strata Semiconductors 16,,,,energy storage,51-200,Series A,yes,London,,2026-12-01,target_list
+acc_01229,company,Kelvin Semiconductors 17,,,,quantum computing,11-50,Series A,yes,Lagos,,2026-12-01,target_list
+acc_01230,company,Photon Semiconductors 18,,,,quantum computing,11-50,Series B,yes,Lagos,,2026-12-01,target_list
+acc_01231,company,Strata Semiconductors 19,,,,satellite communications,11-50,Series B,yes,Bristol,,2026-12-01,target_list
+acc_01232,company,Photon Robotics 20,,,,satellite communications,11-50,Series B,yes,Singapore,,2026-12-01,target_list
+acc_01233,self,The creator,,@creator,,,,,,Manchester,,2026-01-01,interaction
+acc_01234,person,Chika Quayle,chika.quayle761@example.com,@chikaqua,acc_01213,,,,,New York,,2026-01-01,relationship
+acc_01235,person,Zane Hughes,zane.hughes753@mail.example.com,,,,,,,Berlin,,2026-07-15,interaction
+acc_01236,person,Vik Ibe,vik.ibe45@mail.example.com,,,,,,,Manchester,,2026-04-01,interaction
+acc_01237,person,Quinn Davies,quinn.davies893@mail.example.com,,,,,,,,,2026-03-11,interaction
+acc_01238,person,Rosa Adeyemi,rosa.adeyemi994@mail.example.com,,,,,,,Berlin,,2026-01-01,interaction
+acc_01239,person,Ifeoma Walsh,ifeoma.walsh645@mail.example.com,,,,,,,Manchester,,2026-06-30,interaction
+acc_01240,person,Vik Lee,vik.lee566@mail.example.com,,,,,,,London,,2026-03-04,interaction
+acc_01241,person,Ada Nwosu,ada.nwosu700@mail.example.com,,,,,,,Singapore,,2026-07-02,interaction
+acc_01242,person,Amara Singh,amara.singh600@mail.example.com,,,,,,,Manchester,,2026-01-05,interaction
+acc_01243,person,Hugo Adeyemi,hugo.adeyemi270@mail.example.com,,,,,,,Lagos,,2026-05-04,interaction
+acc_01244,person,Kemi Brown,kemi.brown292@mail.example.com,,,,,,,Singapore,,2026-02-14,interaction
