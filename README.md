@@ -4,7 +4,7 @@ Start from the revenue target and work back to the actions.
 
 You point the engine at a folder of data and a target. It cleans the data itself, sorts every account into a stage, works out where the business stands, tests the routes to the target against the hours available, and gives a verdict as one plain message.
 
-This is version 1: the reality check. It runs on synthetic data while the core is proven.
+This is version 1.1: the reality check plus experience in place of churn. It runs on synthetic data while the core is proven.
 
 ## Run it
 
@@ -28,6 +28,7 @@ Target: £100,000 in 2027. Verdict: too ambitious on current evidence.
 From what you already have, expect about £43,880 (recurring £35,880, one-off £8,000). Gap: £56,120.
 Hours: 10 a week; 192 of 520 a year already go to current clients, leaving 328.
 Warning: Ferro Dynamics has said they are ending their consulting retainer (£33,000 a year). It is left out of the expected revenue.
+Experience: 7 customers sliding, 1 breaking (of 49 scored). A further £2,034 a year is at risk beyond any client already leaving. Biggest slide: Lumen Tech, paying, but no engagement or replies in the last three months.
 Start with: 30 more paid subscription (+£2,880, 0 h); 35 more template pack (+£3,500, 0 h); 3 more newsletter sponsorship (+£4,500, 3 h); 1 more consulting retainer (+£33,000, 192 h).
 That leaves £12,240 the evidence can't cover.
 Untested routes that could each fill it in the hours left: 2 × advising (96 h); 3 × freelance project (120 h); 5 × brand partnership (50 h). Test one small before relying on it; their prices are placeholders.
@@ -40,7 +41,7 @@ Basket: 1211 accounts reached, worth £49 each a year now; the target needs £83
 python3 verify.py
 ```
 
-Compares the engine's answers with the planted cases in `synthetic/truth/`, which the engine never reads, and checks its revenue against a separate sum of the raw file. Current result: 37 of 37 checks pass. `python3 tests/check_server.py` checks the live service's actions (8 of 8 pass).
+Compares the engine's answers with the planted cases in `synthetic/truth/`, which the engine never reads, and checks its revenue against a separate sum of the raw file. Current result: 43 of 43 checks pass. `python3 tests/check_server.py` checks the live service's actions (9 of 9 pass).
 
 ## How it works
 
@@ -50,8 +51,9 @@ Compares the engine's answers with the planted cases in `synthetic/truth/`, whic
 | Mapping | `sources/synthetic_csv.json` | Says which column means what for one source. A new source needs a new mapping, not new engine code. |
 | Basket | `ci_engine/basket.py` | Gives every account a stage from its behaviour (not yet reached, audience, prospect, customer, former customer), flags CRM labels that disagree, tells a pause from an exit for former customers, reads feeling from what people wrote, and passes evidence between people, agents and their companies. |
 | Reality check | `ci_engine/reality.py` | Works out revenue, recurring run rate and committed hours; leaves out recurring customers who have said they are leaving; tests every route in the catalogue; builds the mix from routes the data has evidence for; names untested routes that could fill what is left; gives the verdict and the message. |
+| Experience | `ci_engine/experience.py` | Scores each customer's experience from facts (engagement now against its own early months, reply times and tone, delivery and support problems where a source has them), tells a slow slide from a sudden break, treats a paying customer gone silent as a slide, and ranks revenue at risk against the target without double counting clients already leaving. |
 | Actions out | `ci_engine/senders.py` | Emails the message, with the full result attached as JSON. |
-| Live service | `ci_engine/server.py` | Runs the engine as an MCP server for agents, with six read-only actions behind an access key. |
+| Live service | `ci_engine/server.py` | Runs the engine as an MCP server for agents, with seven read-only actions behind an access key. |
 
 ## What is public and what is private
 
@@ -67,7 +69,7 @@ The engine has no interface, on purpose. It sends its message to channels people
 
 ## Run it as a live service for agents
 
-`ci_engine/server.py` runs the engine as an MCP server: a service AI agents can call. It offers six actions, all read-only: `run_reality_check`, `judge_ambition`, `plan_routes`, `data_quality`, `get_basket` and `get_account`. Every call needs an access key.
+`ci_engine/server.py` runs the engine as an MCP server: a service AI agents can call. It offers seven actions, all read-only: `run_reality_check`, `judge_ambition`, `plan_routes`, `data_quality`, `get_basket`, `get_account` and `get_experience`. Every call needs an access key.
 
 ```
 pip install -r requirements.txt
@@ -95,7 +97,7 @@ See `deploy/DEPLOY.md`.
 
 ## Not in version 1 yet
 
-- The experience score over time and its price against the target.
+- Learned weights for the experience score. Its weights and chances are settings for now, stated in the output.
 - The full "ask why" step for every gap. Only one case is caught today: a recurring customer saying they are leaving.
 - "Primed for" labels, alignment with the business's own behaviour, and warm-introduction routes. The data for these is already in `synthetic/`.
 - Senders beyond email: WhatsApp alerts, CRM tasks and webhooks.

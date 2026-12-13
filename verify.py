@@ -61,14 +61,26 @@ check("C02 termination notice caught", c02_company in leaving, f"leaving: {leavi
 c14_company = by_case["C14"]["account_ids"].split(";")[0]
 check("C14 healthy client not flagged", c14_company not in leaving)
 
-# 6. Duplicates
+# 6. Experience in place of churn
+exp = {a["account_id"]: a for a in result["experience"]["at_risk"]}
+from ci_engine.experience import score as _score
+_all = {r["account_id"]: r for r in _score(data, basket, AS_OF, data.target["target_gbp"],
+        {lv["account_id"] for lv in result["standing"]["recurring_leaving"]})["all"]}
+for cid, want in [("C01", "slow slide"), ("C02", "sudden break"), ("C08", "slow slide"), ("C14", "healthy")]:
+    acc = by_case[cid]["account_ids"].split(";")[0]
+    got = _all.get(acc, {}).get("status", "not scored")
+    check(f"{cid} experience: {want}", got == want, f"got {got}")
+check("C02 not double counted as further risk", exp[c02_company]["already_left_out_of_expected"])
+check("C14 healthy client not in the at-risk list", c14_company not in exp)
+
+# 7. Duplicates
 truth = list(csv.DictReader(open(HERE / "synthetic/truth/accounts_truth.csv")))
 true_pairs = {(r["account_id"], r["duplicate_of"]) for r in truth if r["duplicate_of"]}
 found = {(m, b.account.id) for b in basket.values() for m in b.account.merged_ids}
 check("all duplicates merged", true_pairs <= found, f"missed {len(true_pairs - found)}")
 check("no wrong merges", found <= true_pairs, f"wrong {len(found - true_pairs)}")
 
-# 7. Revenue, worked out separately from the raw file
+# 8. Revenue, worked out separately from the raw file
 raw = 0.0
 for row in csv.DictReader(open(HERE / "synthetic/data/events.csv")):
     if row["event_type"] in ("payment", "purchase") and row["amount"] and row["occurred_at"]:

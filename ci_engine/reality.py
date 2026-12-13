@@ -176,12 +176,17 @@ def run(data, as_of=None):
     basket = build(data, as_of)
     stand = standing(data, basket, as_of)
     plan = routes(data, stand)
+    from .experience import score as score_experience
+    leaving = {lv["account_id"] for lv in stand["recurring_leaving"]}
+    exp = score_experience(data, basket, as_of, data.target["target_gbp"], leaving)
+    exp.pop("all")
     result = {
         "target": {k: data.target[k] for k in ("target_gbp", "period", "hours_per_week")},
         "standing": stand,
         "basket": basket_summary(basket, stand, data),
         "plan": plan,
         "verdict": verdict(data, stand, plan),
+        "experience": exp,
         "data_cleaning": data.issues,
         "assumptions": {
             "tested_route_growth_cap": GROWTH_CAP,
@@ -212,6 +217,18 @@ def action_text(r):
         lines.append(f"Warning: {lv['name'] or lv['account_id']} has said they are ending their "
                      f"{lv['offer'].replace('_', ' ')} ({gbp(lv['annual_gbp'])} a year). "
                      f"It is left out of the expected revenue.")
+    x = r.get("experience")
+    if x and x["at_risk"]:
+        slides = x["counts"].get("slow slide", 0)
+        breaks = x["counts"].get("sudden break", 0)
+        line = (f"Experience: {slides} customer{'s' if slides != 1 else ''} sliding, {breaks} breaking"
+                f" (of {x['customers_scored']} scored).")
+        if x["revenue_at_risk_gbp"]:
+            line += f" A further {gbp(x['revenue_at_risk_gbp'])} a year is at risk beyond any client already leaving."
+        top = next((a for a in x["at_risk"] if a["status"] == "slow slide"), None)
+        if top:
+            line += f" Biggest slide: {top['name']}, {top['cause']}."
+        lines.append(line)
     if p["mix"]:
         parts = [f"{m['extra_units']} more {m['route'].replace('_', ' ')} (+{gbp(m['adds_gbp'])}, "
                  f"{m['hours']:.0f} h)" for m in p["mix"]]
