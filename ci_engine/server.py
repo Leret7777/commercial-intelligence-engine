@@ -123,6 +123,23 @@ def get_account(account_id: str, as_of: str | None = None) -> dict:
     return {"error": f"no account {account_id}"}
 
 
+@server.tool(annotations=READ_ONLY)
+def get_experience(status: str | None = None, as_of: str | None = None) -> dict:
+    """Experience in place of churn: each customer's experience score from facts (value received,
+    relationship, delivery and service where available), slow slide or sudden break, the cause, and the
+    revenue at risk against the target. status: optional filter (healthy, slow slide, sudden break,
+    not enough data)."""
+    from .experience import score
+    r, basket = _run(as_of)
+    data_leaving = {lv["account_id"] for lv in r["standing"]["recurring_leaving"]}
+    data = load(os.environ["CI_DATA"], os.environ["CI_SOURCE"])
+    as_of_dt = _as_of(as_of) or datetime.now()
+    x = score(data, basket, as_of_dt, r["target"]["target_gbp"], data_leaving)
+    rows = [a for a in x.pop("all") if not status or a["status"] == status]
+    rows.sort(key=lambda a: -(a["revenue_at_risk_gbp"] or 0))
+    return {**{k: v for k, v in x.items() if k != "at_risk"}, "accounts": rows}
+
+
 class RequireKey(BaseHTTPMiddleware):
     """Every request needs the access key, except the health check."""
 

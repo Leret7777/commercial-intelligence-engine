@@ -14,7 +14,8 @@ os.environ.update(CI_DATA=str(ROOT / "synthetic/data"), CI_SOURCE=str(ROOT / "so
 from mcp.client.client import Client  # noqa: E402
 from ci_engine.server import server  # noqa: E402
 
-EXPECTED = {"run_reality_check", "judge_ambition", "plan_routes", "data_quality", "get_basket", "get_account"}
+EXPECTED = {"run_reality_check", "judge_ambition", "plan_routes", "data_quality", "get_basket", "get_account",
+            "get_experience"}
 
 
 def read(r):
@@ -25,7 +26,7 @@ async def main():
     checks = []
     async with Client(server) as c:
         names = {t.name for t in (await c.list_tools()).tools}
-        checks.append(("all six actions offered", names == EXPECTED))
+        checks.append(("all seven actions offered", names == EXPECTED))
         rc = read(await c.call_tool("run_reality_check", {}))
         checks.append(("reality check verdict", rc["result"]["verdict"] == "too ambitious on current evidence"))
         checks.append(("message mentions the leaving client", "Ferro Dynamics" in rc["message"]))
@@ -37,6 +38,8 @@ async def main():
         checks.append(("unknown stage refused", "error" in bad))
         ga = read(await c.call_tool("get_account", {"account_id": "acc_01144"}))
         checks.append(("C03 is a pause", ga.get("after_cancel") == "pause"))
+        ex = read(await c.call_tool("get_experience", {"status": "sudden break"}))
+        checks.append(("experience finds the sudden break", [a["account_id"] for a in ex["accounts"]] == ["acc_01142"]))
         dq = read(await c.call_tool("data_quality", {}))
         checks.append(("duplicates reported", dq["data_cleaning"]["duplicates_merged"] == 11))
     for name, ok in checks:
