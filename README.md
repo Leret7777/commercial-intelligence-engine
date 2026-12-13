@@ -40,7 +40,7 @@ Basket: 1211 accounts reached, worth £49 each a year now; the target needs £83
 python3 verify.py
 ```
 
-Compares the engine's answers with the planted cases in `synthetic/truth/`, which the engine never reads, and checks its revenue against a separate sum of the raw file. Current result: 37 of 37 checks pass.
+Compares the engine's answers with the planted cases in `synthetic/truth/`, which the engine never reads, and checks its revenue against a separate sum of the raw file. Current result: 37 of 37 checks pass. `python3 tests/check_server.py` checks the live service's actions (8 of 8 pass).
 
 ## How it works
 
@@ -51,6 +51,7 @@ Compares the engine's answers with the planted cases in `synthetic/truth/`, whic
 | Basket | `ci_engine/basket.py` | Gives every account a stage from its behaviour (not yet reached, audience, prospect, customer, former customer), flags CRM labels that disagree, tells a pause from an exit for former customers, reads feeling from what people wrote, and passes evidence between people, agents and their companies. |
 | Reality check | `ci_engine/reality.py` | Works out revenue, recurring run rate and committed hours; leaves out recurring customers who have said they are leaving; tests every route in the catalogue; builds the mix from routes the data has evidence for; names untested routes that could fill what is left; gives the verdict and the message. |
 | Actions out | `ci_engine/senders.py` | Emails the message, with the full result attached as JSON. |
+| Live service | `ci_engine/server.py` | Runs the engine as an MCP server for agents, with six read-only actions behind an access key. |
 
 ## What is public and what is private
 
@@ -64,9 +65,25 @@ The code and the synthetic sample (including its sample target) are public. A re
 
 The engine has no interface, on purpose. It sends its message to channels people already use (email today), and it gives everything else as JSON (`--json`, or the `result.json` attached to every email). If you want a dashboard, build it on the JSON.
 
+## Run it as a live service for agents
+
+`ci_engine/server.py` runs the engine as an MCP server: a service AI agents can call. It offers six actions, all read-only: `run_reality_check`, `judge_ambition`, `plan_routes`, `data_quality`, `get_basket` and `get_account`. Every call needs an access key.
+
+```
+pip install -r requirements.txt
+CI_DATA=synthetic/data CI_SOURCE=sources/synthetic_csv.json CI_API_KEY=choose-a-key python3 -m ci_engine.server
+```
+
+It listens on port 8080 at `/mcp`. Check it with `python3 tests/check_server.py`. The engine itself still needs only the standard library; the packages are for the service.
+
 ## Run it on Google Cloud
 
-`deploy/deploy.sh` sets up a weekly job on Google Cloud that reads data from a storage bucket, keeps every result, and emails the message. See `deploy/DEPLOY.md`.
+Two ways, sharing the same private data bucket:
+
+- `deploy/deploy_service.sh` puts the live service on Google Cloud and gives you its address and access key.
+- `deploy/deploy.sh` sets up a weekly job that runs the engine and emails you the message.
+
+See `deploy/DEPLOY.md`.
 
 ## Rules it follows
 
@@ -81,7 +98,7 @@ The engine has no interface, on purpose. It sends its message to channels people
 - The experience score over time and its price against the target.
 - The full "ask why" step for every gap. Only one case is caught today: a recurring customer saying they are leaving.
 - "Primed for" labels, alignment with the business's own behaviour, and warm-introduction routes. The data for these is already in `synthetic/`.
-- Senders beyond email: WhatsApp alerts, CRM tasks, webhooks, and the MCP server for agents.
+- Senders beyond email: WhatsApp alerts, CRM tasks and webhooks.
 - An LLM for reading feeling and positioning from text. Today it uses a word list.
 
 Until each of these is built, the [skills repo](https://github.com/Leret7777/commercial-intelligence-skills) has a skill that guides an agent through it.

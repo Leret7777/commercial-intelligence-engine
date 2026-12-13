@@ -1,6 +1,26 @@
 # Running the engine on Google Cloud
 
-The engine runs as a scheduled job: every Monday at 07:00 it reads the data in a storage bucket, runs the reality check, saves the full result and emails you the message. Nothing runs between those times.
+There are two ways to run it. They share the same private data bucket, so you can use either or both.
+
+| | Live service | Weekly email job |
+| --- | --- | --- |
+| What it is | An MCP server agents call whenever they need it | A job that runs every Monday and emails you |
+| Who it's for | Agents: yours, clients', or a tool catalogue | You |
+| Script | `bash deploy/deploy_service.sh` | `bash deploy/deploy.sh` |
+
+## The live service
+
+1. Open Cloud Shell at shell.cloud.google.com and pick your project: `gcloud config set project YOUR_PROJECT_ID`
+2. Get the code: `git clone https://github.com/Leret7777/commercial-intelligence-engine && cd commercial-intelligence-engine`
+3. Run: `bash deploy/deploy_service.sh`
+
+When it finishes, it prints the address agents use (ending in `/mcp`) and the access key. Agents send the key as `Authorization: Bearer <key>`. Keep the key private; to replace it, run `NEW_KEY=1 bash deploy/deploy_service.sh`.
+
+The service is open to the internet so agents can reach it; the key is what keeps it private. It only runs while it is being called, so it costs nothing while idle. If your Google Cloud organisation blocks public services, the deploy step will say so; a personal project usually doesn't.
+
+## The weekly email job
+
+The job runs on a schedule: every Monday at 07:00 it reads the data in a storage bucket, runs the reality check, saves the full result and emails you the message. Nothing runs between those times.
 
 ## What you need
 
