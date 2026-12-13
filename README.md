@@ -31,6 +31,7 @@ Warning: Ferro Dynamics has said they are ending their consulting retainer (£33
 Start with: 30 more paid subscription (+£2,880, 0 h); 35 more template pack (+£3,500, 0 h); 3 more newsletter sponsorship (+£4,500, 3 h); 1 more consulting retainer (+£33,000, 192 h).
 That leaves £12,240 the evidence can't cover.
 Untested routes that could each fill it in the hours left: 2 × advising (96 h); 3 × freelance project (120 h); 5 × brand partnership (50 h). Test one small before relying on it; their prices are placeholders.
+Basket: 1211 accounts reached, worth £49 each a year now; the target needs £83 each. Stages: audience 1107, customer 51, former customer 26, not yet reached 21, prospect 27.
 ```
 
 ## Check it
@@ -54,6 +55,10 @@ Compares the engine's answers with the planted cases in `synthetic/truth/`, whic
 ## What is public and what is private
 
 The code and the synthetic sample (including its sample target) are public. A real business's target, prices, data and run results are data, not code: they live in the private bucket on Google Cloud (or a local `data/` or `private/` folder, which git ignores) and are never committed. The engine only reads the target file it is pointed at.
+
+## Skills
+
+[commercial-intelligence-skills](https://github.com/Leret7777/commercial-intelligence-skills) holds 49 skills that teach an AI agent to use this engine's method: setting the target, the reality check, positioning, experience, signals, delivery and more. 43 of them work in any Claude even without this engine; with it, their numbers are exact.
 
 ## Build your own view
 
@@ -79,6 +84,7 @@ The engine has no interface, on purpose. It sends its message to channels people
 - Senders beyond email: WhatsApp alerts, CRM tasks, webhooks, and the MCP server for agents.
 - An LLM for reading feeling and positioning from text. Today it uses a word list.
 
+Until each of these is built, the [skills repo](https://github.com/Leret7777/commercial-intelligence-skills) has a skill that guides an agent through it.
 
 ## Updating
 
