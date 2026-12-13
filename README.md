@@ -4,7 +4,7 @@ Start from the revenue target and work back to the actions.
 
 You point the engine at a folder of data and a target. It cleans the data itself, sorts every account into a stage, works out where the business stands, tests the routes to the target against the hours available, and gives a verdict as one plain message.
 
-This is version 1.1: the reality check plus experience in place of churn. It runs on synthetic data while the core is proven.
+This is version 1.2: the reality check, experience in place of churn, and a slot for any model to explain why. It runs on synthetic data while the core is proven.
 
 ## Run it
 
@@ -41,7 +41,7 @@ Basket: 1211 accounts reached, worth £49 each a year now; the target needs £83
 python3 verify.py
 ```
 
-Compares the engine's answers with the planted cases in `synthetic/truth/`, which the engine never reads, and checks its revenue against a separate sum of the raw file. Current result: 43 of 43 checks pass. `python3 tests/check_server.py` checks the live service's actions (9 of 9 pass).
+Compares the engine's answers with the planted cases in `synthetic/truth/`, which the engine never reads, and checks its revenue against a separate sum of the raw file. Current result: 43 of 43 checks pass. `python3 tests/check_server.py` checks the live service's actions (9 of 9 pass). `python3 tests/check_model_slot.py` checks the model slot with stand-in models (14 of 14 pass).
 
 ## How it works
 
@@ -78,6 +78,18 @@ CI_DATA=synthetic/data CI_SOURCE=sources/synthetic_csv.json CI_API_KEY=choose-a-
 
 It listens on port 8080 at `/mcp`. Check it with `python3 tests/check_server.py`. The engine itself still needs only the standard library; the packages are for the service.
 
+## Plug in your own model
+
+The code works out the facts. A model, if you plug one in, reads each at-risk customer's facts and messages and says why they are at risk, quoting the exact words it relied on. Bring whichever model you like: Claude, Gemini, OpenAI, or one you run yourself.
+
+```
+CI_MODEL=gemini CI_MODEL_NAME=gemini-2.5-flash CI_MODEL_KEY=your-key python3 -m ci_engine ...
+```
+
+`CI_MODEL` can be `anthropic`, `gemini` or `openai`. `openai` also covers any service that copies OpenAI's format, including a model on your own machine (add `CI_MODEL_URL=http://localhost:11434/v1` for Ollama). Settings are in `ci_engine/reader.py`.
+
+Every answer is checked before it is used. It must be the right shape, and every quote must really appear in that customer's messages. An answer that fails is dropped and the word list answers instead, with the reason it was dropped. No model set means the word list answers, as before. Only customers already flagged at risk are sent, at most 20 a run (`CI_MODEL_MAX`), and each prompt holds only that customer's own facts and messages.
+
 ## Run it on Google Cloud
 
 Two ways, sharing the same private data bucket:
@@ -90,18 +102,18 @@ See `deploy/DEPLOY.md`.
 ## Rules it follows
 
 - Every number is calculated, never guessed.
+- A model explains; it never counts. Its quotes are checked against the data, and an answer that fails the check is not used.
 - A route only counts toward the plan if the data shows it already sells. Untested routes are suggested, never counted.
 - A tested route is assumed able to grow to at most twice today's volume. This is a setting (`GROWTH_CAP`), stated in the output.
 - Hours are a hard limit. A route that doesn't fit the hours left is not in the plan.
 - Prices come from the target file and are placeholders until market data is plugged in.
 
-## Not in version 1 yet
+## Not built yet
 
-- Learned weights for the experience score. Its weights and chances are settings for now, stated in the output.
-- The full "ask why" step for every gap. Only one case is caught today: a recurring customer saying they are leaving.
-- "Primed for" labels, alignment with the business's own behaviour, and warm-introduction routes. The data for these is already in `synthetic/`.
+- Learned weights. The experience score's weights and chances are settings for now, stated in the output. Learned weights will come from the outcomes record: what really happened to each customer the engine flagged. That needs months of real customers, so it can't come from test data.
+- More jobs for the model slot. Today it explains why customers are at risk. Next: what each customer is primed for, tone and positioning read from text, why there is a gap to the target, and how the business's own behaviour lines up with its customers'.
+- Warm-introduction routes. The data for these is already in `synthetic/relationships.csv`.
 - Senders beyond email: WhatsApp alerts, CRM tasks and webhooks.
-- An LLM for reading feeling and positioning from text. Today it uses a word list.
 
 Until each of these is built, the [skills repo](https://github.com/Leret7777/commercial-intelligence-skills) has a skill that guides an agent through it.
 

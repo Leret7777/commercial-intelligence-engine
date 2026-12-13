@@ -55,6 +55,18 @@ At this size (one short run a week) the cost is small, but check your billing pa
 2. Upload your files to `gs://PROJECT-ci-engine/data/` (or a new folder).
 3. In `deploy/deploy.sh`, change `CI_SOURCE` to your mapping file, remove `CI_AS_OF` so the engine judges from today, and run the script again.
 
+## Adding a model
+
+To let a model explain why customers are at risk, run the service script with the model's name:
+
+```
+MODEL=gemini MODEL_NAME=gemini-2.5-flash bash deploy/deploy_service.sh
+```
+
+The first time, it asks you to paste the model's key. Your typing doesn't show, and the key goes straight into Secret Manager as `ci-model-key`, never into code or your shell history. To replace it later, add `NEW_MODEL_KEY=1`. `MODEL` can be `anthropic`, `gemini` or `openai` (with `MODEL_URL` for a model you host yourself).
+
+Running the script again without `MODEL` turns the model off, so include it every time you redeploy.
+
 ## Stopping it
 
 - Pause the weekly runs: `gcloud scheduler jobs pause ci-engine-weekly --location europe-west2`

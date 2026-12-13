@@ -24,6 +24,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import JSONResponse
 
 from .normalise import load
+from .reader import model_from_env
 from .reality import action_text, run
 
 READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True)
@@ -44,9 +45,11 @@ def _as_of(as_of):
     return datetime.fromisoformat(value + "T23:59:59") if value else None
 
 
-def _run(as_of=None):
+def _run(as_of=None, explain=False, keep_all=False):
+    """explain=True lets the plugged-in model, if any, say why. Only the two actions that show
+    the why use it, so the other actions stay fast and cost nothing."""
     data = load(os.environ["CI_DATA"], os.environ["CI_SOURCE"])
-    return run(data, _as_of(as_of))
+    return run(data, _as_of(as_of), ask=model_from_env() if explain else None, keep_all=keep_all)
 
 
 def _entry(acc_id, b):
@@ -65,7 +68,7 @@ def run_reality_check(as_of: str | None = None) -> dict:
     """Full reality check against the revenue target: verdict, where the business stands, the gap,
     the route mix, leaving customers, the basket by stage, and a plain message for a person.
     as_of: optional date to judge from, YYYY-MM-DD."""
-    result, _ = _run(as_of)
+    result, _ = _run(as_of, explain=True)
     return {"message": action_text(result), "result": result}
 
 
@@ -127,17 +130,15 @@ def get_account(account_id: str, as_of: str | None = None) -> dict:
 def get_experience(status: str | None = None, as_of: str | None = None) -> dict:
     """Experience in place of churn: each customer's experience score from facts (value received,
     relationship, delivery and service where available), slow slide or sudden break, the cause, and the
-    revenue at risk against the target. status: optional filter (healthy, slow slide, sudden break,
-    not enough data)."""
-    from .experience import score
-    r, basket = _run(as_of)
-    data_leaving = {lv["account_id"] for lv in r["standing"]["recurring_leaving"]}
-    data = load(os.environ["CI_DATA"], os.environ["CI_SOURCE"])
-    as_of_dt = _as_of(as_of) or datetime.now()
-    x = score(data, basket, as_of_dt, r["target"]["target_gbp"], data_leaving)
+    revenue at risk against the target. Customers at risk also get 'why': the reason, the exact quotes it
+    rests on, and what answered (the word list, or the plugged-in model after its quotes were checked).
+    status: optional filter (healthy, slow slide, sudden break, not enough data)."""
+    r, _ = _run(as_of, explain=True, keep_all=True)
+    x = dict(r["experience"])
     rows = [a for a in x.pop("all") if not status or a["status"] == status]
     rows.sort(key=lambda a: -(a["revenue_at_risk_gbp"] or 0))
-    return {**{k: v for k, v in x.items() if k != "at_risk"}, "accounts": rows}
+    x.pop("at_risk")
+    return {**x, "accounts": rows}
 
 
 class RequireKey(BaseHTTPMiddleware):

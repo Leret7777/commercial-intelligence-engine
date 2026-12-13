@@ -4,6 +4,7 @@
   add --json to print the full result for machines
   add --out runs/ to keep a copy of every run (the history the engine learns from later)
   add --send email to deliver the message (settings in ci_engine/senders.py)
+  set CI_MODEL and its settings to let a model explain why (see ci_engine/reader.py)
 """
 import argparse
 import json
@@ -12,6 +13,7 @@ from datetime import datetime
 from pathlib import Path
 
 from .normalise import load
+from .reader import model_from_env
 from .reality import action_text, run
 
 
@@ -30,7 +32,7 @@ def main():
         ap.error("--data and --source are required (or set CI_DATA and CI_SOURCE)")
 
     as_of = datetime.fromisoformat(a.as_of + "T23:59:59") if a.as_of else None
-    result, _ = run(load(a.data, a.source), as_of)
+    result, _ = run(load(a.data, a.source), as_of, ask=model_from_env())
     text = action_text(result)
     print(json.dumps(result, indent=2, default=str) if a.json else text)
 
