@@ -100,11 +100,11 @@ echo "6/6 Checking it answers"
 URL="$(gcloud run services describe "${SERVICE}" --region "${REGION}" --project "${PROJECT_ID}" --format 'value(status.url)')"
 curl -fsS "${URL}/health" && echo
 
-KEY="$(gcloud secrets versions access latest --secret "${KEY_SECRET}" --project "${PROJECT_ID}")"
 echo
 echo "Done. The engine is live."
 echo "  Address for agents:  ${URL}/mcp"
-echo "  Access key:          ${KEY}"
+echo "  Access key:          not shown. To read it when you need it:"
+echo "                       gcloud secrets versions access latest --secret ${KEY_SECRET}"
 echo "Agents send the key as:  Authorization: Bearer <access key>"
 echo "Keep the key private. To replace it: NEW_KEY=1 bash deploy/deploy_service.sh"
-if [[ -n "${MODEL}" ]]; then echo "Model explaining why: ${MODEL} ${MODEL_NAME}"; else echo "Model: none (the word list explains why)"; fi
+if [[ -n "${MODEL}" ]]; then echo "Brain: ${MODEL} ${MODEL_NAME}"; else echo "Brain: none. Add MODEL=... MODEL_NAME=... to plug one in; running without them turns it off."; fi

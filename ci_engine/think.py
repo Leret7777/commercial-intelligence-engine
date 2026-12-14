@@ -89,7 +89,7 @@ def brain_actions_text(out, gbp):
             lines.append(f"- {g['reason'].capitalize()}: {g['detail']} ({g['design_says']}).")
         return lines
     if out["brain_problem"]:
-        lines.append(f"The brain's answer couldn't be used ({out['brain_problem']}); nothing was recommended this run.")
+        lines.append(f"Nothing was recommended this run: {out['brain_problem']}.")
     if out["actions"]:
         lines.append(f"Do next (decided by {out['brain']}, checked and priced by the code):")
         for i, a in enumerate(out["actions"], 1):
@@ -101,7 +101,8 @@ def brain_actions_text(out, gbp):
             worth = (f"worth about {gbp(a['value_gbp_a_year'])} a year" if a["value_gbp_a_year"] > 0 else
                      f"frees {abs(a['hours_a_year']):.0f} hours" if a["hours_a_year"] < 0 else
                      f"{gbp(a['at_stake_gbp'])} at stake" if a["at_stake_gbp"] else "no money counted yet")
-            lines.append(f"{i}. {what.capitalize()}: {on}. {a['why']} ({worth}; {a['hours_a_year']:.0f} hours a year)")
+            head = f"{what.capitalize()}: {on}." if on else f"{what.capitalize()}."
+            lines.append(f"{i}. {head} {a['why']} ({worth}; {a['hours_a_year']:.0f} hours a year)")
     if out["rejected"]:
         lines.append(f"The code turned down {len(out['rejected'])} of the brain's choices; they are in the JSON with the reasons.")
     if out["judged_this_run"]:
