@@ -20,6 +20,7 @@ Options:
 - `--send email,webhook` delivers the message. Settings are environment variables, listed in `ci_engine/senders.py`.
 - `--mode alerts` sends only new sudden breaks, at once. Run it daily; run the full message weekly.
 - `--json` prints everything for other systems; `--out runs/` keeps a copy of every run.
+- `python3 -m ci_engine.tell --learn <folder>` lists open recommendations; add an id with `--done yes|no --worked yes|no --note "..."` to say what happened where the data can't show it.
 - Leave out `--as-of` to judge from today.
 
 The engine needs only the Python standard library.
