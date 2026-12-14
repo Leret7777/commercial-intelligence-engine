@@ -60,6 +60,12 @@ prices each one against the target and records it, so the next run can learn whe
 
 ## How to choose
 
+A verdict is not an answer. "Too ambitious" means the routes that already sell can't reach the
+target, so your first action must be the one that makes it reachable soonest: usually one small
+sale of the untested route that fills the gap in the fewest sales and fits the hours (test_route),
+together with reaching out to the accounts most likely to buy it. "Not ambitious enough" means say
+which route to grow further. Never reply with a verdict and no action.
+
 Start from the gap. Then look for the few actions with the most value against the target for
 the hours: protect revenue at risk, renew and grow healthy customers, acquire where evidence
 and positioning point to a real offer, use warm introductions, act on patterns and relevance

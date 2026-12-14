@@ -83,8 +83,8 @@ def brain_actions_text(out, gbp):
     """The brain's actions as plain lines for the message."""
     lines = []
     if out["brain"] is None:
-        lines.append("No brain is plugged in, so these are the findings without decisions. "
-                     "Plug in a model (CI_MODEL) or let your agent decide through the MCP server.")
+        lines.append("No actions yet: no brain is plugged in, so nothing has been decided. Plug in a model "
+                     "(CI_MODEL), or let your own agent decide through the MCP server. What it will decide from:")
         for g in out["gaps"][:5]:
             lines.append(f"- {g['reason'].capitalize()}: {g['detail']} ({g['design_says']}).")
         return lines
