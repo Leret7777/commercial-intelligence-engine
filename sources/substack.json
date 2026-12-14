@@ -1,0 +1,25 @@
+{
+ "_about": "Substack's own export (Settings, Exports), the same for every publication. email_list.*.csv is a snapshot of subscribers; posts.csv lists every post; posts/<id>.opens.csv records who opened each email. Deliveries (who it was sent to) are not the reader's action, so they are not read. Paid subscribers become a payment each month from first_payment_at until expiry: set fixed_amount to your monthly price.",
+ "types": {"subscribe": "attention", "payment": "payment", "open": "engage"},
+ "accounts": {
+  "file": "email_list.*.csv",
+  "columns": {"id": "email", "email": "email", "first_seen": "created_at"},
+  "fixed": {"type": "person", "added_via": "substack"},
+  "events": [
+   {"type": "subscribe", "time": "created_at"},
+   {"type": "payment", "time": "first_payment_at", "when": {"active_subscription": ["true", "yes", "1"]},
+    "repeat": "monthly", "until": "expiry", "fixed_amount": 8, "fixed_text": "paid_subscription"}
+  ]
+ },
+ "events": {
+  "file": "posts/*.opens.csv",
+  "columns": {"account_id": "email", "time": "timestamp", "ref": "post_id"},
+  "fixed": {"type": "open", "source": "substack"}
+ },
+ "own_posts": {
+  "file": "posts.csv",
+  "where": {"is_published": ["true", "yes", "1"]},
+  "columns": {"id": {"column": "post_id", "pattern": "^(\\d+)"}, "time": "post_date", "text": ["title", "subtitle"]},
+  "fixed": {"platform": "substack"}
+ }
+}

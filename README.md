@@ -64,7 +64,7 @@ The code turned down 3 of the brain's choices; they are in the JSON with the rea
    ```
 4. Run the engine with `--data <the folder holding them> --source sources.json`, or on Google Cloud with `SOURCES=sources.json bash deploy/deploy_service.sh`.
 
-`tests/fixtures/many_sources/` has two made-up platforms connected this way.
+`tests/fixtures/many_sources/` has two made-up platforms connected this way. `sources/substack.json` is a ready mapping for Substack's own export, which has the same shape for every publication.
 
 ## Plug in the brain
 
