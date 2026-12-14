@@ -52,6 +52,20 @@ Do next (decided by stand-in brain, checked and priced by the code):
 The code turned down 3 of the brain's choices; they are in the JSON with the reasons.
 ```
 
+## Connect your own data
+
+1. Put each platform's export in its own folder, for example `linkedin/` and `substack/`.
+2. Run `python3 -m ci_engine.inspect substack/`. It shows the files and their columns, without any values, and drafts `substack/mapping.draft.json`.
+3. Check the draft and save it as the source's mapping. Then list the sources and the target in a sources file:
+   ```
+   {"sources": [{"name": "substack", "data": "substack", "mapping": "mappings/substack.json"},
+                {"name": "linkedin", "data": "linkedin", "mapping": "mappings/linkedin.json"}],
+    "target": "target.json"}
+   ```
+4. Run the engine with `--data <the folder holding them> --source sources.json`, or on Google Cloud with `SOURCES=sources.json bash deploy/deploy_service.sh`.
+
+`tests/fixtures/many_sources/` has two made-up platforms connected this way.
+
 ## Plug in the brain
 
 ```
@@ -74,6 +88,7 @@ python3 verify.py                  # 85 of 85
 python3 tests/check_brain.py       # 18 of 18
 python3 tests/check_server.py      # 18 of 18
 python3 tests/check_model_slot.py  # 14 of 14
+python3 tests/check_many_sources.py # 20 of 20
 ```
 
 `verify.py` compares the engine with the 20 planted cases in `synthetic/truth/`, which the engine never reads: stages, pause or exit, experience, what each account is primed for, amounts and confidence, every gap with its reason, patterns, relevance between the business and its audience, and revenue against a separate sum of the raw file. The other checks use a stand-in brain, with no real model and no network: good choices are accepted and priced, bad ones refused, and a run on a later date judges what an earlier run recommended and moves the learned weights to a new version.
@@ -82,7 +97,8 @@ python3 tests/check_model_slot.py  # 14 of 14
 
 | Part | File | What it does |
 | --- | --- | --- |
-| Data in | `ci_engine/normalise.py`, `sources/` | Reads any source through a mapping file, cleans it and reports what it fixed. A new source needs a new mapping, not new code. |
+| Data in | `ci_engine/normalise.py`, `sources/` | Reads any number of sources through their mapping files, cleans them, combines them and matches the same person across them (same email or profile link merges; same name only is flagged). A mapping can read files inside zips, CSV, JSON or JSON lines, rows below notes, names split over columns, many date formats, and snapshot lists (who is on which plan) turned into events. A new source needs a new mapping, not new code. |
+| Look inside | `ci_engine/inspect.py` | `python3 -m ci_engine.inspect <folder>` lists every data file in a folder of exports with its columns and what kind of values each holds (never the values), and drafts the mapping. |
 | Basket | `ci_engine/basket.py` | Gives every account a stage from behaviour (not yet reached, audience, prospect, customer, former customer), tells a pause from an exit, reads feeling, and passes evidence between people, agents and their companies. |
 | Reality check | `ci_engine/reality.py` | Revenue, run rate and committed hours; the routes to the target and the mix the evidence supports; the verdict. |
 | Experience | `ci_engine/experience.py` | Experience in place of churn: a score from facts, slow slide or sudden break, and revenue at risk. |
