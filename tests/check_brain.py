@@ -63,6 +63,19 @@ checks.append(("relevance recorded at each run", [r["as_of"] for r in rel] == ["
 checks.append(("each judgement shows relevance then and now",
                all(j["relevance_then"] is not None and j["relevance_now"] is not None for j in out2["judged_this_run"])))
 
+# Not doing what was recommended is part of the business's own positioning
+gap = next((g for g in out2["gaps"] if g["reason"] == "recommendations you didn't act on"), None)
+checks.append(("recommendations not acted on become a finding", gap is not None and gap["count"] >= 1))
+checks.append(("the brain sees follow-through by kind", any(v["followed_rate"] is not None
+                                                           for v in out2["learned"]["by_kind"].values())))
+
+# A business that sets its hours gets a hard limit
+d = data()
+d.target["hours_per_week"] = 10
+out_h = think(d, DEC, ask=stand_in)
+checks.append(("set hours are a hard limit", out_h["result"]["plan"]["free_hours_per_year"] == 10 * 52 - out_h["result"]["standing"]["committed_hours_per_year"]
+               and sum(a["hours_a_year"] for a in out_h["actions"]) <= out_h["_context"]["target"]["hours_a_year_free"]))
+
 # Someone says what happened where the data can't
 rec = Record(learn)
 row = rec.told(out2["actions"][0]["id"], done=True, worked=False, note="said no: budget frozen")

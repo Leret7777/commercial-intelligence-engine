@@ -71,7 +71,6 @@ OFFER_HINTS = {
 TARGET = {
     "target_gbp": 100000,
     "period": "2027",
-    "hours_per_week": 10,
     "max_consulting_clients": 3,
     "catalogue_note": "Prices are placeholders; replace with market data.",
     "catalogue": CATALOGUE,

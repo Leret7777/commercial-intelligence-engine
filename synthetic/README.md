@@ -2,7 +2,7 @@
 
 Made-up data for building and testing the engine before any real data is connected.
 
-The business is a creator who publishes on LinkedIn, Substack and GitHub, and earns from paid subscriptions, consulting, templates and sponsorships. The target is £100,000 for 2027, with 10 hours a week to work with. In 2026 it earned about £59,000, most of it from two consulting clients.
+The business is a creator who publishes on LinkedIn, Substack and GitHub, and earns from paid subscriptions, consulting, templates and sponsorships. The target is £100,000 for 2027. No hours are set: the engine measures them from what the creator does. In 2026 it earned about £59,000, most of it from two consulting clients.
 
 ## Run it
 
@@ -25,7 +25,7 @@ It uses only the Python standard library. The same seed always gives the same da
 | `posts.csv` | The 114 posts the events refer to, each with a topic. |
 | `audience_posts.csv` | About 5,700 posts by the people who comment on the creator's posts: what they post about themselves, and whether the creator reacted. This is the audience's own positioning. It is made from a separate random stream, so adding it changed none of the other files. |
 | `record.csv` | 80 outreach actions and what happened, including no replies. |
-| `target.json` | The target, the hours available, the consulting limit, and an open catalogue of 13 revenue routes (subscriptions, sponsorships, brand partnerships, UGC, affiliate, templates, speaking, modelling, collaborations, advising, consulting, freelance projects, building tools), each with a price and the hours it takes, and `offer_hints`: the business's own description of what each offer is for (the subjects it serves and the words people use when they want it). The prices are placeholders: replace them with market data before trusting a result. |
+| `target.json` | The target, the consulting limit, and an open catalogue of 13 revenue routes (subscriptions, sponsorships, brand partnerships, UGC, affiliate, templates, speaking, modelling, collaborations, advising, consulting, freelance projects, building tools), each with a price and the hours it takes, and `offer_hints`: the business's own description of what each offer is for (the subjects it serves and the words people use when they want it). The prices are placeholders: replace them with market data before trusting a result. |
 
 `truth/` holds the answers. The engine must never read it; it is only for checking the engine's output.
 

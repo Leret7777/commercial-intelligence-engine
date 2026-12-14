@@ -75,7 +75,10 @@ def standing(data, basket, as_of):
 def routes(data, stand):
     t, cat = data.target, data.target["catalogue"]
     gap = max(0.0, t["target_gbp"] - stand["expected_next_year"])
-    free_hours = t["hours_per_week"] * 52 - stand["committed_hours_per_year"]
+    hours_set = t.get("hours_per_week") is not None
+    # Hours are a hard limit only when the business set them. Otherwise nothing is cut for hours:
+    # the plan says how many it needs, and the message sets that against the hours you've been giving.
+    free_hours = t["hours_per_week"] * 52 - stand["committed_hours_per_year"] if hours_set else float("inf")
     rows = []
     for key, spec in cat.items():
         recurring = "month" in spec["unit"]
@@ -93,7 +96,7 @@ def routes(data, stand):
             "value_per_hour": round(value / hours, 2) if hours else None,
             "alone_units_needed": alone_units,
             "alone_hours_needed": (alone_units or 0) * hours,
-            "alone_fits_hours": (alone_units or 0) * hours <= free_hours,
+            "alone_fits_hours": ((alone_units or 0) * hours <= free_hours) if hours_set else None,
         })
 
     # the evidence-based mix: tested routes only, best value per hour first, within the hours
@@ -106,7 +109,7 @@ def routes(data, stand):
         spec = cat[r["route"]]
         value, hours = annual_value(spec), annual_hours(spec)
         units = min(r["extra_units_possible"], math.ceil(remaining / value))
-        if hours:
+        if hours and hours_set:
             units = min(units, int(hours_left // hours))
         if units <= 0:
             continue
@@ -120,7 +123,7 @@ def routes(data, stand):
     for r in tested:
         spec = cat[r["route"]]
         value, hours = annual_value(spec), annual_hours(spec)
-        units = r["extra_units_possible"] if not hours else min(r["extra_units_possible"], int(h // hours))
+        units = r["extra_units_possible"] if not (hours and hours_set) else min(r["extra_units_possible"], int(h // hours))
         max_extra += units * value
         h -= units * hours
 
@@ -134,8 +137,12 @@ def routes(data, stand):
             if units * hours <= hours_left:
                 fill.append({"route": r["route"], "units_needed": units, "hours": units * hours})
         fill.sort(key=lambda f: f["units_needed"])   # fewest sales needed first
-    return {"gap": round(gap, 2), "free_hours_per_year": free_hours, "routes": rows, "mix": mix,
-            "left_after_mix": round(max(0, remaining), 2), "hours_left_after_mix": hours_left,
+    mix_hours = sum(m["hours"] for m in mix)
+    return {"gap": round(gap, 2), "hours_limit": "set by you" if hours_set else "none set: measured from what you do",
+            "free_hours_per_year": free_hours if hours_set else None, "routes": rows, "mix": mix,
+            "mix_hours_per_year": mix_hours,
+            "left_after_mix": round(max(0, remaining), 2),
+            "hours_left_after_mix": hours_left if hours_set else None,
             "max_extra_from_evidence": round(max_extra, 2), "untested_that_could_fill": fill[:3]}
 
 
@@ -178,6 +185,8 @@ def run(data, as_of=None, ask=None, keep_all=False):
     basket = build(data, as_of)
     stand = standing(data, basket, as_of)
     plan = routes(data, stand)
+    from .capacity import observed
+    stand["hours_you_have_been_giving"] = observed(data, as_of, stand["committed_hours_per_year"])
     from .experience import score as score_experience
     leaving = {lv["account_id"] for lv in stand["recurring_leaving"]}
     exp = score_experience(data, basket, as_of, data.target["target_gbp"], leaving)
@@ -186,7 +195,8 @@ def run(data, as_of=None, ask=None, keep_all=False):
     if not keep_all:
         exp.pop("all")
     result = {
-        "target": {k: data.target[k] for k in ("target_gbp", "period", "hours_per_week")},
+        "target": {"target_gbp": data.target["target_gbp"], "period": data.target["period"],
+                   "hours_per_week": data.target.get("hours_per_week")},
         "standing": stand,
         "basket": basket_summary(basket, stand, data),
         "plan": plan,
@@ -214,10 +224,19 @@ def action_text(r):
         f"From what you already have, expect about {gbp(s['expected_next_year'])} "
         f"(recurring {gbp(s['recurring_run_rate'])}, one-off {gbp(s['one_off_last_12m'])}). "
         f"Gap: {gbp(p['gap'])}.",
-        f"Hours: {t['hours_per_week']} a week; {s['committed_hours_per_year']:.0f} of "
-        f"{t['hours_per_week'] * 52} a year already go to current clients, "
-        f"leaving {p['free_hours_per_year']:.0f}.",
     ]
+    seen = s["hours_you_have_been_giving"]
+    if t.get("hours_per_week") is not None:
+        lines.append(f"Hours: {t['hours_per_week']} a week; {s['committed_hours_per_year']:.0f} of "
+                     f"{t['hours_per_week'] * 52} a year already go to current clients, "
+                     f"leaving {p['free_hours_per_year']:.0f}.")
+    else:
+        clients = (s["committed_hours_per_year"] + p["mix_hours_per_year"]) / 52
+        total = clients + seen["on_content_and_audience_per_week"]
+        lines.append(f"Hours: you set no limit, so they are measured from what you did in the last 12 weeks: about "
+                     f"{seen['per_week']:.0f} a week ({seen['on_clients_per_week']:.0f} on clients, "
+                     f"{seen['on_content_and_audience_per_week']:.0f} on content and your audience). The plan below needs "
+                     f"about {clients:.0f} a week for clients and sales, plus your content: about {total:.0f} in all.")
     for lv in s.get("recurring_leaving", []):
         lines.append(f"Warning: {lv['name'] or lv['account_id']} has said they are ending their "
                      f"{lv['offer'].replace('_', ' ')} ({gbp(lv['annual_gbp'])} a year). "
@@ -247,7 +266,8 @@ def action_text(r):
         if p["untested_that_could_fill"]:
             opts = [f"{f['units_needed']} × {f['route'].replace('_', ' ')} ({f['hours']:.0f} h)"
                     for f in p["untested_that_could_fill"]]
-            lines.append("Untested routes that could each fill it in the hours left: " + "; ".join(opts) +
+            lines.append(("Untested routes that could each fill it in the hours left: " if p["hours_limit"] == "set by you"
+                          else "Untested routes that could each fill it: ") + "; ".join(opts) +
                          ". Test one small before relying on it; their prices are placeholders.")
         else:
             lines.append("No single untested route fills it in the hours left: "

@@ -153,6 +153,15 @@ check("C16 warm introduction found", any(g["accounts"] == [c16[1], c16[0]] for g
 check("relevance falls as the audience moves away", out["relevance"]["now"] < out["relevance"]["before"],
       f"now {out['relevance']['now']}, before {out['relevance']['before']}")
 
+# 11. Hours are part of the resource stack: measured from behaviour when no limit is set
+seen = out["result"]["standing"]["hours_you_have_been_giving"]
+check("no hours set: none assumed", out["result"]["target"]["hours_per_week"] is None
+      and out["result"]["plan"]["free_hours_per_year"] is None)
+check("hours measured from what the business did", seen["per_week"] > 0 and seen["from_actions_in_last_weeks"].get("post", 0) > 0,
+      f"got {seen}")
+check("demand ahead of delivery set against the hours shown",
+      any(g["reason"] == "demand ahead of delivery" and "you've been giving" in g["detail"] for g in gaps))
+
 passed = sum(ok for _, ok, _ in checks)
 for name, ok, detail in checks:
     print(("PASS " if ok else "FAIL ") + name + (f"  ({detail})" if detail and not ok else ""))
