@@ -220,7 +220,8 @@ def action_text(r):
     """The one message a person would receive."""
     t, s, p, b = r["target"], r["standing"], r["plan"], r["basket"]
     lines = [
-        f"Target: {gbp(t['target_gbp'])} in {t['period']}. Verdict: {r['verdict']}.",
+        f"Target: {gbp(t['target_gbp'])} in {t['period']}. Verdict: {r['verdict']}"
+        + (" (not reachable with what the data shows sells today)." if r["verdict"].startswith("too ambitious") else "."),
         f"From what you already have, expect about {gbp(s['expected_next_year'])} "
         f"(recurring {gbp(s['recurring_run_rate'])}, one-off {gbp(s['one_off_last_12m'])}). "
         f"Gap: {gbp(p['gap'])}.",
@@ -264,11 +265,11 @@ def action_text(r):
     if p["left_after_mix"] > 0:
         lines.append(f"That leaves {gbp(p['left_after_mix'])} the evidence can't cover.")
         if p["untested_that_could_fill"]:
-            opts = [f"{f['units_needed']} × {f['route'].replace('_', ' ')} ({f['hours']:.0f} h)"
+            opts = [f"{f['units_needed']} × {f['route'].replace('_', ' ')} (about {f['hours'] / 52:.0f} hours a week)"
                     for f in p["untested_that_could_fill"]]
-            lines.append(("Untested routes that could each fill it in the hours left: " if p["hours_limit"] == "set by you"
-                          else "Untested routes that could each fill it: ") + "; ".join(opts) +
-                         ". Test one small before relying on it; their prices are placeholders.")
+            lines.append("To make the target reachable, one of these has to become true: " + "; ".join(opts) +
+                         ". None has sold yet, so the first step is one small sale of one of them."
+                         + (" Their prices are placeholders." if r["assumptions"].get("prices") else ""))
         else:
             lines.append("No single untested route fills it in the hours left: "
                          "the target needs more hours, higher prices or a lower number.")

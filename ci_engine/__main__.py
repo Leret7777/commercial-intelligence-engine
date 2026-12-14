@@ -60,7 +60,8 @@ def main():
             send_webhook({"kind": "alert", "accounts": fresh})
         return
 
-    text = action_text(out["result"]) + "\n\n" + "\n".join(brain_actions_text(out, gbp))
+    # actions first; where the business stands is the reason for them, so it comes second
+    text = "\n".join(brain_actions_text(out, gbp)) + "\n\nWhere you stand:\n" + action_text(out["result"])
     print(json.dumps(machine, indent=2, default=str) if a.json else text)
     if a.out:
         folder = Path(a.out)

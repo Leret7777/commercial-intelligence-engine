@@ -93,11 +93,24 @@ def _parse(text):
 
 # ---------- the services ----------
 
+class ModelRefused(Exception):
+    """The model's service said no. Carries its status and its own message (never the key)."""
+
+
 def _post(url, body, headers):
+    import urllib.error
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
                                  headers={"content-type": "application/json", **headers})
-    with urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS) as r:
-        return json.loads(r.read())
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as err:
+        try:
+            detail = json.loads(err.read()).get("error", {})
+            detail = detail.get("message", "") if isinstance(detail, dict) else str(detail)
+        except Exception:
+            detail = ""
+        raise ModelRefused(f"HTTP {err.code}{': ' + detail[:200] if detail else ''}") from None
 
 
 def _ask_anthropic(name, key, prompt, system=INSTRUCTIONS):
@@ -184,7 +197,8 @@ def explain(data, basket, at_risk, as_of, ask=None, limit=None):
             answer = _parse(ask(_prompt(row, msgs)))
             ok, problem = check(answer, msgs)
         except Exception as err:  # the service failed or replied with something unreadable
-            ok, problem = False, f"model call failed: {type(err).__name__}"
+            ok, problem = False, f"model call failed: {err}" if isinstance(err, ModelRefused) else \
+                f"model call failed: {type(err).__name__}"
         if ok:
             row["why"] = {"reason": answer["reason"].strip(), "quotes": answer["quotes"],
                           "by": getattr(ask, "label", "model")}

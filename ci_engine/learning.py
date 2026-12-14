@@ -279,8 +279,21 @@ def _judge_one(r, start, end, readings, actions, data):
         done = subject in served
         return done, None, None, "an offer now covers it" if done else "no offer covers it yet"
 
-    if kind == "fix_the_data":
-        return None, None, None, "check by hand"
+    if kind == "test_route":   # one small sale of an untested route: did it sell?
+        from .basket import offer_for
+        cat = data.target["catalogue"]
+        sold = sum(1 for e in data.events if e.kind == "payment" and start <= e.time < end
+                   and offer_for(e, cat) == r.get("route"))
+        return (sold > 0) or None, sold > 0, None, f"{sold} sold in the period" if sold else "no sale yet"
+
+    if kind == "fix_the_data":   # judged by whether the missing data the gap named is still missing
+        still = []
+        if data.target.get("catalogue_note"):
+            still.append("prices are still placeholders")
+        if not any("cost_gbp_per_unit" in v for v in data.target["catalogue"].values()):
+            still.append("no delivery costs in money")
+        done = not still
+        return done, done, None, "; ".join(still) if still else "the missing data is in"
 
     # actions on accounts: judged by what changed in each account
     base = exp.get("accounts") or {}

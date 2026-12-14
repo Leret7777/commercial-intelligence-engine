@@ -20,25 +20,26 @@ Options:
 - `--send email,webhook` delivers the message. Settings are environment variables, listed in `ci_engine/senders.py`.
 - `--mode alerts` sends only new sudden breaks, at once. Run it daily; run the full message weekly.
 - `--json` prints everything for other systems; `--out runs/` keeps a copy of every run.
+- `python3 -m ci_engine.tell --learn <folder>` lists open recommendations; add an id with `--done yes|no --worked yes|no --note "..."` to say what happened where the data can't show it.
 - Leave out `--as-of` to judge from today.
 
 The engine needs only the Python standard library.
 
-What a person receives. First, where the business stands:
+What a person receives: the actions first, then where the business stands, which is the reason for them. Where it stands:
 
 ```
-Target: £100,000 in 2027. Verdict: too ambitious on current evidence.
+Target: £100,000 in 2027. Verdict: too ambitious on current evidence (not reachable with what the data shows sells today).
 From what you already have, expect about £43,880 (recurring £35,880, one-off £8,000). Gap: £56,120.
 Hours: you set no limit, so they are measured from what you did in the last 12 weeks: about 8 a week (4 on clients, 4 on content and your audience). The plan below needs about 7 a week for clients and sales, plus your content: about 12 in all.
 Warning: Ferro Dynamics has said they are ending their consulting retainer (£33,000 a year). It is left out of the expected revenue.
 Experience: 7 customers sliding, 1 breaking (of 49 scored). A further £2,034 a year is at risk beyond any client already leaving. Biggest slide: Lumen Tech, paying, but no engagement or replies in the last three months.
 Start with: 30 more paid subscription (+£2,880, 0 h); 35 more template pack (+£3,500, 0 h); 3 more newsletter sponsorship (+£4,500, 3 h); 1 more consulting retainer (+£33,000, 192 h).
 That leaves £12,240 the evidence can't cover.
-Untested routes that could each fill it: 2 × advising (96 h); 2 × build tool for company (160 h); 3 × freelance project (120 h). Test one small before relying on it; their prices are placeholders.
+To make the target reachable, one of these has to become true: 2 × advising (about 2 hours a week); 2 × build tool for company (about 3 hours a week); 3 × freelance project (about 2 hours a week). None has sold yet, so the first step is one small sale of one of them. Their prices are placeholders.
 Basket: 1211 accounts reached, worth £49 each a year now; the target needs £83 each. Stages: audience 1107, customer 51, former customer 26, not yet reached 21, prospect 27.
 ```
 
-Then the actions. With no model plugged in, the engine lists its findings and says it has made no decisions. With a brain, it lists what to do next. This example comes from the stand-in brain the checks use, not a real model:
+The actions, which come first in the message. With no model plugged in, the engine says it has decided nothing and lists what a brain would decide from. With a brain, it lists what to do next. A verdict such as "too ambitious" is never the answer on its own: the brain must give the step that makes the target reachable. This example comes from the stand-in brain the checks use, not a real model:
 
 ```
 Do next (decided by stand-in brain, checked and priced by the code):

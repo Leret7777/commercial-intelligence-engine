@@ -139,7 +139,10 @@ def decide(ctx, ask):
         raw = ask(prompt, system=BRAIN)
         return json.loads(raw[raw.index("{"):raw.rindex("}") + 1]).get("actions", []), None
     except Exception as err:
-        return [], f"the brain's reply couldn't be used: {type(err).__name__}"
+        from .reader import ModelRefused
+        if isinstance(err, ModelRefused):
+            return [], f"the model's service refused the request: {err}"
+        return [], f"its reply couldn't be read: {type(err).__name__}"
 
 
 def known_ids(ctx, readings):
