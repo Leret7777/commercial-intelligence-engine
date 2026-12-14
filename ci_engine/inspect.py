@@ -92,7 +92,8 @@ OWN_POST_FILES = ["post", "share", "issue", "article", "video", "newsletter"]
 OWN_ACTION_FILES = {"comment": "comment", "reaction": "like", "like": "like", "repost": "share", "vote": "like"}
 
 
-EVENT_FILES = ["open", "click", "event", "activity", "payment", "order", "visit", "view", "invoice", "transaction"]
+EVENT_FILES = ["open", "click", "event", "activity", "payment", "order", "visit", "view", "invoice", "transaction",
+               "deliver", "sent", "send", "read"]
 
 
 def draft_spec(name, columns, kinds, rows=()):
@@ -107,7 +108,7 @@ def draft_spec(name, columns, kinds, rows=()):
     dates = [c for c in columns if kinds[c].startswith("date")]
     date_fmt = next((re.search(r"\((%[^)]*)\)", kinds[c]).group(1) for c in dates
                      if re.search(r"\((%[^)]*)\)", kinds[c])), None)
-    email = next((c for c in columns if kinds[c] == "email"), None) or find(NAME_HINTS["email"])
+    email = next((c for c in columns if kinds[c] == "email"), None)
     first, last = find(["first name", "firstname"]), find(["last name", "lastname", "surname"])
     name_col = [first, last] if first and last else find(["full name", "name"])
     spec = {"file": name, "columns": {}}
@@ -116,30 +117,32 @@ def draft_spec(name, columns, kinds, rows=()):
     base = name.split(":")[-1].split("/")[-1].lower()
     ids = [str(r.get(email, "")).strip().lower() for r in rows if email and r.get(email)]
     repeats = ids and len(set(ids)) < 0.8 * len(ids)   # the same person on many rows: things they did
-    if (email or (first and last) or find(["name"])) and not repeats and not any(w in base for w in EVENT_FILES):
+    named = (first and last) or next((c for c in columns if low[c] in ("name", "full name", "fullname")), None)
+    if (email or named) and not repeats and not any(w in base for w in EVENT_FILES) \
+            and not (any(w in base for w in OWN_POST_FILES) and not email):
         section = "accounts"
         cols = {"id": email, "email": email, "name": name_col, "handle": find(NAME_HINTS["handle"], "link"),
                 "company_name": find(NAME_HINTS["company_name"]),
                 "first_seen": next((c for c in dates if any(w in low[c] for w in
                                     ("created", "subscri", "join", "connected", "signed", "start"))), dates[0] if dates else None)}
         spec["fixed"] = {"type": "person"}
-        status = find(["plan", "status", "tier", "type"], "label")
+        status = find(["plan", "status", "tier", "type", "active"], "label") or find(["active", "paid"], "yes/no")
         if status:
             spec["_check"] = (f"'{status}' looks like a plan or status: if it shows who pays, add an 'events' rule "
                               "that turns paying rows into monthly payments (see ci_engine/normalise.py)")
-    elif any(w in base for w in OWN_POST_FILES):
+    elif any(w in base for w in OWN_POST_FILES) and not email:
         section = "own_posts"
         cols = {"time": dates[0] if dates else None, "text": find(NAME_HINTS["text"]),
-                "id": find(["url", "link", "id"]), "about": find(["subject", "title", "topic"]) or find(NAME_HINTS["text"])}
-    elif any(w in base for w in OWN_ACTION_FILES):
+                "id": find(["url", "link", "id"]), "about": find(["subject", "topic"])}
+    elif any(w in base for w in OWN_ACTION_FILES) and not email:
         section = "own_activity"
         cols = {"time": dates[0] if dates else None, "text": find(NAME_HINTS["text"])}
         spec["fixed"] = {"kind": next(v for k, v in OWN_ACTION_FILES.items() if k in base)}
     else:
         section = "events"
-        cols = {"account_id": email or find(["user", "member", "customer", "id"]), "time": dates[0] if dates else None,
-                "type": find(["event", "type", "action"], "label"), "amount": find(NAME_HINTS["amount"], "number"),
-                "text": find(NAME_HINTS["text"])}
+        cols = {"account_id": email or find(["user", "member", "customer"]), "time": dates[0] if dates else None,
+                "type": find(["event", "action"], "label"), "amount": find(NAME_HINTS["amount"], "number"),
+                "ref": find(["post_id", "post", "item", "product"]), "text": find(NAME_HINTS["text"])}
         spec["_check"] = "check which column says what happened, and add 'types' for the engine's kinds"
     spec["columns"] = {k: v for k, v in cols.items() if v}
     return section, spec

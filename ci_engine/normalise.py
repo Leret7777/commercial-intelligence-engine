@@ -26,7 +26,8 @@ WHAT A MAPPING CAN SAY (every option works for any section, any platform)
                  or jsonl. CSV options: "delimiter"; the header row is found even when the file
                  starts with notes above it.
     "columns"    standard field -> the file's column name, or a list of columns to join
-                 ("name": ["First Name", "Last Name"])
+                 ("name": ["First Name", "Last Name"]), or a column read through a pattern
+                 ("id": {"column": "post_id", "pattern": "^(\\d+)"} keeps the leading number)
     "fixed"      standard field -> a value for every row ("kind": "comment")
     "where"      column -> value or list of values: only rows that match are read
     "date_format" for dates the readers below can't work out on their own (a strptime pattern)
@@ -211,7 +212,11 @@ def _rows_from_text(text, spec):
     if fmt == "jsonl":
         return [json.loads(line) for line in text.splitlines() if line.strip()]
     lines = text.splitlines()
-    wanted = {c for v in spec.get("columns", {}).values() for c in (v if isinstance(v, list) else [v]) if c}
+    wanted = set()
+    for v in spec.get("columns", {}).values():
+        wanted |= {v["column"]} if isinstance(v, dict) else set(v) if isinstance(v, list) else {v}
+    wanted.discard(None)
+    wanted.discard("")
     start = 0
     if wanted:   # find the header row, even when notes come first
         for i, line in enumerate(lines[:30]):
@@ -231,6 +236,10 @@ def _value(row, spec, key):
     if key in spec.get("fixed", {}):
         return str(spec["fixed"][key])
     col = spec.get("columns", {}).get(key)
+    if isinstance(col, dict):   # {"column": ..., "pattern": ...}: keep the part the pattern's group captures
+        v = str(row.get(col.get("column"), "") or "").strip()
+        m = re.search(col["pattern"], v) if col.get("pattern") and v else None
+        return (m.group(1) if m and m.groups() else m.group(0) if m else v).strip()
     if isinstance(col, list):   # several columns joined, e.g. first and last name
         return " ".join(str(row.get(c) or "").strip() for c in col if str(row.get(c) or "").strip())
     v = row.get(col) if col else None
