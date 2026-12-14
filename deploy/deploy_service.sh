@@ -12,6 +12,13 @@ BUCKET="${BUCKET:-${PROJECT_ID}-ci-engine}"
 SA_NAME="ci-engine-runner"
 SA="${SA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com"
 KEY_SECRET="ci-api-key"
+MODEL_SECRET="ci-model-key"
+# Optional: let a model explain why customers are at risk (see ci_engine/reader.py), e.g.
+#   MODEL=gemini MODEL_NAME=gemini-2.5-flash bash deploy/deploy_service.sh
+# Leave MODEL out to use the word list. Running without MODEL turns a model off again.
+MODEL="${MODEL:-}"
+MODEL_NAME="${MODEL_NAME:-}"
+MODEL_URL="${MODEL_URL:-}"
 
 if [[ -z "${PROJECT_ID}" ]]; then
   echo "No project set. Run: gcloud config set project YOUR_PROJECT_ID"; exit 1
@@ -47,6 +54,29 @@ fi
 gcloud secrets add-iam-policy-binding "${KEY_SECRET}" --member "serviceAccount:${SA}" \
   --role roles/secretmanager.secretAccessor --project "${PROJECT_ID}" >/dev/null
 
+ENV_VARS="CI_DATA=/data/data,CI_SOURCE=/app/sources/synthetic_csv.json,CI_AS_OF=2026-12-08,CI_LEARN=/data/learning,CI_USAGE=/data/usage/usage.jsonl"
+SECRETS="CI_API_KEY=${KEY_SECRET}:latest"
+if [[ -n "${MODEL}" ]]; then
+  if [[ -z "${MODEL_NAME}" ]]; then echo "MODEL is set, so MODEL_NAME is needed too"; exit 1; fi
+  echo "    Model: ${MODEL} ${MODEL_NAME}"
+  ENV_VARS="${ENV_VARS},CI_MODEL=${MODEL},CI_MODEL_NAME=${MODEL_NAME}"
+  [[ -n "${MODEL_URL}" ]] && ENV_VARS="${ENV_VARS},CI_MODEL_URL=${MODEL_URL}"
+  if [[ "${MODEL}" != "openai" || -z "${MODEL_URL}" ]]; then
+    if ! gcloud secrets describe "${MODEL_SECRET}" --project "${PROJECT_ID}" >/dev/null 2>&1 || [[ "${NEW_MODEL_KEY:-0}" == "1" ]]; then
+      read -r -s -p "    Paste the ${MODEL} key (it won't show as you paste), then press Enter: " MODEL_KEY; echo
+      if gcloud secrets describe "${MODEL_SECRET}" --project "${PROJECT_ID}" >/dev/null 2>&1; then
+        printf '%s' "${MODEL_KEY}" | gcloud secrets versions add "${MODEL_SECRET}" --data-file=- --project "${PROJECT_ID}"
+      else
+        printf '%s' "${MODEL_KEY}" | gcloud secrets create "${MODEL_SECRET}" --data-file=- --project "${PROJECT_ID}"
+      fi
+      unset MODEL_KEY
+    fi
+    gcloud secrets add-iam-policy-binding "${MODEL_SECRET}" --member "serviceAccount:${SA}" \
+      --role roles/secretmanager.secretAccessor --project "${PROJECT_ID}" >/dev/null
+    SECRETS="${SECRETS},CI_MODEL_KEY=${MODEL_SECRET}:latest"
+  fi
+fi
+
 echo "5/6 Building and deploying the service (a few minutes the first time)"
 # Open to the internet so agents can reach it; the access key is what keeps it private.
 gcloud run deploy "${SERVICE}" --source . --region "${REGION}" --project "${PROJECT_ID}" \
@@ -55,8 +85,8 @@ gcloud run deploy "${SERVICE}" --source . --region "${REGION}" --project "${PROJ
   --min-instances 0 --max-instances 2 --memory 512Mi \
   --add-volume name=data,type=cloud-storage,bucket="${BUCKET}" \
   --add-volume-mount volume=data,mount-path=/data \
-  --set-env-vars "CI_DATA=/data/data,CI_SOURCE=/app/sources/synthetic_csv.json,CI_AS_OF=2026-12-08" \
-  --set-secrets "CI_API_KEY=${KEY_SECRET}:latest"
+  --set-env-vars "${ENV_VARS}" \
+  --set-secrets "${SECRETS}"
 
 echo "6/6 Checking it answers"
 URL="$(gcloud run services describe "${SERVICE}" --region "${REGION}" --project "${PROJECT_ID}" --format 'value(status.url)')"
@@ -69,3 +99,4 @@ echo "  Address for agents:  ${URL}/mcp"
 echo "  Access key:          ${KEY}"
 echo "Agents send the key as:  Authorization: Bearer <access key>"
 echo "Keep the key private. To replace it: NEW_KEY=1 bash deploy/deploy_service.sh"
+if [[ -n "${MODEL}" ]]; then echo "Model explaining why: ${MODEL} ${MODEL_NAME}"; else echo "Model: none (the word list explains why)"; fi

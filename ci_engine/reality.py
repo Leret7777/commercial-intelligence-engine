@@ -165,7 +165,9 @@ def basket_summary(basket, stand, data):
     }
 
 
-def run(data, as_of=None):
+def run(data, as_of=None, ask=None, keep_all=False):
+    """ask: a plugged-in model (see reader.py) to explain why each at-risk customer is at risk.
+    None means the word list answers. keep_all keeps every scored customer in the result."""
     from datetime import datetime
     from .basket import build
     as_of = as_of or datetime.now()
@@ -179,7 +181,10 @@ def run(data, as_of=None):
     from .experience import score as score_experience
     leaving = {lv["account_id"] for lv in stand["recurring_leaving"]}
     exp = score_experience(data, basket, as_of, data.target["target_gbp"], leaving)
-    exp.pop("all")
+    from .reader import explain
+    exp["why_answered_by"] = explain(data, basket, exp["at_risk"], as_of, ask)
+    if not keep_all:
+        exp.pop("all")
     result = {
         "target": {k: data.target[k] for k in ("target_gbp", "period", "hours_per_week")},
         "standing": stand,
@@ -227,7 +232,11 @@ def action_text(r):
             line += f" A further {gbp(x['revenue_at_risk_gbp'])} a year is at risk beyond any client already leaving."
         top = next((a for a in x["at_risk"] if a["status"] == "slow slide"), None)
         if top:
-            line += f" Biggest slide: {top['name']}, {top['cause']}."
+            why = top.get("why", {})
+            if why and why.get("by") != "word list":
+                line += f" Biggest slide: {top['name']}. Why: {why['reason']}"
+            else:
+                line += f" Biggest slide: {top['name']}, {top['cause']}."
         lines.append(line)
     if p["mix"]:
         parts = [f"{m['extra_units']} more {m['route'].replace('_', ' ')} (+{gbp(m['adds_gbp'])}, "

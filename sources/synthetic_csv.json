@@ -67,7 +67,46 @@
   },
   "relationships": {
     "file": "relationships.csv",
-    "columns": {"from": "from_account_id", "to": "to_account_id", "kind": "relationship", "strength": "strength"}
+    "columns": {
+      "from": "from_account_id",
+      "to": "to_account_id",
+      "kind": "relationship",
+      "strength": "strength"
+    }
   },
-  "target": {"file": "target.json"}
+  "own_posts": {
+    "file": "posts.csv",
+    "columns": {
+      "id": "post_id",
+      "platform": "platform",
+      "time": "published_on",
+      "about": "topic",
+      "text": "title"
+    }
+  },
+  "own_activity": {
+    "file": "self_activity.csv",
+    "columns": {
+      "time": "date",
+      "platform": "platform",
+      "kind": "action",
+      "about": "topic",
+      "account_id": "about_account_id"
+    }
+  },
+  "audience_posts": {
+    "file": "audience_posts.csv",
+    "columns": {
+      "id": "audience_post_id",
+      "account_id": "account_id",
+      "platform": "platform",
+      "time": "published_on",
+      "about": "subject",
+      "text": "text",
+      "own_reaction": "creator_reaction"
+    }
+  },
+  "target": {
+    "file": "target.json"
+  }
 }

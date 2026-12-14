@@ -100,8 +100,10 @@ def build(data, as_of):
 
         # feeling from what they wrote
         texts = " ".join((e.text or "").lower() for e in ev if e.kind in ("engage", "conversation"))
-        pos = sum(texts.count(w) for w in POSITIVE)
         neg = sum(texts.count(w) for w in NEGATIVE)
+        for w in NEGATIVE:          # "not useful" must not also count as "useful"
+            texts = texts.replace(w, " ")
+        pos = sum(texts.count(w) for w in POSITIVE)
         if pos or neg:
             b.feeling = "positive" if pos > neg * 2 else "negative" if neg > pos else "mixed"
 

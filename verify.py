@@ -18,7 +18,7 @@ checks = []
 
 
 def check(name, ok, detail=""):
-    checks.append((name, ok, detail))
+    checks.append((name, bool(ok), detail))
 
 
 def stage_of(acc_id):
@@ -90,6 +90,68 @@ for row in csv.DictReader(open(HERE / "synthetic/data/events.csv")):
 engine = result["standing"]["revenue_last_12m"]
 check("revenue matches independent sum", abs(raw - engine) < 50,
       f"engine £{engine:,.2f}, independent £{raw:,.2f} (payments with no time are estimated by the engine)")
+
+# 9. Reading each account: one amount, confidence, what it is primed for
+from ci_engine.think import think  # noqa: E402
+out = think(load(HERE / "synthetic/data", HERE / "sources/synthetic_csv.json"), AS_OF)
+rd = out["_readings"]
+
+
+def reading(acc_id):
+    for r in rd.values():
+        merged = next((f["detail"].split(", ") for f in r["flags"] if f["flag"] == "duplicates merged"), [])
+        if r["account_id"] == acc_id or acc_id in merged:
+            return r
+    return None
+
+
+for c in cases:
+    if c["case_id"] in ("C17", "C18", "C19", "C20"):
+        continue
+    want = c["expected_primed_for"]
+    for acc_id in [i for i in c["account_ids"].split(";") if i.startswith("acc_")][:3]:
+        r = reading(acc_id)
+        got = r["primed_for"] if r else ["missing"]
+        check(f"{c['case_id']} primed for {want or 'nothing'}: {acc_id}", (want in got) if want else not got, f"got {got}")
+c05 = rd[by_case["C05"]["account_ids"].split(";")[1]]
+check("C05 company: what they said and positioning agree on consulting",
+      c05["offers"][0]["offer"] == "consulting_retainer" and c05["offers"][0]["confidence"] == "medium",
+      f"got {c05['offers'][:1]}")
+c05p = rd[by_case["C05"]["account_ids"].split(";")[0]]
+check("C05 person: evidence for the company, not a second amount",
+      c05p["amount_gbp"] == 0 and c05p["evidence_for_company"], f"amount {c05p['amount_gbp']}")
+c08 = rd[by_case["C08"]["account_ids"]]
+check("C08 evidence disagrees is flagged", any(f["flag"] == "evidence disagrees" for f in c08["flags"]))
+check("C04's 'no' feeling is read as negative", rd[by_case["C04"]["account_ids"]]["feeling"] == "negative")
+
+# 10. Ask why: gaps, patterns, positioning and relevance
+gaps = out["gaps"]
+
+
+def gaps_for(reason):
+    return [g for g in gaps if g["reason"] == reason]
+
+
+check("C12 not enough known", any(by_case["C12"]["account_ids"] in g["accounts"] for g in gaps_for("not enough known")))
+cluster = set(by_case["C13"]["account_ids"].split(";")) - {"..."}
+pattern = [g for g in gaps_for("a pattern across the basket") if g["subjects"] == ["deep tech commercialisation"]]
+check("C13 pattern found around deep tech commercialisation", pattern and pattern[0]["count"] >= 45,
+      f"got {[(g['subjects'], g['count']) for g in gaps_for('a pattern across the basket')]}")
+check("no pattern invented from noise", len(gaps_for("a pattern across the basket")) <= 2,
+      f"{len(gaps_for('a pattern across the basket'))} patterns")
+check("C18 revenue operations: positioning you can't serve",
+      any(g["subjects"] == ["revenue operations"] for g in gaps_for("positioning you can't serve")))
+check("C17 deep tech: you and your audience heading different ways",
+      any(g["subjects"][0] == "deep tech commercialisation" for g in gaps_for("you and your audience are heading different ways")))
+check("C19 privacy: reaction without positioning",
+      any(g["subjects"] == ["privacy as a moat"] for g in gaps_for("reaction without positioning")))
+c20 = set(by_case["C20"]["account_ids"].split(";"))
+one_way = gaps_for("people who engage but never hear back")
+check("C20 the eight one-way commenters lead the list", one_way and set(one_way[0]["accounts"][:8]) == c20)
+c16 = by_case["C16"]["account_ids"].split(";")
+check("C16 warm introduction found", any(g["accounts"] == [c16[1], c16[0]] for g in gaps_for("warm introduction")))
+check("relevance falls as the audience moves away", out["relevance"]["now"] < out["relevance"]["before"],
+      f"now {out['relevance']['now']}, before {out['relevance']['before']}")
 
 passed = sum(ok for _, ok, _ in checks)
 for name, ok, detail in checks:
