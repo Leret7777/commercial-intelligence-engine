@@ -152,6 +152,25 @@ class Record:
                 (self.dir / "weights.json").write_text(json.dumps(self.weights, indent=1))
         return self.weights
 
+    def follow_through(self):
+        """What the business did with what it was told: by kind of action and by subject.
+        Not doing something is a choice, and it is read as part of the business's own positioning."""
+        recs = {r["id"]: r for r in self.recs}
+        by_kind, by_subject = {}, {}
+        judged = not_done = 0
+        for j in self.judged:
+            r = recs.get(j["rec_id"])
+            if not r or j["done"] is None:
+                continue
+            judged += 1
+            not_done += int(not j["done"])
+            for key, table in ((r["kind"], by_kind), (r.get("subject"), by_subject)):
+                if key:
+                    row = table.setdefault(key, {"recommended": 0, "done": 0, "not_done": 0})
+                    row["recommended"] += 1
+                    row["done" if j["done"] else "not_done"] += 1
+        return {"judged": judged, "not_done": not_done, "by_kind": by_kind, "by_subject": by_subject}
+
     def learned_for_brain(self):
         w = self.weights
         recent = [{k: j[k] for k in ("kind", "judged_on", "done", "worked", "result_vs_expected", "note")}

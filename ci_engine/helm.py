@@ -85,7 +85,8 @@ def context(result, readings, gaps, sig, learned=None, open_recs=None):
         "target": {
             "target_gbp": result["target"]["target_gbp"], "period": result["target"]["period"],
             "verdict": result["verdict"], "expected_from_what_you_have_gbp": result["standing"]["expected_next_year"],
-            "gap_gbp": plan["gap"], "hours_a_year_free": plan["free_hours_per_year"],
+            "gap_gbp": plan["gap"], "hours_a_year_free": _hours_for_actions(result),
+            "hours": _hours_note(result),
             "average_customer_value_gbp_a_year": round(sum(customers) / len(customers), 2) if customers else None,
             "value_per_engaged_person_gbp_a_year": sig["value_per_engaged_person_gbp"],
             "new_people_per_post_average": sig["new_people_per_post_now_average"],
@@ -108,6 +109,27 @@ def context(result, readings, gaps, sig, learned=None, open_recs=None):
         "learned": learned or {},
         "open_recommendations": open_recs or [],
     }
+
+
+def _hours_for_actions(result):
+    """Hours a year the brain's actions may use. A hard limit when the business set its hours;
+    otherwise what it has been giving beyond clients, stretched by capacity.STRETCH."""
+    from .capacity import STRETCH
+    plan, seen = result["plan"], result["standing"]["hours_you_have_been_giving"]
+    if plan["free_hours_per_year"] is not None:
+        return plan["free_hours_per_year"]
+    return round(max(52, seen["on_content_and_audience_per_week"] * 52 * STRETCH + plan["mix_hours_per_year"]), 1)
+
+
+def _hours_note(result):
+    seen = result["standing"]["hours_you_have_been_giving"]
+    if result["plan"]["free_hours_per_year"] is not None:
+        return {"set_by_the_business": True, "per_week": result["target"]["hours_per_week"]}
+    return {"set_by_the_business": False, "you_have_been_giving_per_week": seen["per_week"],
+            "on_clients_per_week": seen["on_clients_per_week"],
+            "on_content_and_audience_per_week": seen["on_content_and_audience_per_week"],
+            "how": "measured from what the business did in the last 12 weeks; recommend what it will actually do",
+            "plan_mix_needs_per_week": round(result["plan"]["mix_hours_per_year"] / 52, 1)}
 
 
 def decide(ctx, ask):

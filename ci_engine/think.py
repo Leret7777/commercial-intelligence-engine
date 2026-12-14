@@ -33,6 +33,19 @@ def think(data, as_of=None, ask=None, learn_dir=None, choices=None, record=True,
     rec = Record(learn_dir, readonly=not record)
     judged = rec.judge(as_of, readings, acts, data, sig["relevance_now"])
     rec.weigh(as_of, data)
+    follow = rec.follow_through()
+    for s in sig["subjects"]:
+        f = follow["by_subject"].get(s["about"])
+        if f:
+            s["recommended_to_you"], s["you_did_it"], s["you_did_not"] = f["recommended"], f["done"], f["not_done"]
+    if follow["not_done"]:
+        found.append({"id": f"gap:{len(found) + 1}", "reason": "recommendations you didn't act on",
+                      "detail": f"{follow['not_done']} of {follow['judged']} judged recommendations weren't done: "
+                                + "; ".join(f"{k.replace('_', ' ')} ({v['not_done']} of {v['recommended']})"
+                                            for k, v in follow["by_kind"].items() if v["not_done"]),
+                      "accounts": [], "subjects": sorted(follow["by_subject"]), "count": follow["not_done"],
+                      "worth_gbp": None,
+                      "design_says": "this is part of your own positioning: lean toward what you do, or ask why it isn't happening"})
     learned = rec.learned_for_brain()
     ctx = helm.context(result, readings, found, sig, learned, rec.open_for_brain(as_of))
 

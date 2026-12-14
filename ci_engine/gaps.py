@@ -86,10 +86,17 @@ def find(result, readings, sig, actions, data, as_of):
             worth=sum(r["amount_gbp"] for r in reach))
 
     # demand ahead of delivery (for a creator, delivery is hours)
-    plan = result["plan"]
-    if plan.get("hours_left_after_mix", 1) <= 0 and plan.get("left_after_mix", 0) > 0:
-        add("demand ahead of delivery", "the routes that would close the gap need more hours than are left",
-            "use the options in the resources: price, delegation, products that take no hours", worth=plan["left_after_mix"])
+    plan, seen = result["plan"], result["standing"]["hours_you_have_been_giving"]
+    if plan["hours_left_after_mix"] is not None:
+        if plan["hours_left_after_mix"] <= 0 and plan.get("left_after_mix", 0) > 0:
+            add("demand ahead of delivery", "the routes that would close the gap need more hours than are left",
+                "use the options in the resources: price, delegation, products that take no hours", worth=plan["left_after_mix"])
+    else:
+        need = (result["standing"]["committed_hours_per_year"] + plan["mix_hours_per_year"]) / 52 + seen["on_content_and_audience_per_week"]
+        if need > seen["per_week"] * 1.25:
+            add("demand ahead of delivery", f"the plan needs about {need:.0f} hours a week; from what you did in the last "
+                f"12 weeks, you've been giving about {seen['per_week']:.0f}",
+                "find the hours, raise prices, or choose routes that take fewer hours", worth=plan["gap"])
 
     # the business's own data missing
     missing = []

@@ -11,8 +11,10 @@ prices each one against the target and records it, so the next run can learn whe
 ## What you receive
 
 - `target`: the target, the verdict on it, what the business can expect from what it already
-  has, the gap, the hours free this year, what an average customer is worth, and what one more
-  engaged person is worth.
+  has, the gap, the hours your actions may use this year, what an average customer is worth,
+  and what one more engaged person is worth. `target.hours` says whether the business set its
+  hours. If it didn't, they are measured from what it actually did, and the only target is the
+  money: recommend what it will really do.
 - `routes`: the plan's routes to the number. Tested routes already sell and can grow; untested
   ones could fill what is left but have never been tried.
 - `gaps`: the "ask why" findings. Each gap has a reason (not enough known, hasn't moved,
@@ -33,6 +35,10 @@ prices each one against the target and records it, so the next run can learn whe
   results so far (and from the business's own record of outreach). Lean on what has worked.
 - `open_recommendations`: what you recommended before that hasn't been judged yet. Don't
   repeat these unless the evidence has changed.
+- Follow-through: each subject carries how often you recommended something on it and whether
+  the business did it, and `learned` shows how often each kind of action gets done. Not doing
+  something is a choice and part of the business's own positioning. Lean toward what it does;
+  where something worth a lot keeps not happening, recommend finding out why.
 
 ## The rules the design sets
 
@@ -48,7 +54,7 @@ prices each one against the target and records it, so the next run can learn whe
    has changed.
 6. Before pushing harder on an account that hasn't moved, or one where evidence disagrees, find
    out why. When the business's own data is missing, ask for it.
-7. Hours are the limit. Every action costs some; stay inside the hours free.
+7. Hours are part of the resource stack. Every action costs some; stay inside the hours given.
 8. Never invent a number. You choose, explain and cite; the code works out what each action is
    worth and costs.
 

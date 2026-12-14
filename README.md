@@ -29,12 +29,12 @@ What a person receives. First, where the business stands:
 ```
 Target: £100,000 in 2027. Verdict: too ambitious on current evidence.
 From what you already have, expect about £43,880 (recurring £35,880, one-off £8,000). Gap: £56,120.
-Hours: 10 a week; 192 of 520 a year already go to current clients, leaving 328.
+Hours: you set no limit, so they are measured from what you did in the last 12 weeks: about 8 a week (4 on clients, 4 on content and your audience). The plan below needs about 7 a week for clients and sales, plus your content: about 12 in all.
 Warning: Ferro Dynamics has said they are ending their consulting retainer (£33,000 a year). It is left out of the expected revenue.
 Experience: 7 customers sliding, 1 breaking (of 49 scored). A further £2,034 a year is at risk beyond any client already leaving. Biggest slide: Lumen Tech, paying, but no engagement or replies in the last three months.
 Start with: 30 more paid subscription (+£2,880, 0 h); 35 more template pack (+£3,500, 0 h); 3 more newsletter sponsorship (+£4,500, 3 h); 1 more consulting retainer (+£33,000, 192 h).
 That leaves £12,240 the evidence can't cover.
-Untested routes that could each fill it in the hours left: 2 × advising (96 h); 3 × freelance project (120 h); 5 × brand partnership (50 h). Test one small before relying on it; their prices are placeholders.
+Untested routes that could each fill it: 2 × advising (96 h); 2 × build tool for company (160 h); 3 × freelance project (120 h). Test one small before relying on it; their prices are placeholders.
 Basket: 1211 accounts reached, worth £49 each a year now; the target needs £83 each. Stages: audience 1107, customer 51, former customer 26, not yet reached 21, prospect 27.
 ```
 
@@ -70,8 +70,8 @@ What the model does, and what it never does:
 ## Check it
 
 ```
-python3 verify.py                  # 82 of 82
-python3 tests/check_brain.py       # 15 of 15
+python3 verify.py                  # 85 of 85
+python3 tests/check_brain.py       # 18 of 18
 python3 tests/check_server.py      # 18 of 18
 python3 tests/check_model_slot.py  # 14 of 14
 ```
@@ -91,7 +91,8 @@ python3 tests/check_model_slot.py  # 14 of 14
 | Accounts | `ci_engine/accounts.py` | For every account: one amount with a confidence level, the evidence behind it (agreeing evidence raises confidence, disagreeing evidence is a flag), what it is primed for, its positioning and relevance to the business, any "no" on record, and the hours to win and deliver it. |
 | Ask why | `ci_engine/gaps.py` | Every gap with its reason and what to do: not enough known, hasn't moved, experience falling, evidence disagrees, too few in the basket, demand ahead of delivery, own data missing, patterns across the basket, positioning the business can't serve, the business and its audience heading different ways, warm introductions. |
 | The brain | `ci_engine/helm.py`, `ci_engine/brain/INSTRUCTIONS.md`, `ci_engine/reader.py` | Gives the model everything above and the actions it may choose; checks and prices what it chooses. |
-| Learning | `ci_engine/learning.py` | Records every recommendation, judges it once its check date passes, takes what people say happened (a "no" is evidence), and keeps learned weights that shift with every result, each change kept as a version. Outreach starts from the business's own record. |
+| Hours | `ci_engine/capacity.py` | The hours the business has really been giving, from its posts, replies and client work, when it sets no limit of its own. |
+| Learning | `ci_engine/learning.py` | Records every recommendation, judges it once its check date passes (including whether it was done at all), takes what people say happened (a "no" is evidence), and keeps learned weights that shift with every result, each change kept as a version. Outreach starts from the business's own record. |
 | One run | `ci_engine/think.py` | Puts the parts together in order. |
 | Actions out | `ci_engine/senders.py` | Email and webhook. Sudden breaks go out at once; everything else weekly. A webhook can feed a CRM, a WhatsApp or SMS gateway, Slack or Teams. |
 | Live service | `ci_engine/server.py` | The MCP server. |
@@ -129,7 +130,8 @@ The code and the synthetic sample are public. A real business's target, prices, 
 - A person's or agent's push toward a purchase is evidence for their company's amount, not a second amount.
 - Positioning is read from actions, and big actions count more than small ones (a setting, until results set it).
 - A route only counts toward the plan if the data shows it already sells. Untested routes are suggested, never counted.
-- Hours are a hard limit, for the plan and for the brain's actions.
+- The only target is the money. Hours are part of the resource stack: if the business sets them in the target file they are a hard limit; if it doesn't, the engine measures the hours it has been giving from what it did (`ci_engine/capacity.py`) and sets every plan against them.
+- Not acting on a recommendation is recorded, and read as part of the business's own positioning.
 - Every setting is stated in the output, and the starting chances are replaced by results as they come in.
 
 ## Skills
