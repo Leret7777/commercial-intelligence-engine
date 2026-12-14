@@ -54,7 +54,7 @@ fi
 gcloud secrets add-iam-policy-binding "${KEY_SECRET}" --member "serviceAccount:${SA}" \
   --role roles/secretmanager.secretAccessor --project "${PROJECT_ID}" >/dev/null
 
-ENV_VARS="CI_DATA=/data/data,CI_SOURCE=/app/sources/synthetic_csv.json,CI_AS_OF=2026-12-08"
+ENV_VARS="CI_DATA=/data/data,CI_SOURCE=/app/sources/synthetic_csv.json,CI_AS_OF=2026-12-08,CI_LEARN=/data/learning,CI_USAGE=/data/usage/usage.jsonl"
 SECRETS="CI_API_KEY=${KEY_SECRET}:latest"
 if [[ -n "${MODEL}" ]]; then
   if [[ -z "${MODEL_NAME}" ]]; then echo "MODEL is set, so MODEL_NAME is needed too"; exit 1; fi

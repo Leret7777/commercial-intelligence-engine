@@ -54,6 +54,12 @@ class Data:
     relationships: list
     target: dict
     issues: dict      # what the cleaning found and fixed, so it can be reported
+    feeds: dict = field(default_factory=dict)   # own posts, own activity, audience posts (see FEEDS)
+
+
+# Optional files about what the business itself does and what its audience posts. Each row
+# keeps the mapped columns; "time" becomes a datetime and "account_id" the merged account.
+FEEDS = ("own_posts", "own_activity", "audience_posts")
 
 
 def parse_amount(value):
@@ -188,5 +194,22 @@ def load(data_dir, mapping_path):
             r["from"], r["to"] = canonical.get(r["from"], r["from"]), canonical.get(r["to"], r["to"])
             relationships.append(r)
 
+    feeds = {}
+    for name in FEEDS:
+        if name not in mapping or not (data_dir / mapping[name]["file"]).exists():
+            continue
+        m, rows = mapping[name], []
+        for row in _read_csv(data_dir / m["file"]):
+            r = {k: _pick(row, m["columns"], k) for k in m["columns"]}
+            r["time"] = parse_time(r.get("time"))
+            if r["time"] is None:
+                issues["feed_rows_without_time"] = issues.get("feed_rows_without_time", 0) + 1
+                continue
+            if r.get("account_id"):
+                r["account_id"] = canonical.get(r["account_id"], r["account_id"])
+            rows.append(r)
+        rows.sort(key=lambda r: r["time"])
+        feeds[name] = rows
+
     target = json.loads((data_dir / mapping["target"]["file"]).read_text())
-    return Data(accounts, events, record, relationships, target, issues)
+    return Data(accounts, events, record, relationships, target, issues, feeds)

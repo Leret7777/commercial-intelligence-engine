@@ -14,13 +14,15 @@ There are two ways to run it. They share the same private data bucket, so you ca
 2. Get the code: `git clone https://github.com/Leret7777/commercial-intelligence-engine && cd commercial-intelligence-engine`
 3. Run: `bash deploy/deploy_service.sh`
 
-When it finishes, it prints the address agents use (ending in `/mcp`) and the access key. Agents send the key as `Authorization: Bearer <key>`. Keep the key private; to replace it, run `NEW_KEY=1 bash deploy/deploy_service.sh`.
+When it finishes, it prints the address agents use (ending in `/mcp`) and the access key. The service keeps its learning record in the bucket's `learning/` folder and counts calls in `usage/`. Agents send the key as `Authorization: Bearer <key>`. Keep the key private; to replace it, run `NEW_KEY=1 bash deploy/deploy_service.sh`.
 
 The service is open to the internet so agents can reach it; the key is what keeps it private. It only runs while it is being called, so it costs nothing while idle. If your Google Cloud organisation blocks public services, the deploy step will say so; a personal project usually doesn't.
 
 ## The weekly email job
 
-The job runs on a schedule: every Monday at 07:00 it reads the data in a storage bucket, runs the reality check, saves the full result and emails you the message. Nothing runs between those times.
+The job runs on a schedule. Every Monday at 07:00 it reads the data in the storage bucket, runs the whole engine, saves the full result and the learning record, and emails you the message. Every day at 08:00 the same job checks for sudden breaks only, and emails you at once if there is a new one. Nothing runs between those times.
+
+With a brain plugged in (`MODEL=gemini MODEL_NAME=gemini-2.5-flash bash deploy/deploy.sh`, after storing the model's key with the service script), the Monday message lists the actions it decided. Without one, it lists the findings.
 
 ## What you need
 

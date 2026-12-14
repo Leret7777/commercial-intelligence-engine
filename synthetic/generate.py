@@ -50,6 +50,24 @@ CATALOGUE = {
     "build_tool_for_company": {"unit": "project",              "price_gbp": 12000, "hours_per_unit": 80},
 }
 
+# What each offer is for, so the engine can match an account's positioning and words to an offer.
+# The business writes these; they are its own description of what it sells.
+OFFER_HINTS = {
+    "paid_subscription": {"subjects": ["AI agents", "sales automation", "commercial intelligence",
+                                       "deep tech commercialisation", "privacy as a moat", "satcoms vs telecoms"],
+                          "words": ["subscribe", "paid tier"]},
+    "consulting_retainer": {"subjects": ["deep tech commercialisation", "commercial intelligence"],
+                            "words": ["consulting", "set this up", "proposal", "retainer", "work with you"]},
+    "advising": {"subjects": ["deep tech commercialisation", "commercial intelligence"], "words": ["advise", "advisor"]},
+    "build_tool_for_company": {"subjects": ["AI agents", "sales automation"], "words": ["build us", "tool for"],
+                               "research": True},
+    "template_pack": {"subjects": ["sales automation"], "words": ["template"]},
+    "newsletter_sponsorship": {"subjects": [], "words": ["sponsor"]},
+    "brand_partnership": {"subjects": [], "words": ["partnership", "partner with"]},
+    "speaking_event": {"subjects": [], "words": ["speak at", "panel", "keynote"]},
+    "modelling_booking": {"subjects": [], "words": ["shoot", "booking", "model for"]},
+}
+
 TARGET = {
     "target_gbp": 100000,
     "period": "2027",
@@ -57,6 +75,7 @@ TARGET = {
     "max_consulting_clients": 3,
     "catalogue_note": "Prices are placeholders; replace with market data.",
     "catalogue": CATALOGUE,
+    "offer_hints": OFFER_HINTS,
 }
 
 FIRST = ["Ada", "Ben", "Chika", "Dev", "Ella", "Femi", "Grace", "Hugo", "Ifeoma", "Jon",
@@ -531,6 +550,67 @@ for acc in targets:
                    "offer": offer, "outcome": outcome if rng.random() > 0.15 else "",
                    "amount_gbp": OFFERS[offer]["price_gbp"] if outcome == "bought" else ""})
 
+# ---------------------------------------------------------------- what the audience posts
+# What the people who comment on the creator's posts post about themselves, and whether the
+# creator reacted to it. It uses its own random stream, so every file above stays the same.
+rng2 = random.Random(SEED + 1)
+
+
+def days2(a, b, step):
+    d = a
+    while d <= b:
+        yield min(END, d + timedelta(days=rng2.randint(0, 3)))
+        d += timedelta(days=step)
+
+
+OUTSIDE = ["fundraising", "hiring", "events", "personal news"]
+RISING = "revenue operations"
+acc_idx = {x["account_id"]: x for x in accounts}
+commenters = sorted({e["account_id"] for e in events if e["event_type"] == "comment"})
+cluster_set = set(cluster)
+deep_ids = {c for c in companies if acc_idx[c]["industry"] in DEEP_TECH}
+recent = {}
+for e in events:
+    if e["event_type"] in ("like", "comment") and e["occurred_at"] >= (END - timedelta(days=84)).isoformat():
+        recent[e["account_id"]] = recent.get(e["account_id"], 0) + 1
+ignored = [p for p in commenters if acc_idx[p].get("company_id") in deep_ids
+           and recent.get(p, 0) >= 3 and p not in cluster_set][:8]
+ignored_set = set(ignored)
+pool = [t for t in TOPICS if t != "privacy as a moat"] + OUTSIDE   # C19: commenters never post about privacy
+audience_posts = []
+for acc in commenters:
+    first = max(START, date.fromisoformat(acc_idx[acc]["first_seen"] or START.isoformat()))
+    for d in days2(first, END, step=7 if acc in ignored_set else 14):
+        if acc not in ignored_set and rng2.random() < 0.5:
+            continue
+        ramp = 0.02 if d < date(2026, 8, 1) else min(0.4, 0.02 + (d - date(2026, 8, 1)).days / 300)
+        if rng2.random() < ramp:
+            subject = RISING                                   # C18: rising among commenters
+        elif acc in cluster_set and rng2.random() < 0.6:
+            subject = "deep tech commercialisation"            # C17: the deep tech cluster
+        else:
+            subject = rng2.choice(pool)
+        if acc in ignored_set or subject == RISING:
+            reaction = ""                                      # C20 and C18: the creator never reacts
+        else:
+            reaction = rng2.choices(["", "liked", "commented"], [0.87, 0.10, 0.03])[0]
+        audience_posts.append({"audience_post_id": f"ap_{len(audience_posts) + 1:05d}", "account_id": acc,
+                               "platform": "linkedin", "published_on": d.isoformat(), "subject": subject,
+                               "text": f"{subject.capitalize()}: a post by {acc_idx[acc]['display_name'] or acc}",
+                               "creator_reaction": reaction})
+
+case("C18", [RISING], "Commenters post more and more about revenue operations from August; "
+     "the creator never posts about it or reacts", "", "rising subject in the audience",
+     "the audience is moving somewhere the creator isn't", "post about revenue operations and react to those posts")
+case("C19", ["privacy as a moat"], "The audience reacts to the creator's privacy posts, but none of them "
+     "post about privacy themselves", "", "reaction without positioning",
+     "it interests the audience as content, but it isn't where they are heading",
+     "keep it as content; don't build an offer on it")
+case("C20", ignored, "8 commenters at deep tech companies post every week; the creator never reacts",
+     "", "one-way relationship", "they engage with the creator; the creator doesn't engage back",
+     "comment on their posts")
+cases[-3]["expected_primed_for"] = cases[-2]["expected_primed_for"] = cases[-1]["expected_primed_for"] = ""
+
 # ---------------------------------------------------------------- write
 rng.shuffle(events)  # exports rarely arrive in order
 
@@ -549,9 +629,10 @@ write(DATA / "record.csv", record)
 write(DATA / "posts.csv", posts)
 write(DATA / "self_activity.csv", self_activity)
 write(DATA / "relationships.csv", relationships)
+write(DATA / "audience_posts.csv", audience_posts)
 (DATA / "target.json").write_text(json.dumps(TARGET, indent=2))
 write(TRUTH / "accounts_truth.csv", truth_accounts)
 write(TRUTH / "planted_cases.csv", cases)
 
 print(f"accounts {len(accounts)}, events {len(events)}, record {len(record)}, "
-      f"posts {len(posts)}, planted cases {len(cases)}")
+      f"posts {len(posts)}, audience posts {len(audience_posts)}, planted cases {len(cases)}")

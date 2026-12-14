@@ -2,9 +2,11 @@
 
 Start from the revenue target and work back to the actions.
 
-You point the engine at a folder of data and a target. It cleans the data itself, sorts every account into a stage, works out where the business stands, tests the routes to the target against the hours available, and gives a verdict as one plain message.
+A model is the brain; the code is everything around it. The code reads every account and every action, the business's own included, and works out where the business stands against its target: one amount per account with a confidence level, what each account is primed for, where it is positioning itself, how relevant the business and its audience are to each other over time, and every gap with its reason. The brain reads all of that and decides the actions. The code checks each choice, prices it in money against the target and in hours, and records it. Later runs judge whether it worked, and those results become the learned weights the next decisions lean on.
 
-This is version 1.2: the reality check, experience in place of churn, and a slot for any model to explain why. It runs on synthetic data while the core is proven.
+Bring your own brain. Someone using the engine through their own agent (Claude Code, for example) is the brain already: the MCP server gives their model the context and takes its choices back. Running the engine on its own, on a schedule, you plug a model in with a setting.
+
+This is version 2. It runs on synthetic data while the core is proven.
 
 ## Run it
 
@@ -14,14 +16,15 @@ python3 -m ci_engine --data synthetic/data --source sources/synthetic_csv.json -
 
 Options:
 
-- `--json` prints the full result as JSON, for other systems and agents.
-- `--out runs/` keeps a copy of every run. That history is what later versions learn from.
-- `--send email` delivers the message by email. Settings are environment variables, listed in `ci_engine/senders.py`; any provider with SMTP works.
+- `--learn <folder>` keeps the learning record between runs: recommendations, results, learned weights, relevance over time. Keep the folder private.
+- `--send email,webhook` delivers the message. Settings are environment variables, listed in `ci_engine/senders.py`.
+- `--mode alerts` sends only new sudden breaks, at once. Run it daily; run the full message weekly.
+- `--json` prints everything for other systems; `--out runs/` keeps a copy of every run.
 - Leave out `--as-of` to judge from today.
 
-Only the Python standard library is used.
+The engine needs only the Python standard library.
 
-Example output:
+What a person receives. First, where the business stands:
 
 ```
 Target: £100,000 in 2027. Verdict: too ambitious on current evidence.
@@ -35,87 +38,111 @@ Untested routes that could each fill it in the hours left: 2 × advising (96 h);
 Basket: 1211 accounts reached, worth £49 each a year now; the target needs £83 each. Stages: audience 1107, customer 51, former customer 26, not yet reached 21, prospect 27.
 ```
 
+Then the actions. With no model plugged in, the engine lists its findings and says it has made no decisions. With a brain, it lists what to do next. This example comes from the stand-in brain the checks use, not a real model:
+
+```
+Do next (decided by stand-in brain, checked and priced by the code):
+1. Pursue route: consulting_retainer. The route that adds most. (worth about £16,500 a year; 192 hours a year)
+2. Fix the cause: Ferro Dynamics. Largest revenue at risk. (worth about £13,200 a year; 2 hours a year)
+3. Ask for introduction: Aurora Robotics 1. A close tie works there. (worth about £4,950 a year; 29 hours a year)
+4. Reach out: QuantaTech 11. Evidence points to an offer. (worth about £4,422 a year; 33 hours a year)
+5. Start posting: revenue operations. The audience is moving there. (worth about £702 a year; 36 hours a year)
+6. Engage back: Zane Jones, Noah Mensah, Bola Fofana and 5 more. They engage; you never reply. (worth about £619 a year; 19 hours a year)
+7. Keep value coming: Rosa Khan. A pause, not an exit. (worth about £58 a year; 0 hours a year)
+The code turned down 3 of the brain's choices; they are in the JSON with the reasons.
+```
+
+## Plug in the brain
+
+```
+CI_MODEL=gemini CI_MODEL_NAME=gemini-2.5-flash CI_MODEL_KEY=your-key python3 -m ci_engine --data ... --source ... --learn private/learning
+```
+
+`CI_MODEL` can be `anthropic`, `gemini` or `openai`. `openai` also covers any service that copies OpenAI's format, including a model on your own machine (add `CI_MODEL_URL=http://localhost:11434/v1` for Ollama). The brain's standing instructions are in `ci_engine/brain/INSTRUCTIONS.md`, the same ones an agent gets through MCP.
+
+What the model does, and what it never does:
+
+- It decides which actions are worth the hours, and explains each one, citing evidence the code gave it.
+- It names what unlabelled messages are about, and explains why at-risk customers are at risk, quoting their words.
+- It never produces a number that reaches the target. The code works out every amount, chance and hour.
+- Every choice is checked. An action that isn't allowed, cites evidence that doesn't exist, or doesn't fit the hours is turned down, and the reason is shown.
+
 ## Check it
 
 ```
-python3 verify.py
+python3 verify.py                  # 82 of 82
+python3 tests/check_brain.py       # 15 of 15
+python3 tests/check_server.py      # 18 of 18
+python3 tests/check_model_slot.py  # 14 of 14
 ```
 
-Compares the engine's answers with the planted cases in `synthetic/truth/`, which the engine never reads, and checks its revenue against a separate sum of the raw file. Current result: 43 of 43 checks pass. `python3 tests/check_server.py` checks the live service's actions (9 of 9 pass). `python3 tests/check_model_slot.py` checks the model slot with stand-in models (14 of 14 pass).
+`verify.py` compares the engine with the 20 planted cases in `synthetic/truth/`, which the engine never reads: stages, pause or exit, experience, what each account is primed for, amounts and confidence, every gap with its reason, patterns, relevance between the business and its audience, and revenue against a separate sum of the raw file. The other checks use a stand-in brain, with no real model and no network: good choices are accepted and priced, bad ones refused, and a run on a later date judges what an earlier run recommended and moves the learned weights to a new version.
 
 ## How it works
 
-| Step | File | What it does |
+| Part | File | What it does |
 | --- | --- | --- |
-| Data in | `ci_engine/normalise.py` | Reads any source through a mapping file. Parses amounts in mixed formats, estimates missing times from arrival times, maps platform event names onto standard kinds, sorts out-of-order rows, merges people who appear twice, ignores future-dated events. Reports everything it fixed. |
-| Mapping | `sources/synthetic_csv.json` | Says which column means what for one source. A new source needs a new mapping, not new engine code. |
-| Basket | `ci_engine/basket.py` | Gives every account a stage from its behaviour (not yet reached, audience, prospect, customer, former customer), flags CRM labels that disagree, tells a pause from an exit for former customers, reads feeling from what people wrote, and passes evidence between people, agents and their companies. |
-| Reality check | `ci_engine/reality.py` | Works out revenue, recurring run rate and committed hours; leaves out recurring customers who have said they are leaving; tests every route in the catalogue; builds the mix from routes the data has evidence for; names untested routes that could fill what is left; gives the verdict and the message. |
-| Experience | `ci_engine/experience.py` | Scores each customer's experience from facts (engagement now against its own early months, reply times and tone, delivery and support problems where a source has them), tells a slow slide from a sudden break, treats a paying customer gone silent as a slide, and ranks revenue at risk against the target without double counting clients already leaving. |
-| Actions out | `ci_engine/senders.py` | Emails the message, with the full result attached as JSON. |
-| Live service | `ci_engine/server.py` | Runs the engine as an MCP server for agents, with seven read-only actions behind an access key. |
-
-## What is public and what is private
-
-The code and the synthetic sample (including its sample target) are public. A real business's target, prices, data and run results are data, not code: they live in the private bucket on Google Cloud (or a local `data/` or `private/` folder, which git ignores) and are never committed. The engine only reads the target file it is pointed at.
-
-## Skills
-
-[commercial-intelligence-skills](https://github.com/Leret7777/commercial-intelligence-skills) holds 49 skills that teach an AI agent to use this engine's method: setting the target, the reality check, positioning, experience, signals, delivery and more. 43 of them work in any Claude even without this engine; with it, their numbers are exact.
-
-## Build your own view
-
-The engine has no interface, on purpose. It sends its message to channels people already use (email today), and it gives everything else as JSON (`--json`, or the `result.json` attached to every email). If you want a dashboard, build it on the JSON.
+| Data in | `ci_engine/normalise.py`, `sources/` | Reads any source through a mapping file, cleans it and reports what it fixed. A new source needs a new mapping, not new code. |
+| Basket | `ci_engine/basket.py` | Gives every account a stage from behaviour (not yet reached, audience, prospect, customer, former customer), tells a pause from an exit, reads feeling, and passes evidence between people, agents and their companies. |
+| Reality check | `ci_engine/reality.py` | Revenue, run rate and committed hours; the routes to the target and the mix the evidence supports; the verdict. |
+| Experience | `ci_engine/experience.py` | Experience in place of churn: a score from facts, slow slide or sudden break, and revenue at risk. |
+| Actions | `ci_engine/actions.py` | One log of every action, by the business and by everyone else: who, what kind, big or small, what it is about, what it reacts to. |
+| Signals and relevance | `ci_engine/signals.py` | The business's positioning and its audience's, read from what each side does, subject by subject; how much they overlap now and window by window; who engages but never hears back. |
+| Accounts | `ci_engine/accounts.py` | For every account: one amount with a confidence level, the evidence behind it (agreeing evidence raises confidence, disagreeing evidence is a flag), what it is primed for, its positioning and relevance to the business, any "no" on record, and the hours to win and deliver it. |
+| Ask why | `ci_engine/gaps.py` | Every gap with its reason and what to do: not enough known, hasn't moved, experience falling, evidence disagrees, too few in the basket, demand ahead of delivery, own data missing, patterns across the basket, positioning the business can't serve, the business and its audience heading different ways, warm introductions. |
+| The brain | `ci_engine/helm.py`, `ci_engine/brain/INSTRUCTIONS.md`, `ci_engine/reader.py` | Gives the model everything above and the actions it may choose; checks and prices what it chooses. |
+| Learning | `ci_engine/learning.py` | Records every recommendation, judges it once its check date passes, takes what people say happened (a "no" is evidence), and keeps learned weights that shift with every result, each change kept as a version. Outreach starts from the business's own record. |
+| One run | `ci_engine/think.py` | Puts the parts together in order. |
+| Actions out | `ci_engine/senders.py` | Email and webhook. Sudden breaks go out at once; everything else weekly. A webhook can feed a CRM, a WhatsApp or SMS gateway, Slack or Teams. |
+| Live service | `ci_engine/server.py` | The MCP server. |
 
 ## Run it as a live service for agents
 
-`ci_engine/server.py` runs the engine as an MCP server: a service AI agents can call. It offers seven actions, all read-only: `run_reality_check`, `judge_ambition`, `plan_routes`, `data_quality`, `get_basket`, `get_account` and `get_experience`. Every call needs an access key.
+`ci_engine/server.py` runs the engine as an MCP server. Fifteen actions, every call behind an access key:
+
+- **Be the brain:** `get_brain_context` (the instructions and everything the code worked out), `submit_actions` (your model's choices, checked, priced and recorded), `record_outcome` (what happened, where the data can't show it), `get_learning` (the learned weights and results).
+- **Ask the engine:** `run_reality_check`, `judge_ambition`, `plan_routes`, `get_gaps`, `get_accounts`, `get_account`, `get_relevance`, `get_experience`, `get_basket`, `data_quality`.
+- **For the owner:** `get_usage` counts calls per tool, per day and per key. It never keeps what was asked.
 
 ```
 pip install -r requirements.txt
-CI_DATA=synthetic/data CI_SOURCE=sources/synthetic_csv.json CI_API_KEY=choose-a-key python3 -m ci_engine.server
+CI_DATA=synthetic/data CI_SOURCE=sources/synthetic_csv.json CI_API_KEY=choose-a-key CI_LEARN=private/learning python3 -m ci_engine.server
 ```
 
-It listens on port 8080 at `/mcp`. Check it with `python3 tests/check_server.py`. The engine itself still needs only the standard library; the packages are for the service.
-
-## Plug in your own model
-
-The code works out the facts. A model, if you plug one in, reads each at-risk customer's facts and messages and says why they are at risk, quoting the exact words it relied on. Bring whichever model you like: Claude, Gemini, OpenAI, or one you run yourself.
-
-```
-CI_MODEL=gemini CI_MODEL_NAME=gemini-2.5-flash CI_MODEL_KEY=your-key python3 -m ci_engine ...
-```
-
-`CI_MODEL` can be `anthropic`, `gemini` or `openai`. `openai` also covers any service that copies OpenAI's format, including a model on your own machine (add `CI_MODEL_URL=http://localhost:11434/v1` for Ollama). Settings are in `ci_engine/reader.py`.
-
-Every answer is checked before it is used. It must be the right shape, and every quote must really appear in that customer's messages. An answer that fails is dropped and the word list answers instead, with the reason it was dropped. No model set means the word list answers, as before. Only customers already flagged at risk are sent, at most 20 a run (`CI_MODEL_MAX`), and each prompt holds only that customer's own facts and messages.
+It listens on port 8080 at `/mcp`.
 
 ## Run it on Google Cloud
 
-Two ways, sharing the same private data bucket:
-
-- `deploy/deploy_service.sh` puts the live service on Google Cloud and gives you its address and access key.
-- `deploy/deploy.sh` sets up a weekly job that runs the engine and emails you the message.
+- `deploy/deploy_service.sh` puts the live service on Google Cloud and gives you its address and access key. Add `MODEL=... MODEL_NAME=...` to plug in a brain; it asks for the model's key without showing it.
+- `deploy/deploy.sh` sets up the weekly job (the full message) and a daily check for sudden breaks.
 
 See `deploy/DEPLOY.md`.
 
+## What is public and what is private
+
+The code and the synthetic sample are public. A real business's target, prices, data, run results, learning record and usage counts live in its private bucket on Google Cloud (or a local `data/` or `private/` folder, which git ignores) and are never committed.
+
 ## Rules it follows
 
-- Every number is calculated, never guessed.
-- A model explains; it never counts. Its quotes are checked against the data, and an answer that fails the check is not used.
+- Every number is calculated, never guessed. The model chooses; the code counts.
+- Evidence explains an amount; it never adds to it. Different sales do add up.
+- A person's or agent's push toward a purchase is evidence for their company's amount, not a second amount.
+- Positioning is read from actions, and big actions count more than small ones (a setting, until results set it).
 - A route only counts toward the plan if the data shows it already sells. Untested routes are suggested, never counted.
-- A tested route is assumed able to grow to at most twice today's volume. This is a setting (`GROWTH_CAP`), stated in the output.
-- Hours are a hard limit. A route that doesn't fit the hours left is not in the plan.
-- Prices come from the target file and are placeholders until market data is plugged in.
+- Hours are a hard limit, for the plan and for the brain's actions.
+- Every setting is stated in the output, and the starting chances are replaced by results as they come in.
+
+## Skills
+
+[commercial-intelligence-skills](https://github.com/Leret7777/commercial-intelligence-skills) holds the skills that teach an agent the engine's method. Most work in any Claude without the engine; with it, their numbers are exact, and one of them teaches an agent to be the engine's brain.
 
 ## Not built yet
 
-- Learned weights. The experience score's weights and chances are settings for now, stated in the output. Learned weights will come from the outcomes record: what really happened to each customer the engine flagged. That needs months of real customers, so it can't come from test data.
-- More jobs for the model slot. Today it explains why customers are at risk. Next: what each customer is primed for, tone and positioning read from text, why there is a gap to the target, and how the business's own behaviour lines up with its customers'.
-- Warm-introduction routes. The data for these is already in `synthetic/relationships.csv`.
-- Senders beyond email: WhatsApp alerts, CRM tasks and webhooks.
-
-Until each of these is built, the [skills repo](https://github.com/Leret7777/commercial-intelligence-skills) has a skill that guides an agent through it.
+- Converters for real sources (LinkedIn, Substack, GitHub). They need the exports.
+- The delivery check for physical products: capacity, stock and work in progress.
+- A price on each point of experience. It needs history of how experience related to how long customers stayed.
+- Paid positioning data from data providers.
+- A key for each client of the live service.
 
 ## Updating
 

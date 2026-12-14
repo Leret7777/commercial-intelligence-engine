@@ -23,14 +23,15 @@ It uses only the Python standard library. The same seed always gives the same da
 | `self_activity.csv` | What the creator themselves watched, listened to, liked, read and shared, and on which topic. This is the business reading itself. |
 | `relationships.csv` | Who knows whom: the creator's close friends and wider connections, plus ties between other people. This is the route for warm introductions. |
 | `posts.csv` | The 114 posts the events refer to, each with a topic. |
+| `audience_posts.csv` | About 5,700 posts by the people who comment on the creator's posts: what they post about themselves, and whether the creator reacted. This is the audience's own positioning. It is made from a separate random stream, so adding it changed none of the other files. |
 | `record.csv` | 80 outreach actions and what happened, including no replies. |
-| `target.json` | The target, the hours available, the consulting limit, and an open catalogue of 13 revenue routes (subscriptions, sponsorships, brand partnerships, UGC, affiliate, templates, speaking, modelling, collaborations, advising, consulting, freelance projects, building tools), each with a price and the hours it takes. The prices are placeholders: replace them with market data before trusting a result. |
+| `target.json` | The target, the hours available, the consulting limit, and an open catalogue of 13 revenue routes (subscriptions, sponsorships, brand partnerships, UGC, affiliate, templates, speaking, modelling, collaborations, advising, consulting, freelance projects, building tools), each with a price and the hours it takes, and `offer_hints`: the business's own description of what each offer is for (the subjects it serves and the words people use when they want it). The prices are placeholders: replace them with market data before trusting a result. |
 
 `truth/` holds the answers. The engine must never read it; it is only for checking the engine's output.
 
 | File | What it holds |
 | --- | --- |
-| `planted_cases.csv` | 17 situations with a known right answer: the expected stage, flag, cause, action and what the account is primed for. |
+| `planted_cases.csv` | 20 situations with a known right answer: the expected stage, flag, cause, action and what the account is primed for. |
 | `accounts_truth.csv` | Each account's hidden persona, and which accounts are duplicates of which. |
 
 ## Messy on purpose
@@ -66,6 +67,9 @@ Real exports are untidy, so this data is too:
 | C15 | 20 funded, hiring deep tech companies added from a target list, with no interaction at all | Not yet reached: bring them into the audience |
 | C16 | A close friend works at one of those 20 companies | Warm introduction route |
 | C17 | 50 deep tech people engage with deep tech commercialisation, while the creator spends under 10% of their own attention on it | Alignment gap between the business and its audience |
+| C18 | From August, commenters post more and more about revenue operations; the creator never posts about it or reacts | Positioning the business can't serve yet: what to build next |
+| C19 | The audience reacts to the creator's privacy posts, but none of them post about privacy themselves | Reaction without positioning: keep it as content, don't build an offer on it |
+| C20 | Eight commenters at deep tech companies post every week; the creator never reacts to them | One-way relationship: engage back |
 
 The engine passes when it finds every case, names the cause, and leaves C14 alone.
 

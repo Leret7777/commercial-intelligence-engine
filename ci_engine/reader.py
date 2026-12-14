@@ -100,34 +100,35 @@ def _post(url, body, headers):
         return json.loads(r.read())
 
 
-def _ask_anthropic(name, key, prompt):
+def _ask_anthropic(name, key, prompt, system=INSTRUCTIONS):
     out = _post("https://api.anthropic.com/v1/messages",
-                {"model": name, "max_tokens": 600, "system": INSTRUCTIONS,
+                {"model": name, "max_tokens": 4000, "system": system,
                  "messages": [{"role": "user", "content": prompt}]},
                 {"x-api-key": key, "anthropic-version": "2023-06-01"})
     return "".join(b.get("text", "") for b in out.get("content", []))
 
 
-def _ask_gemini(name, key, prompt):
+def _ask_gemini(name, key, prompt, system=INSTRUCTIONS):
     out = _post(f"https://generativelanguage.googleapis.com/v1beta/models/{name}:generateContent",
-                {"systemInstruction": {"parts": [{"text": INSTRUCTIONS}]},
+                {"systemInstruction": {"parts": [{"text": system}]},
                  "contents": [{"role": "user", "parts": [{"text": prompt}]}],
                  "generationConfig": {"responseMimeType": "application/json"}},
                 {"x-goog-api-key": key})
     return "".join(p.get("text", "") for p in out["candidates"][0]["content"]["parts"])
 
 
-def _ask_openai(name, key, prompt, url):
+def _ask_openai(name, key, prompt, url, system=INSTRUCTIONS):
     headers = {"authorization": f"Bearer {key}"} if key else {}
     out = _post(url.rstrip("/") + "/chat/completions",
-                {"model": name, "messages": [{"role": "system", "content": INSTRUCTIONS},
+                {"model": name, "messages": [{"role": "system", "content": system},
                                              {"role": "user", "content": prompt}]},
                 headers)
     return out["choices"][0]["message"]["content"]
 
 
 def model_from_env(env=None):
-    """The plugged-in model as a function prompt -> text, or None for the word list."""
+    """The plugged-in model as a function (prompt, system=...) -> text, or None when there is no model.
+    `system` is the standing instruction: why-explaining by default, the brain's for decisions."""
     env = os.environ if env is None else env
     kind, name, key = env.get("CI_MODEL", "").lower(), env.get("CI_MODEL_NAME", ""), env.get("CI_MODEL_KEY", "")
     if not kind or kind == "wordlist":
@@ -135,12 +136,12 @@ def model_from_env(env=None):
     if not name:
         raise ValueError("CI_MODEL is set but CI_MODEL_NAME is not")
     if kind == "anthropic":
-        ask = lambda p: _ask_anthropic(name, key, p)
+        ask = lambda p, system=INSTRUCTIONS: _ask_anthropic(name, key, p, system)
     elif kind == "gemini":
-        ask = lambda p: _ask_gemini(name, key, p)
+        ask = lambda p, system=INSTRUCTIONS: _ask_gemini(name, key, p, system)
     elif kind == "openai":
         url = env.get("CI_MODEL_URL") or "https://api.openai.com/v1"
-        ask = lambda p: _ask_openai(name, key, p, url)
+        ask = lambda p, system=INSTRUCTIONS: _ask_openai(name, key, p, url, system)
     else:
         raise ValueError(f"unknown CI_MODEL {kind!r}: use anthropic, gemini, openai or leave it empty")
     ask.label = f"{kind}:{name}"

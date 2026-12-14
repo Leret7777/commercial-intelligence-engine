@@ -70,5 +70,92 @@
       "price_gbp": 12000,
       "hours_per_unit": 80
     }
+  },
+  "offer_hints": {
+    "paid_subscription": {
+      "subjects": [
+        "AI agents",
+        "sales automation",
+        "commercial intelligence",
+        "deep tech commercialisation",
+        "privacy as a moat",
+        "satcoms vs telecoms"
+      ],
+      "words": [
+        "subscribe",
+        "paid tier"
+      ]
+    },
+    "consulting_retainer": {
+      "subjects": [
+        "deep tech commercialisation",
+        "commercial intelligence"
+      ],
+      "words": [
+        "consulting",
+        "set this up",
+        "proposal",
+        "retainer",
+        "work with you"
+      ]
+    },
+    "advising": {
+      "subjects": [
+        "deep tech commercialisation",
+        "commercial intelligence"
+      ],
+      "words": [
+        "advise",
+        "advisor"
+      ]
+    },
+    "build_tool_for_company": {
+      "subjects": [
+        "AI agents",
+        "sales automation"
+      ],
+      "words": [
+        "build us",
+        "tool for"
+      ],
+      "research": true
+    },
+    "template_pack": {
+      "subjects": [
+        "sales automation"
+      ],
+      "words": [
+        "template"
+      ]
+    },
+    "newsletter_sponsorship": {
+      "subjects": [],
+      "words": [
+        "sponsor"
+      ]
+    },
+    "brand_partnership": {
+      "subjects": [],
+      "words": [
+        "partnership",
+        "partner with"
+      ]
+    },
+    "speaking_event": {
+      "subjects": [],
+      "words": [
+        "speak at",
+        "panel",
+        "keynote"
+      ]
+    },
+    "modelling_booking": {
+      "subjects": [],
+      "words": [
+        "shoot",
+        "booking",
+        "model for"
+      ]
+    }
   }
 }
