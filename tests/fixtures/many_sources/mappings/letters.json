@@ -1,0 +1,66 @@
+{
+ "_about": "A made-up newsletter platform: subscribers as a JSON snapshot, issues as JSON lines, opens in a semicolon CSV.",
+ "types": {
+  "subscribe": "attention",
+  "payment": "payment",
+  "open": "engage",
+  "cancel": "cancel"
+ },
+ "accounts": {
+  "file": "subscribers.json",
+  "records": "data",
+  "date_format": "%d/%m/%Y",
+  "columns": {
+   "id": "email",
+   "email": "email",
+   "name": "name",
+   "first_seen": "created"
+  },
+  "fixed": {
+   "type": "person",
+   "added_via": "newsletter"
+  },
+  "events": [
+   {
+    "type": "subscribe",
+    "time": "created"
+   },
+   {
+    "type": "payment",
+    "time": "paid_since",
+    "when": {
+     "plan": "paid"
+    },
+    "repeat": "monthly",
+    "until": "cancelled",
+    "fixed_amount": 8,
+    "fixed_text": "paid_subscription"
+   },
+   {
+    "type": "cancel",
+    "time": "cancelled"
+   }
+  ]
+ },
+ "events": {
+  "file": "opens.csv",
+  "delimiter": ";",
+  "date_format": "%d/%m/%Y %H:%M",
+  "columns": {
+   "account_id": "email",
+   "time": "opened_at",
+   "text": "issue"
+  },
+  "fixed": {
+   "type": "open"
+  }
+ },
+ "own_posts": {
+  "file": "issues.jsonl",
+  "columns": {
+   "time": "published",
+   "text": "title",
+   "about": "subject"
+  }
+ }
+}

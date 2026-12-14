@@ -1,0 +1,27 @@
+{
+ "target_gbp": 50000,
+ "period": "2027",
+ "catalogue_note": "Made-up test prices.",
+ "catalogue": {
+  "paid_subscription": {
+   "unit": "subscriber per month",
+   "price_gbp": 8,
+   "hours_per_unit": 0
+  },
+  "consulting_retainer": {
+   "unit": "client per month",
+   "price_gbp": 2000,
+   "hours_per_unit": 12
+  }
+ },
+ "offer_hints": {
+  "consulting_retainer": {
+   "subjects": [
+    "sales automation"
+   ],
+   "words": [
+    "consulting"
+   ]
+  }
+ }
+}

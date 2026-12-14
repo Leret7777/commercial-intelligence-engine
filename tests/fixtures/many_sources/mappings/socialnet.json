@@ -1,0 +1,60 @@
+{
+ "_about": "A made-up social network's export: notes above headers, files inside a zip, names in two columns.",
+ "accounts": {
+  "file": "Connections.csv",
+  "columns": {
+   "name": [
+    "First Name",
+    "Last Name"
+   ],
+   "handle": "URL",
+   "email": "Email Address",
+   "company_name": "Company",
+   "first_seen": "Connected On"
+  },
+  "fixed": {
+   "type": "person",
+   "added_via": "connection"
+  },
+  "date_format": "%d %b %Y"
+ },
+ "own_posts": {
+  "file": "export.zip:Posts.csv",
+  "columns": {
+   "id": "Link",
+   "time": "Date",
+   "text": "Text",
+   "about": "Text"
+  }
+ },
+ "own_activity": [
+  {
+   "file": "export.zip:Comments.csv",
+   "columns": {
+    "time": "Date",
+    "text": "Message"
+   },
+   "fixed": {
+    "kind": "comment"
+   }
+  },
+  {
+   "file": "export.zip:Reactions.csv",
+   "columns": {
+    "time": "Date"
+   },
+   "fixed": {
+    "kind": "like"
+   }
+  },
+  {
+   "file": "export.zip:Shares.csv",
+   "columns": {
+    "time": "Date"
+   },
+   "fixed": {
+    "kind": "share"
+   }
+  }
+ ]
+}

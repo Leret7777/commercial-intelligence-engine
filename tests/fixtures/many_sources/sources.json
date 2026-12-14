@@ -1,0 +1,15 @@
+{
+ "sources": [
+  {
+   "name": "socialnet",
+   "data": "socialnet",
+   "mapping": "mappings/socialnet.json"
+  },
+  {
+   "name": "letters",
+   "data": "letters",
+   "mapping": "mappings/letters.json"
+  }
+ ],
+ "target": "target.json"
+}

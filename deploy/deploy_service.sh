@@ -54,7 +54,15 @@ fi
 gcloud secrets add-iam-policy-binding "${KEY_SECRET}" --member "serviceAccount:${SA}" \
   --role roles/secretmanager.secretAccessor --project "${PROJECT_ID}" >/dev/null
 
-ENV_VARS="CI_DATA=/data/data,CI_SOURCE=/app/sources/synthetic_csv.json,CI_AS_OF=2026-12-08,CI_LEARN=/data/learning,CI_USAGE=/data/usage/usage.jsonl"
+# Which data the service reads. Default: the synthetic sample. For your own data, put your exports,
+# mappings, sources file and target in the bucket and name the sources file, e.g.
+#   SOURCES=sources.json bash deploy/deploy_service.sh
+# (the path is inside the bucket; the service then judges from today's date)
+if [[ -n "${SOURCES:-}" ]]; then
+  ENV_VARS="CI_DATA=/data,CI_SOURCE=/data/${SOURCES},CI_LEARN=/data/learning,CI_USAGE=/data/usage/usage.jsonl"
+else
+  ENV_VARS="CI_DATA=/data/data,CI_SOURCE=/app/sources/synthetic_csv.json,CI_AS_OF=2026-12-08,CI_LEARN=/data/learning,CI_USAGE=/data/usage/usage.jsonl"
+fi
 SECRETS="CI_API_KEY=${KEY_SECRET}:latest"
 if [[ -n "${MODEL}" ]]; then
   if [[ -z "${MODEL_NAME}" ]]; then echo "MODEL is set, so MODEL_NAME is needed too"; exit 1; fi

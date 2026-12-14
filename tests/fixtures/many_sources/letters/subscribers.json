@@ -1,0 +1,28 @@
+{
+ "data": [
+  {
+   "email": "ADA@orbit.example",
+   "name": "",
+   "created": "14/03/2026",
+   "plan": "paid",
+   "paid_since": "01/04/2026",
+   "cancelled": ""
+  },
+  {
+   "email": "ben@helix.example",
+   "name": "Ben Okafor",
+   "created": "10/05/2026",
+   "plan": "free",
+   "paid_since": "",
+   "cancelled": ""
+  },
+  {
+   "email": "dee@solo.example",
+   "name": "Dee Park",
+   "created": "01/02/2026",
+   "plan": "paid",
+   "paid_since": "01/02/2026",
+   "cancelled": "15/06/2026"
+  }
+ ]
+}
