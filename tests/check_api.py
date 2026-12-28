@@ -117,6 +117,37 @@ check("returns checked actions", len(n["actions"]) > 0, n.get("problem"))
 check("each action carries a value or a reason", all("why" in x or "worth_gbp" in x or "kind" in x for x in n["actions"]))
 check("nothing written to a learning record", not os.environ.get("CI_LEARN"))
 
+print("Gaps")
+r = client.post("/v1/gaps", json=body, headers=key)
+want_gaps = think(direct, when, learn_dir=None, record=False)["gaps"]
+check("answers 200", r.status_code == 200, r.text[:200])
+check("same gaps as reading the folder", [g["reason"] for g in r.json()["gaps"]] == [g["reason"] for g in want_gaps])
+
+print("Customer experience scorer")
+r = client.post("/v1/experience", json=body, headers=key)
+check("answers 200", r.status_code == 200, r.text[:200])
+x = r.json()
+check("scores customers", x["customers_scored"] > 0)
+risk = [a["revenue_at_risk_gbp"] or 0 for a in x["accounts"]]
+check("most revenue at risk first", risk == sorted(risk, reverse=True))
+r = client.post("/v1/experience", json={**body, "status": "sudden break"}, headers=key)
+check("status filter works", all(a["status"] == "sudden break" for a in r.json()["accounts"]))
+
+print("Bring your own model: brain context, then check actions")
+r = client.post("/v1/brain-context", json=body, headers=key)
+check("answers 200", r.status_code == 200, r.text[:200])
+ctx = r.json()
+check("gives the brain's instructions", "revenue target" in ctx["instructions"])
+check("gives the actions the caller may choose", len(ctx["context"]["actions_you_can_choose"]) > 0)
+chosen = json.loads(stand_in("Context: " + json.dumps(ctx["context"])))["actions"]   # the caller's own model
+r = client.post("/v1/check-actions", json={**body, "actions": chosen}, headers=key)
+check("checking the caller's choices answers 200", r.status_code == 200, r.text[:300])
+check("accepted ones come back priced", all("value_gbp_a_year" in a for a in r.json()["accepted"]) and r.json()["accepted"])
+r = client.post("/v1/check-actions", json={**body, "actions": [{"kind": "not_a_kind", "why": "x", "evidence": []}]}, headers=key)
+check("an action outside the catalogue is rejected with a reason", r.status_code == 200 and r.json()["rejected"])
+r = client.post("/v1/check-actions", json=body, headers=key)
+check("no actions is a 400", r.status_code == 400)
+
 print("Inspect")
 rows = [{"Email": f"p{i}@example.com", "Subscribed at": "2026-03-0" + str(1 + i % 9), "Plan": "paid" if i % 3 else "free"}
         for i in range(30)]

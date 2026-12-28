@@ -12,6 +12,12 @@ Endpoints (all POST, JSON in and out, same access key as the MCP server):
   /v1/positioning    target + records -> how the business's positioning and its audience's overlap
   /v1/accounts       target + records -> each account's amount, confidence and what it is primed for
   /v1/next-actions   target + records -> the model chooses actions, the code checks and prices them
+  /v1/gaps           target + records -> the "ask why" findings: why each part of the target isn't being hit
+  /v1/experience     target + records -> customer experience scorer: each customer's score, slow slide or
+                     sudden break, the cause and the revenue at risk (in place of churn)
+  /v1/brain-context  target + records -> the brain's instructions and everything the code worked out, for
+                     the caller's own model to choose actions
+  /v1/check-actions  target + records + actions the caller's model chose -> each checked and priced
 
 The records use the engine's standard shape (field names below). `target` is the same object as
 target.json: target_gbp, period and catalogue are needed; see synthetic/data/target.json.
@@ -29,7 +35,7 @@ from starlette.responses import Response
 from starlette.routing import Route
 
 from . import inspect as inspector
-from .helm import _brief
+from .helm import BRAIN, _brief
 from .normalise import load
 from .reader import model_from_env
 from .reality import action_text, gbp, run
@@ -151,6 +157,36 @@ def next_actions(data, as_of, body):
             "message": "\n".join(brain_actions_text(out, gbp)), "where_you_stand": action_text(out["result"])}
 
 
+def gaps(data, as_of, body):
+    return {"gaps": think(data, as_of, learn_dir=None, record=False)["gaps"]}
+
+
+def experience(data, as_of, body):
+    result, _ = run(data, as_of, ask=None, keep_all=True)
+    x = dict(result["experience"])
+    rows = x.pop("all")
+    x.pop("at_risk", None)
+    status = body.get("status")
+    if status:
+        rows = [a for a in rows if a["status"] == status]
+    rows.sort(key=lambda a: -(a["revenue_at_risk_gbp"] or 0))
+    return {**x, "customers_scored": len(rows), "accounts": rows}
+
+
+def brain_context(data, as_of, body):
+    out = think(data, as_of, learn_dir=None, record=False)
+    return {"instructions": BRAIN, "context": out["_context"]}
+
+
+def check_actions(data, as_of, body):
+    chosen = body.get("actions")
+    if not isinstance(chosen, list) or not chosen or any(not isinstance(a, dict) for a in chosen):
+        raise BadRequest("actions is needed: the list your model chose, in the shape the brain's instructions give")
+    out = think(data, as_of, choices=chosen[:20], learn_dir=None, record=False)
+    return {"accepted": out["actions"], "rejected": out["rejected"],
+            "message": "\n".join(brain_actions_text(out, gbp))}
+
+
 async def inspect_files(request: Request):
     """Say what each column holds and draft a mapping. Values are read to judge their kind, never returned."""
     _count("api:inspect")
@@ -181,4 +217,8 @@ routes = [
     Route("/v1/positioning", _with_data(positioning), methods=["POST"]),
     Route("/v1/accounts", _with_data(accounts), methods=["POST"]),
     Route("/v1/next-actions", _with_data(next_actions), methods=["POST"]),
+    Route("/v1/gaps", _with_data(gaps), methods=["POST"]),
+    Route("/v1/experience", _with_data(experience), methods=["POST"]),
+    Route("/v1/brain-context", _with_data(brain_context), methods=["POST"]),
+    Route("/v1/check-actions", _with_data(check_actions), methods=["POST"]),
 ]
