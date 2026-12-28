@@ -318,6 +318,9 @@ def app():
     a = server.streamable_http_app(
         stateless_http=True, json_response=True, host="0.0.0.0",
         transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False))
+    from . import api
+    api._count = _used
+    a.router.routes.extend(api.routes)   # the bring-your-own-data endpoints, behind the same key
     a.add_middleware(RequireKey)
     return a
 
