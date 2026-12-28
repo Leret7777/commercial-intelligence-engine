@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "tests"))
 os.environ["CI_DATA"] = str(ROOT / "synthetic" / "data")
 os.environ["CI_SOURCE"] = str(ROOT / "sources" / "synthetic_csv.json")
 os.environ["CI_API_KEY"] = "test-key"
+os.environ["CI_API_PUBLIC_KEY"] = "public-key"
 os.environ.pop("CI_MODEL", None)
 os.environ.pop("CI_LEARN", None)
 
@@ -56,6 +57,7 @@ def body_from_folder():
 
 
 client = TestClient(server.app())
+client.__enter__()   # starts the MCP side too, so its key check can be tested
 key = {"Authorization": "Bearer test-key"}
 body = body_from_folder()
 when = datetime.fromisoformat(AS_OF + "T23:59:59")
@@ -67,6 +69,15 @@ r = client.post("/v1/reality-check", json=body)
 check("no key is refused", r.status_code == 401)
 r = client.post("/v1/reality-check", json=body, headers={"X-API-Key": "wrong"})
 check("wrong key is refused", r.status_code == 401)
+
+r = client.post("/v1/reality-check", json=body, headers={"Authorization": "Bearer public-key"})
+check("the public key opens /v1", r.status_code == 200, r.text[:200])
+r = client.post("/mcp", json={"jsonrpc": "2.0", "id": 1, "method": "tools/list"},
+                headers={"Authorization": "Bearer public-key", "Accept": "application/json, text/event-stream"})
+check("the public key does not open the owner's MCP tools", r.status_code == 401, r.status_code)
+r = client.post("/mcp", json={"jsonrpc": "2.0", "id": 1, "method": "tools/list"},
+                headers={"Authorization": "Bearer test-key", "Accept": "application/json, text/event-stream"})
+check("the owner's key still opens the MCP tools", r.status_code == 200, r.status_code)
 
 print("Reality check")
 r = client.post("/v1/reality-check", json=body, headers=key)
@@ -132,5 +143,6 @@ print("Nothing kept")
 after = set(Path(tempfile.gettempdir()).glob("ci-call-*"))
 check("no temporary copies left", after == before, [str(p) for p in after - before])
 
+client.__exit__(None, None, None)
 print(f"\n{passed} passed, {failed} failed")
 sys.exit(1 if failed else 0)

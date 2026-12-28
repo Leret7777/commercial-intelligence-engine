@@ -15,6 +15,7 @@ Settings (environment variables):
   CI_DATA      folder holding the data          (required)
   CI_SOURCE    mapping file for that data       (required)
   CI_API_KEY   access key callers must send      (required unless CI_ALLOW_NO_KEY=1 for local testing)
+  CI_API_PUBLIC_KEY  a second key that opens only the /v1 bring-your-own-data endpoints (optional)
   CI_AS_OF     date to judge from, YYYY-MM-DD    (optional; default today)
   CI_LEARN     private folder for the learning record   (optional; without it nothing is kept)
   CI_USAGE     file the usage count is written to        (optional)
@@ -301,13 +302,18 @@ class RequireKey(BaseHTTPMiddleware):
         if request.url.path == "/health":
             return JSONResponse({"ok": True})
         expected = os.environ.get("CI_API_KEY", "")
+        public = os.environ.get("CI_API_PUBLIC_KEY", "")
         if not expected and os.environ.get("CI_ALLOW_NO_KEY") == "1":
             return await call_next(request)
         sent = request.headers.get("x-api-key") or ""
         auth = request.headers.get("authorization", "")
         if auth.lower().startswith("bearer "):
             sent = auth[7:]
-        if not expected or not hmac.compare_digest(sent, expected):
+        # The owner's key opens everything. The public key (for a marketplace such as o11) opens only the
+        # bring-your-own-data endpoints, never the MCP tools that read the owner's own data.
+        owner_ok = bool(expected) and hmac.compare_digest(sent, expected)
+        public_ok = bool(public) and request.url.path.startswith("/v1/") and hmac.compare_digest(sent, public)
+        if not (owner_ok or public_ok):
             return JSONResponse({"error": "missing or wrong access key"}, status_code=401)
         _caller.set(hashlib.sha256(sent.encode()).hexdigest()[:8])
         return await call_next(request)

@@ -13,6 +13,7 @@ SA_NAME="ci-engine-runner"
 SA="${SA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com"
 KEY_SECRET="ci-api-key"
 MODEL_SECRET="ci-model-key"
+PUBLIC_SECRET="ci-public-key"   # opens only the /v1 bring-your-own-data endpoints, for o11
 # Optional: let a model explain why customers are at risk (see ci_engine/reader.py), e.g.
 #   MODEL=gemini MODEL_NAME=gemini-2.5-flash bash deploy/deploy_service.sh
 # Leave MODEL out to use the word list. Running without MODEL turns a model off again.
@@ -53,6 +54,14 @@ elif [[ "${NEW_KEY:-0}" == "1" ]]; then
 fi
 gcloud secrets add-iam-policy-binding "${KEY_SECRET}" --member "serviceAccount:${SA}" \
   --role roles/secretmanager.secretAccessor --project "${PROJECT_ID}" >/dev/null
+# A second key for marketplaces such as o11: it opens only the /v1 endpoints, where each call brings its
+# own data, never the MCP tools that read your data.
+if ! gcloud secrets describe "${PUBLIC_SECRET}" --project "${PROJECT_ID}" >/dev/null 2>&1; then
+  python3 -c "import secrets; print(secrets.token_urlsafe(32), end='')" | \
+    gcloud secrets create "${PUBLIC_SECRET}" --data-file=- --project "${PROJECT_ID}"
+fi
+gcloud secrets add-iam-policy-binding "${PUBLIC_SECRET}" --member "serviceAccount:${SA}" \
+  --role roles/secretmanager.secretAccessor --project "${PROJECT_ID}" >/dev/null
 
 # Which data the service reads. Default: the synthetic sample. For your own data, put your exports,
 # mappings, sources file and target in the bucket and name the sources file, e.g.
@@ -63,7 +72,7 @@ if [[ -n "${SOURCES:-}" ]]; then
 else
   ENV_VARS="CI_DATA=/data/data,CI_SOURCE=/app/sources/synthetic_csv.json,CI_AS_OF=2026-12-08,CI_LEARN=/data/learning,CI_USAGE=/data/usage/usage.jsonl"
 fi
-SECRETS="CI_API_KEY=${KEY_SECRET}:latest"
+SECRETS="CI_API_KEY=${KEY_SECRET}:latest,CI_API_PUBLIC_KEY=${PUBLIC_SECRET}:latest"
 if [[ -n "${MODEL}" ]]; then
   if [[ -z "${MODEL_NAME}" ]]; then echo "MODEL is set, so MODEL_NAME is needed too"; exit 1; fi
   echo "    Model: ${MODEL} ${MODEL_NAME}"
@@ -106,5 +115,6 @@ echo "  Address for agents:  ${URL}/mcp"
 echo "  Access key:          not shown. To read it when you need it:"
 echo "                       gcloud secrets versions access latest --secret ${KEY_SECRET}"
 echo "Agents send the key as:  Authorization: Bearer <access key>"
+echo "Key for o11 (opens only /v1, never your data): gcloud secrets versions access latest --secret ${PUBLIC_SECRET}"
 echo "Keep the key private. To replace it: NEW_KEY=1 bash deploy/deploy_service.sh"
 if [[ -n "${MODEL}" ]]; then echo "Brain: ${MODEL} ${MODEL_NAME}"; else echo "Brain: none. Add MODEL=... MODEL_NAME=... to plug one in; running without them turns it off."; fi
