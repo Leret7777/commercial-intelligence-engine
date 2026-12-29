@@ -208,9 +208,11 @@ def state_of(plan):
 
 
 def put_plan(tx, plan):
+    if plan["status"] == "ended" and not plan.get("ended_at"):
+        plan["ended_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")   # its data is deleted 90 days later
     tx.put("account", plan["purchase_id"], plan)
     tx.put("buyer", plan["buyer_id"], {"purchase_id": plan["purchase_id"], "status": plan["status"],
-                                       "paid_until": plan["paid_until"], "test": plan["test"]})
+                                       "paid_until": plan["paid_until"], "ended_at": plan.get("ended_at"), "test": plan["test"]})
     return state_of(plan)
 
 
@@ -391,6 +393,8 @@ async def endpoint(request: Request):
     body = await request.body()
     if len(body) > MAXIMUM_BYTES:
         return _reply(413, {"message": "Keep the request under 256 KB."})
+    from .o11_buyers import clean_up_if_due
+    await run_in_threadpool(clean_up_if_due)
     try:
         status, answer = await run_in_threadpool(answer_request, request.headers.get("o11-buyer-pass"), body)
     except Answer as error:

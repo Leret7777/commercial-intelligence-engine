@@ -43,6 +43,11 @@ class SQLiteStore:
             return result
 
 
+    def all(self, kind):
+        with self._lock, closing(self._connect()) as db:
+            return {id: json.loads(doc) for id, doc in db.execute("SELECT id, doc FROM record WHERE kind = ?", (kind,))}
+
+
 class _SQLiteTx:
     def __init__(self, db):
         self.db = db
@@ -75,6 +80,10 @@ class FirestoreStore:
             return result
 
         return step(client.transaction(max_attempts=5))
+
+
+    def all(self, kind):
+        return {snap.id: snap.to_dict() for snap in self.client.collection(f"o11_{kind}").stream()}
 
 
 class _FirestoreTx:
