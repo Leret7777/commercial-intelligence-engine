@@ -15,7 +15,9 @@ Settings (environment variables):
   CI_DATA      folder holding the data          (required)
   CI_SOURCE    mapping file for that data       (required)
   CI_API_KEY   access key callers must send      (required unless CI_ALLOW_NO_KEY=1 for local testing)
-  CI_API_PUBLIC_KEY  a second key that opens only the /v1 bring-your-own-data endpoints (optional)
+  CI_API_PUBLIC_KEY  a second key that opens only the /v1 and /v2 endpoints, never the owner's data (optional)
+  SELLER_ID, SELLER_URL, O11_STORE, BUYERS_DIR, ACCOUNT_PRICE_USD   selling engine accounts on o11 (o11_seller.py)
+  O11_WEBSITE_CHECK  '/path|contents' of o11's website-verification file (optional)
   CI_AS_OF     date to judge from, YYYY-MM-DD    (optional; default today)
   CI_LEARN     private folder for the learning record   (optional; without it nothing is kept)
   CI_USAGE     file the usage count is written to        (optional)
@@ -301,6 +303,8 @@ class RequireKey(BaseHTTPMiddleware):
     async def dispatch(self, request, call_next):
         if request.url.path == "/health":
             return JSONResponse({"ok": True})
+        if request.url.path == _seller_path() or (_website_check() and request.url.path == _website_check()[0]):
+            return await call_next(request)   # o11's checkout address checks its own buyer pass; the website check is public
         expected = os.environ.get("CI_API_KEY", "")
         public = os.environ.get("CI_API_PUBLIC_KEY", "")
         if not expected and os.environ.get("CI_ALLOW_NO_KEY") == "1":
@@ -312,11 +316,25 @@ class RequireKey(BaseHTTPMiddleware):
         # The owner's key opens everything. The public key (for a marketplace such as o11) opens only the
         # bring-your-own-data endpoints, never the MCP tools that read the owner's own data.
         owner_ok = bool(expected) and hmac.compare_digest(sent, expected)
-        public_ok = bool(public) and request.url.path.startswith("/v1/") and hmac.compare_digest(sent, public)
+        public_ok = bool(public) and request.url.path.startswith(("/v1/", "/v2/")) and hmac.compare_digest(sent, public)
         if not (owner_ok or public_ok):
             return JSONResponse({"error": "missing or wrong access key"}, status_code=401)
         _caller.set(hashlib.sha256(sent.encode()).hexdigest()[:8])
         return await call_next(request)
+
+
+def _seller_path():
+    from urllib.parse import urlsplit
+    return urlsplit(os.environ.get("SELLER_URL", "")).path or "/o11"
+
+
+def _website_check():
+    """O11_WEBSITE_CHECK='/path-o11-gives|contents' serves o11's website-verification file at that path."""
+    value = os.environ.get("O11_WEBSITE_CHECK", "")
+    if "|" not in value or not value.startswith("/"):
+        return None
+    path, contents = value.split("|", 1)
+    return path, contents
 
 
 def app():
@@ -324,9 +342,16 @@ def app():
     a = server.streamable_http_app(
         stateless_http=True, json_response=True, host="0.0.0.0",
         transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False))
-    from . import api
+    from starlette.responses import PlainTextResponse
+    from starlette.routing import Route
+    from . import api, o11_buyers, o11_seller
     api._count = _used
-    a.router.routes.extend(api.routes)   # the bring-your-own-data endpoints, behind the same key
+    a.router.routes.extend(api.routes)          # bring-your-own-data endpoints, behind the same key
+    a.router.routes.extend(o11_buyers.routes)   # engine-account endpoints: key plus the buyer's o11 pass
+    a.router.routes.append(Route(_seller_path(), o11_seller.endpoint, methods=["POST"]))   # o11's checkout address
+    check = _website_check()
+    if check:   # the file o11 reads to verify that this website is ours
+        a.router.routes.append(Route(check[0], lambda request: PlainTextResponse(check[1]), methods=["GET"]))
     a.add_middleware(RequireKey)
     return a
 

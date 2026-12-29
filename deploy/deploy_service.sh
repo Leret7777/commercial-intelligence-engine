@@ -13,7 +13,10 @@ SA_NAME="ci-engine-runner"
 SA="${SA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com"
 KEY_SECRET="ci-api-key"
 MODEL_SECRET="ci-model-key"
-PUBLIC_SECRET="ci-public-key"   # opens only the /v1 bring-your-own-data endpoints, for o11
+PUBLIC_SECRET="ci-public-key"   # opens only the /v1 and /v2 endpoints, for o11, never your data
+SELLER_ID="${SELLER_ID:-commercial-intelligence-engine}"   # the seller ID on o11, for engine accounts
+ACCOUNT_PRICE_USD="${ACCOUNT_PRICE_USD:-19.00}"            # monthly price of an engine account
+O11_WEBSITE_CHECK="${O11_WEBSITE_CHECK:-/.well-known/o11-seller.txt|o11-seller-3faacd3c-62c3-4f71-8df9-a0dc49e5a049}"   # o11 reads this to verify the website
 # Optional: let a model explain why customers are at risk (see ci_engine/reader.py), e.g.
 #   MODEL=gemini MODEL_NAME=gemini-2.5-flash bash deploy/deploy_service.sh
 # Leave MODEL out to use the word list. Running without MODEL turns a model off again.
@@ -28,7 +31,7 @@ echo "Project: ${PROJECT_ID}   Region: ${REGION}   Bucket: gs://${BUCKET}"
 
 echo "1/6 Turning on the services it uses"
 gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com \
-  secretmanager.googleapis.com storage.googleapis.com --project "${PROJECT_ID}"
+  secretmanager.googleapis.com storage.googleapis.com firestore.googleapis.com --project "${PROJECT_ID}"
 
 echo "2/6 Creating the data bucket (if it isn't there yet)"
 if ! gcloud storage buckets describe "gs://${BUCKET}" >/dev/null 2>&1; then
@@ -94,6 +97,22 @@ if [[ -n "${MODEL}" ]]; then
   fi
 fi
 
+# Engine accounts on o11 keep their purchase records in Firestore: the container's own disk is wiped on
+# restart, and o11 can refund a buyer whose purchase can't be found. Free at this size.
+if ! gcloud firestore databases describe --database="(default)" --project "${PROJECT_ID}" >/dev/null 2>&1; then
+  echo "    Creating the Firestore database for engine accounts"
+  gcloud firestore databases create --database="(default)" --location="${REGION}" --type=firestore-native --project "${PROJECT_ID}"
+fi
+gcloud projects add-iam-policy-binding "${PROJECT_ID}" --member "serviceAccount:${SA}" --role roles/datastore.user \
+  --condition=None >/dev/null
+URL_NOW="$(gcloud run services describe "${SERVICE}" --region "${REGION}" --project "${PROJECT_ID}" --format 'value(status.url)' 2>/dev/null || true)"
+if [[ -n "${URL_NOW}" ]]; then
+  ENV_VARS="${ENV_VARS},SELLER_ID=${SELLER_ID},SELLER_URL=${URL_NOW}/o11,O11_STORE=firestore,BUYERS_DIR=/data/buyers,ACCOUNT_PRICE_USD=${ACCOUNT_PRICE_USD}"
+else
+  echo "    First deploy: run this script once more afterwards to switch on engine accounts (it needs the address)."
+fi
+if [[ -n "${O11_WEBSITE_CHECK}" ]]; then ENV_VARS="${ENV_VARS},O11_WEBSITE_CHECK=${O11_WEBSITE_CHECK}"; fi
+
 echo "5/6 Building and deploying the service (a few minutes the first time)"
 # Open to the internet so agents can reach it; the access key is what keeps it private.
 gcloud run deploy "${SERVICE}" --source . --region "${REGION}" --project "${PROJECT_ID}" \
@@ -115,6 +134,7 @@ echo "  Address for agents:  ${URL}/mcp"
 echo "  Access key:          not shown. To read it when you need it:"
 echo "                       gcloud secrets versions access latest --secret ${KEY_SECRET}"
 echo "Agents send the key as:  Authorization: Bearer <access key>"
-echo "Key for o11 (opens only /v1, never your data): gcloud secrets versions access latest --secret ${PUBLIC_SECRET}"
+echo "Key for o11 (opens only /v1 and /v2, never your data): gcloud secrets versions access latest --secret ${PUBLIC_SECRET}"
+echo "o11 checkout address for engine accounts: ${URL}/o11   (seller ID ${SELLER_ID}, \$${ACCOUNT_PRICE_USD} a month)"
 echo "Keep the key private. To replace it: NEW_KEY=1 bash deploy/deploy_service.sh"
 if [[ -n "${MODEL}" ]]; then echo "Brain: ${MODEL} ${MODEL_NAME}"; else echo "Brain: none. Add MODEL=... MODEL_NAME=... to plug one in; running without them turns it off."; fi

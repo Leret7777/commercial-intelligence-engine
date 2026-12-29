@@ -127,18 +127,18 @@ def _with_data(work):
     return handler
 
 
-def reality_check(data, as_of, body):
+def reality_check(data, as_of, body, learn=None):
     result, _ = run(data, as_of, ask=None)
     return {"message": action_text(result), "result": result}
 
 
-def positioning(data, as_of, body):
-    ctx = think(data, as_of, learn_dir=None, record=False)["_context"]
+def positioning(data, as_of, body, learn=None):
+    ctx = think(data, as_of, learn_dir=learn, record=False)["_context"]
     return {"relevance": ctx["relevance"], "subjects": ctx["subjects"], "one_way": ctx["one_way"]}
 
 
-def accounts(data, as_of, body):
-    out = think(data, as_of, learn_dir=None, record=False)
+def accounts(data, as_of, body, learn=None):
+    out = think(data, as_of, learn_dir=learn, record=False)
     rows = sorted(out["_readings"].values(), key=lambda r: -r["amount_gbp"])
     primed = body.get("primed_for")
     if primed:
@@ -148,20 +148,20 @@ def accounts(data, as_of, body):
             "matching": len(rows), "accounts": [_brief(r) for r in rows[:limit]]}
 
 
-def next_actions(data, as_of, body):
+def next_actions(data, as_of, body, learn=None):
     ask = model_from_env()
     if ask is None:
         raise BadRequest("this service has no model plugged in, so it can't choose actions")
-    out = think(data, as_of, ask=ask, learn_dir=None, record=False)
+    out = think(data, as_of, ask=ask, learn_dir=learn, record=bool(learn))   # with an account, the run is recorded to learn from
     return {"actions": out["actions"], "rejected": out["rejected"], "problem": out["brain_problem"],
             "message": "\n".join(brain_actions_text(out, gbp)), "where_you_stand": action_text(out["result"])}
 
 
-def gaps(data, as_of, body):
-    return {"gaps": think(data, as_of, learn_dir=None, record=False)["gaps"]}
+def gaps(data, as_of, body, learn=None):
+    return {"gaps": think(data, as_of, learn_dir=learn, record=False)["gaps"]}
 
 
-def experience(data, as_of, body):
+def experience(data, as_of, body, learn=None):
     result, _ = run(data, as_of, ask=None, keep_all=True)
     x = dict(result["experience"])
     rows = x.pop("all")
@@ -173,16 +173,16 @@ def experience(data, as_of, body):
     return {**x, "customers_scored": len(rows), "accounts": rows}
 
 
-def brain_context(data, as_of, body):
-    out = think(data, as_of, learn_dir=None, record=False)
+def brain_context(data, as_of, body, learn=None):
+    out = think(data, as_of, learn_dir=learn, record=False)
     return {"instructions": BRAIN, "context": out["_context"]}
 
 
-def check_actions(data, as_of, body):
+def check_actions(data, as_of, body, learn=None):
     chosen = body.get("actions")
     if not isinstance(chosen, list) or not chosen or any(not isinstance(a, dict) for a in chosen):
         raise BadRequest("actions is needed: the list your model chose, in the shape the brain's instructions give")
-    out = think(data, as_of, choices=chosen[:20], learn_dir=None, record=False)
+    out = think(data, as_of, choices=chosen[:20], learn_dir=learn, record=bool(learn))
     return {"accepted": out["actions"], "rejected": out["rejected"],
             "message": "\n".join(brain_actions_text(out, gbp))}
 
