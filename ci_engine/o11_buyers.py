@@ -35,6 +35,8 @@ from .o11_seller import Answer, body_hash_of, decode_pass, read_time, seller_id,
 from .o11_store import store
 
 PASS_CLAIMS = ["iss", "aud", "sub", "iat", "exp", "jti", "act", "htm", "htu", "bsh"]
+KEEP_DAYS = 90          # the policy: after an account ends, its data and learning record are kept 90 days, then deleted
+CLEAN_EVERY = 24 * 3600 # the clean-up runs at most once a day, started by ordinary requests
 
 
 def buyers_dir():
@@ -44,6 +46,46 @@ def buyers_dir():
 def folder_for(buyer_id):
     """A buyer's folder, named by a hash of their ID so no ID can reach outside BUYERS_DIR."""
     return buyers_dir() / hashlib.sha256(buyer_id.encode()).hexdigest()[:32]
+
+
+def ended_at(account, now):
+    """When an account stopped: when it was ended, or when its paid time ran out without a renewal."""
+    if account.get("status") == "ended" and account.get("ended_at"):
+        return read_time(account["ended_at"])
+    paid = read_time(account["paid_until"])
+    return paid if paid <= now else None
+
+
+def clean_up(now=None):
+    """Delete the data and learning record of every account that stopped more than KEEP_DAYS ago."""
+    now = now or datetime.now(timezone.utc)
+    deleted = []
+    for buyer, account in store().all("buyer").items():
+        stopped = ended_at(account, now)
+        if stopped and (now - stopped).days >= KEEP_DAYS and not account.get("data_deleted"):
+            shutil.rmtree(folder_for(buyer), ignore_errors=True)
+            store().run(lambda tx, b=buyer: tx.put("buyer", b, {**(tx.get("buyer", b) or account), "data_deleted": now.isoformat()}))
+            deleted.append(buyer)
+    return deleted
+
+
+def clean_up_if_due():
+    """Run the clean-up if a day has passed since the last one. Cloud Run has no clock of its own to wake it,
+    so ordinary requests start it (o11 sends a daily check once approved)."""
+    now = time.time()
+
+    def claim(tx):
+        last = (tx.get("meta", "clean_up") or {}).get("at", 0)
+        if now - last < CLEAN_EVERY:
+            return False
+        tx.put("meta", "clean_up", {"at": now})
+        return True
+
+    try:
+        if store().run(claim):
+            clean_up()
+    except Exception as err:   # the clean-up must never break a buyer's call
+        print(f"clean-up skipped: {err!r}")
 
 
 def check_call_pass(request, body):
@@ -90,6 +132,7 @@ def _guarded(work):
     async def handler(request: Request):
         api._count(f"v2:{request.url.path.rsplit('/', 1)[-1]}")
         raw = await request.body()
+        await run_in_threadpool(clean_up_if_due)
         try:
             buyer = await run_in_threadpool(check_call_pass, request, raw)
             body = _body_of(raw)
