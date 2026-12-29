@@ -207,6 +207,18 @@ check("o11 can end the account", r.status_code == 200 and r.json()["status"] == 
 r, _ = call(client, "/v2/reality-check", A, body)
 check("after it ends, /v2 turns the buyer away", r.status_code == 403)
 
+print("The 90-day policy")
+from ci_engine import o11_buyers  # noqa: E402
+folder_a, folder_b = o11_buyers.folder_for(A), o11_buyers.folder_for(B)
+check("an ended account's data is kept at first", folder_a.exists())
+soon = datetime.now(timezone.utc) + timedelta(days=89)
+check("the clean-up keeps it before 90 days", not o11_buyers.clean_up(soon) and folder_a.exists())
+later = datetime.now(timezone.utc) + timedelta(days=91)
+gone = o11_buyers.clean_up(later)
+check("after 90 days it is deleted", A in gone and not folder_a.exists(), gone)
+check("an account still within its paid time is kept", B not in gone and folder_b.exists())
+check("the clean-up doesn't delete twice", o11_buyers.clean_up(later) == [])
+
 client.__exit__(None, None, None)
 keys_server.shutdown()
 print(f"\n{passed} passed, {failed} failed")
