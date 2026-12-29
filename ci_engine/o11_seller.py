@@ -58,7 +58,9 @@ def price_usd():
 def keys():
     url = os.environ.get("O11_KEYS_URL", f"{ISSUER}/.well-known/o11-buyer-keys.json")
     if url not in _keys:
-        _keys[url] = jwt.PyJWKClient(url, lifespan=300, timeout=5)
+        # o11's key page refuses Python's default user agent (HTTP 403), so name this program.
+        _keys[url] = jwt.PyJWKClient(url, lifespan=300, timeout=5, headers={
+            "User-Agent": "commercial-intelligence-engine/1.0 (+https://github.com/Leret7777/commercial-intelligence-engine)"})
     return _keys[url]
 
 
