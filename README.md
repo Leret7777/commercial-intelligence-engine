@@ -153,7 +153,7 @@ The code and the synthetic sample are public. A real business's target, prices, 
 
 ## Skills
 
-[commercial-intelligence-skills](https://github.com/Leret7777/commercial-intelligence-skills) holds the skills that teach an agent the engine's method. Most work in any Claude without the engine; with it, their numbers are exact, and one of them teaches an agent to be the engine's brain.
+[commercial-intelligence-skills](https://github.com/Leret7777/commercial-intelligence-skills) holds the skills that teach an agent the engine's method. Most work in any Claude without the engine; with it, their numbers are exact.
 
 ## Not built yet
 
